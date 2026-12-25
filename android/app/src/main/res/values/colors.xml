@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sama dengan AppColors.kertas. -->
+    <color name="kertas">#FCFCF8</color>
+    <!-- Sama dengan AppColors.zamrud, latar ikon aplikasi. -->
+    <color name="zamrud">#086444</color>
+</resources>

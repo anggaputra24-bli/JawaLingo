@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- shortcut: server rilis kelas masih Firebase Emulator di laptop yang memakai HTTP. Hapus berkas
+         ini saat proyek Firebase asli dipakai, supaya aplikasi kembali wajib HTTPS. -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>
