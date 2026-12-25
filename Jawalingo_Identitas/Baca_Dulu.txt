@@ -1,0 +1,22 @@
+JAWALINGO
+Identitas visual 1.0
+
+01_Logo
+Gunakan Jawalingo-Utama di latar terang dan Jawalingo-Terang di latar gelap. Simbol cocok untuk avatar. Pilih ikon persegi jika platform menerapkan bentuk sudut sendiri. Teks logo berupa kurva dan bisa dibuka tanpa memasang fon.
+
+02_Maskot
+Enam pose vektor dan PNG transparan untuk aplikasi. Jati-Kedip adalah pose utama. Jati-Promosi adalah ilustrasi tambahan khusus PNG dengan detail lebih banyak untuk poster.
+
+03_Elemen
+Gunakan Kain-Batik, Buku, Wayang, dan Gong pada kartu. Tersedia latar beranda dengan dan tanpa Jati. Susun ubin Kawung bersebelahan tanpa celah untuk mengisi bidang yang lebih luas.
+
+04_Pencapaian
+Gunakan lencana untuk progres, ikon api untuk hari belajar beruntun, dan bintang untuk XP.
+
+05_Ikon
+Ikon garis untuk navigasi dan aksi. Gunakan ukuran 22–24 px. Sediakan teks pendamping atau label aksesibilitas.
+
+06_Ikon-Aplikasi
+PNG persegi tersedia pada lebar 48, 72, 96, 144, 192, dan 512 piksel. Versi 1024 piksel ada di 01_Logo/PNG/Jawalingo-Ikon.png.
+
+Setiap aset utama tersedia dalam format SVG dan PNG. Seret SVG ke Figma untuk mengubah bentuk. Gunakan PNG untuk presentasi dan pratinjau. Paket ini berisi desain visual untuk proyek kelompok dan tidak mencakup pendaftaran hak kekayaan intelektual.
