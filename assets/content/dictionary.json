@@ -27,7 +27,7 @@
       "jawa": "Aku arep mulih.",
       "arti": "Aku akan pulang."
     },
-    "usage": "Gunakan kondur untuk menghormati orang [LENGKAPI]",
+    "usage": "Gunakan kondur untuk menghormati orang yang pulang.",
     "source": null,
     "reviewStatus": "draft"
   },
@@ -43,7 +43,7 @@
       "jawa": "Kula badhe kesah.",
       "arti": "Saya akan pergi."
     },
-    "usage": "Tindak dapat dipakai untuk orang yang [LENGKAPI]",
+    "usage": "Tindak dapat dipakai untuk orang yang dihormati.",
     "source": null,
     "reviewStatus": "draft"
   },
@@ -395,7 +395,7 @@
       "jawa": "Ibu nganggo canting.",
       "arti": "Ibu menggunakan canting."
     },
-    "usage": "Alat untuk menorehkan malam saat memba [LENGKAPI]",
+    "usage": "Alat untuk menorehkan malam saat membatik.",
     "source": null,
     "reviewStatus": "draft"
   },
@@ -427,7 +427,7 @@
       "jawa": "Dhalang mainake wayang.",
       "arti": "Dalang memainkan wayang."
     },
-    "usage": "Pembawa cerita dalam pertunjukan wayan [LENGKAPI]",
+    "usage": "Pembawa cerita dalam pertunjukan wayang.",
     "source": null,
     "reviewStatus": "draft"
   },
@@ -475,7 +475,7 @@
       "jawa": "Aku sinau nabuh kendhang.",
       "arti": "Aku belajar memainkan kendang."
     },
-    "usage": "Instrumen yang membantu mengatur irama [LENGKAPI]",
+    "usage": "Instrumen yang membantu mengatur irama.",
     "source": null,
     "reviewStatus": "draft"
   }

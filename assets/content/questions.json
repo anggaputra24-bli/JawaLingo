@@ -45,7 +45,7 @@
     ],
     "correctId": "A",
     "explanations": {
-      "A": "Matur nuwun digunakan untuk berterima [LENGKAPI]"
+      "A": "Matur nuwun digunakan untuk berterima kasih."
     },
     "reviewStatus": "draft"
   },
@@ -53,7 +53,7 @@
     "questionId": "M01-Q03",
     "missionId": "M01",
     "instruction": "Pilih respons yang tepat",
-    "prompt": "Kamu ingin permisi lewat di depan sese [LENGKAPI]",
+    "prompt": "Kamu ingin permisi lewat di depan seseorang.",
     "options": [
       {
         "optionId": "A",
@@ -70,7 +70,7 @@
     ],
     "correctId": "C",
     "explanations": {
-      "C": "Nuwun sewu bisa digunakan untuk memint [LENGKAPI]"
+      "C": "Nuwun sewu bisa digunakan untuk meminta izin lewat."
     },
     "reviewStatus": "draft"
   },
@@ -103,7 +103,7 @@
     "questionId": "M02-Q02",
     "missionId": "M02",
     "instruction": "Pilih jawaban yang tepat",
-    "prompt": "Berapa jumlah buku dalam frasa “buku l [LENGKAPI]",
+    "prompt": "Berapa jumlah buku dalam frasa “buku loro”?",
     "options": [
       {
         "optionId": "A",
@@ -128,7 +128,7 @@
     "questionId": "M02-Q03",
     "missionId": "M02",
     "instruction": "Pilih jawaban yang tepat",
-    "prompt": "Apa warna tas dalam frasa “tas abang”? [LENGKAPI]",
+    "prompt": "Apa warna tas dalam frasa “tas abang”?",
     "options": [
       {
         "optionId": "A",
@@ -153,7 +153,7 @@
     "questionId": "M03-Q01",
     "missionId": "M03",
     "instruction": "Pilih jawaban yang tepat",
-    "prompt": "Pilih kata ganti diri sendiri dalam ng [LENGKAPI]",
+    "prompt": "Pilih kata ganti diri sendiri dalam ngoko.",
     "options": [
       {
         "optionId": "A",
@@ -178,7 +178,7 @@
     "questionId": "M03-Q02",
     "missionId": "M03",
     "instruction": "Pilih jawaban yang tepat",
-    "prompt": "Katakan “Aku sudah makan” dalam ngoko. [LENGKAPI]",
+    "prompt": "Katakan “Aku sudah makan” dalam ngoko.",
     "options": [
       {
         "optionId": "A",
@@ -195,7 +195,7 @@
     ],
     "correctId": "A",
     "explanations": {
-      "A": "Wis berarti sudah. Mangan berarti maka [LENGKAPI]"
+      "A": "Wis berarti sudah. Mangan berarti makan."
     },
     "reviewStatus": "draft"
   },
@@ -203,7 +203,7 @@
     "questionId": "M03-Q03",
     "missionId": "M03",
     "instruction": "Pilih jawaban yang tepat",
-    "prompt": "Temanmu mengajak pulang. Pilih ajakan [LENGKAPI]",
+    "prompt": "Temanmu mengajak pulang. Pilih ajakan pulang dalam ngoko.",
     "options": [
       {
         "optionId": "A",
@@ -220,7 +220,7 @@
     ],
     "correctId": "B",
     "explanations": {
-      "B": "Mulih berarti pulang, sinau berarti be [LENGKAPI]"
+      "B": "Mulih berarti pulang, sinau berarti belajar."
     },
     "reviewStatus": "draft"
   },
@@ -245,7 +245,7 @@
     ],
     "correctId": "B",
     "explanations": {
-      "B": "Kula digunakan untuk menyebut diri sen [LENGKAPI]"
+      "B": "Kula digunakan untuk menyebut diri sendiri."
     },
     "reviewStatus": "draft"
   },
@@ -270,7 +270,7 @@
     ],
     "correctId": "A",
     "explanations": {
-      "A": "Sampun berarti sudah. Dereng berarti b [LENGKAPI]"
+      "A": "Sampun berarti sudah. Dereng berarti belum."
     },
     "reviewStatus": "draft"
   },
@@ -278,7 +278,7 @@
     "questionId": "M04-Q03",
     "missionId": "M04",
     "instruction": "Pilih jawaban yang tepat",
-    "prompt": "Katakan “Saya akan pergi” kepada guru [LENGKAPI]",
+    "prompt": "Katakan “Saya akan pergi” kepada guru dalam krama.",
     "options": [
       {
         "optionId": "A",
@@ -295,7 +295,7 @@
     ],
     "correctId": "C",
     "explanations": {
-      "C": "Badhe berarti akan dan kesah berarti p [LENGKAPI]"
+      "C": "Badhe berarti akan dan kesah berarti pergi."
     },
     "reviewStatus": "draft"
   },
@@ -384,7 +384,7 @@
     "questionId": "M06-Q01",
     "missionId": "M06",
     "instruction": "Pilih respons yang tepat",
-    "prompt": "Kamu di kantin bersama teman akrab. Aj [LENGKAPI]",
+    "prompt": "Kamu di kantin bersama teman akrab. Ajak dia makan dalam ngoko.",
     "options": [
       {
         "optionId": "A",
@@ -409,7 +409,7 @@
     "questionId": "M06-Q02",
     "missionId": "M06",
     "instruction": "Pilih respons yang tepat",
-    "prompt": "Bu Dosen datang. Sekarang pukul delapa [LENGKAPI]",
+    "prompt": "Bu Dosen datang. Sekarang pukul delapan pagi. Sapalah beliau.",
     "options": [
       {
         "optionId": "A",
@@ -426,7 +426,7 @@
     ],
     "correctId": "B",
     "explanations": {
-      "B": "Sugeng enjing adalah salam pada pagi h [LENGKAPI]"
+      "B": "Sugeng enjing adalah salam pada pagi hari."
     },
     "reviewStatus": "draft"
   },
@@ -434,7 +434,7 @@
     "questionId": "M06-Q03",
     "missionId": "M06",
     "instruction": "Pilih respons yang tepat",
-    "prompt": "Kamu harus ke kelas. Berpamitanlah kep [LENGKAPI]",
+    "prompt": "Kamu harus ke kelas. Berpamitanlah kepada Bu Dosen.",
     "options": [
       {
         "optionId": "A",
@@ -451,7 +451,7 @@
     ],
     "correctId": "C",
     "explanations": {
-      "C": "Nyuwun pamit digunakan untuk berpamita [LENGKAPI]"
+      "C": "Nyuwun pamit digunakan untuk berpamitan dengan sopan."
     },
     "reviewStatus": "draft"
   },
@@ -534,7 +534,7 @@
     "questionId": "M08-Q01",
     "missionId": "M08",
     "instruction": "Pilih jawaban yang tepat",
-    "prompt": "Siapa yang memainkan tokoh wayang kuli [LENGKAPI]",
+    "prompt": "Siapa yang memainkan tokoh wayang kulit?",
     "options": [
       {
         "optionId": "A",
@@ -551,7 +551,7 @@
     ],
     "correctId": "A",
     "explanations": {
-      "A": "Dalang membawakan cerita dan memainkan [LENGKAPI]"
+      "A": "Dalang membawakan cerita dan memainkan tokoh."
     },
     "reviewStatus": "draft"
   },
@@ -576,7 +576,7 @@
     ],
     "correctId": "B",
     "explanations": {
-      "B": "Malam melindungi bagian kain dari pewa [LENGKAPI]"
+      "B": "Malam melindungi bagian kain dari pewarna."
     },
     "reviewStatus": "draft"
   },

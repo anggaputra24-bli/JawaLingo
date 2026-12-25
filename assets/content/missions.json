@@ -5,7 +5,7 @@
     "category": "WIWITAN",
     "title": "Salam dan sapaan",
     "objective": "Memilih ungkapan dasar sesuai situasi.",
-    "body": "Sapalah orang sesuai waktu pertemuan. [LENGKAPI]",
+    "body": "Sapalah orang sesuai waktu pertemuan. Ungkapan singkat juga bisa menunjukkan rasa terima [LENGKAPI]",
     "examples": [
       {
         "jawa": "Sugeng enjing.",
@@ -29,7 +29,7 @@
     "category": "TEMBUNG",
     "title": "Kata sehari-hari",
     "objective": "Mengenali kosakata lingkungan sehari-hari.",
-    "body": "Perhatikan kata benda, angka, dan warn [LENGKAPI]",
+    "body": "Perhatikan kata benda, angka, dan warna yang sering kamu temui di sekitar rumah.",
     "examples": [
       {
         "jawa": "Omah",
@@ -53,7 +53,7 @@
     "category": "NGOKO",
     "title": "Ngoko karo kanca",
     "objective": "Bercakap dengan teman akrab dalam suasana santai.",
-    "body": "Pakai ngoko saat bercakap santai denga [LENGKAPI]",
+    "body": "Pakai ngoko saat bercakap santai dengan teman akrab yang biasa memakai ragam ini.",
     "examples": [
       {
         "jawa": "Aku wis mangan.",
@@ -73,7 +73,7 @@
     "category": "KRAMA",
     "title": "Berbicara sopan",
     "objective": "Menjawab dengan sopan saat berbicara kepada guru.",
-    "body": "Saat menjawab guru dengan krama, gunak [LENGKAPI]",
+    "body": "Saat menjawab guru dengan krama, gunakan kata yang sesuai untuk tindakan diri sendiri.",
     "examples": [
       {
         "jawa": "Kula sampun nedha.",
@@ -117,7 +117,7 @@
     "category": "PACELATHON",
     "title": "Di kantin kampus",
     "objective": "Mengikuti pergantian peran dalam satu percakapan.",
-    "body": "Dalam satu percakapan, lawan bicara bi [LENGKAPI]",
+    "body": "Dalam satu percakapan, lawan bicara bisa berganti. Sesuaikan pilihan kata ketika dosen datang.",
     "examples": [
       {
         "jawa": "Ayo mangan.",
@@ -141,7 +141,7 @@
     "category": "HANACARAKA",
     "title": "Aksara Jawa",
     "objective": "Mengenali bentuk dasar ha, na, ca, ra, dan ka.",
-    "body": "Amati lima aksara pertama dalam urutan [LENGKAPI]",
+    "body": "Amati lima aksara pertama dalam urutan Hanacaraka. Cocokkan bentuk aksara dengan bunyinya.",
     "examples": [
       {
         "jawa": "ꦲ ꦤ ꦕ",
@@ -161,15 +161,15 @@
     "category": "SENI DAN TRADISI",
     "title": "Jelajah budaya",
     "objective": "Menghubungkan istilah dengan bacaan budaya.",
-    "body": "Temukan hubungan antara alat, pelaku, [LENGKAPI]",
+    "body": "Temukan hubungan antara alat, pelaku, dan karya dalam tiga tradisi yang bisa kamu baca di tab Budaya.",
     "examples": [
       {
         "jawa": "Wayang kulit",
-        "arti": "Dalang menggerakkan tokoh dan menyampa [LENGKAPI]"
+        "arti": "Dalang menggerakkan tokoh dan menyampaikan cerita."
       },
       {
         "jawa": "Batik tulis",
-        "arti": "Malam menghalangi warna masuk ke bagia [LENGKAPI]"
+        "arti": "Malam menghalangi warna masuk ke bagian kain tertentu."
       },
       {
         "jawa": "Gamelan",
