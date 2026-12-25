@@ -7,7 +7,7 @@
 | Server memakai Firebase Emulator dulu, bukan Blaze | Dipilih pemilik produk. Kode Functions sama, jadi bisa dipindah nanti. |
 | Warna mengikuti token di prompt (Daun `#15805C`, Soga `#80451E`), bukan panduan identitas (`#087957`, `#73371F`) | Figma menang untuk tampilan. |
 | Aset diambil dari `Jawalingo_Identitas/`, bukan diekspor dari Figma | SVG-nya sudah lengkap. Folder itu tetap menjadi sumber; salinan aplikasi ada di `assets/images/`. |
-| Ukuran dan jarak komponen mengikuti `Jawalingo_Desain.pdf` | Kuota Figma MCP habis saat Fase 1, jadi Pustaka 02 (4:2) belum dicocokkan. |
+| Ukuran dan jarak mengikuti ekspor Figma di `docs/figma/Jawalingo/` | Lebih baru daripada `Jawalingo_Desain.pdf`. |
 | Kartu, chip, progres, tombol kembali, dan navigasi memakai widget Material yang diberi tema | Label pembaca layar dan area sentuh 48 dp sudah bawaan. |
 | Label navigasi bawah berhenti membesar di 130% | Batas bawaan Material agar lima label tetap muat di 320 dp. |
 | Riverpod belum dipasang | Belum ada state bersama; dipasang saat pertama dibutuhkan. |
@@ -40,7 +40,6 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Profil dibuat saat pertama dibaca, bukan di formulir daftar | Akun yang koneksinya putus di tengah pendaftaran tetap mendapat profil saat masuk lagi. |
 | Halaman yang terbuka ditentukan `redirectFor` di router | Satu tempat menentukan akses; halaman tidak perlu berpindah sendiri. |
 | "Periksa email" menjadi kondisi kedua halaman lupa sandi | Isinya hanya pesan netral dan tombol kembali. |
-| Tampilan daftar, lupa sandi, dan periksa email disusun dari pola halaman masuk | Frame 01.3-01.5 tidak ada di PDF desain dan kuota Figma habis. |
 | Tombol "Keluar" sementara di tab Profil | Dibutuhkan untuk uji akun; versi lengkapnya di Fase 6. |
 | `kotlin.incremental=false` | Proyek di drive D dan paket pub di drive C membuat cache Kotlin gagal di Windows. |
 
@@ -69,8 +68,37 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Waktu selesai yang melewati jam server dibatasi ke jam server | Jam HP bisa salah. Hasil tidak ditolak, tetapi tanggal belajar tidak bisa di masa depan. |
 | Coba lagi otomatis tiap 15 detik, saat aplikasi dibuka, dan saat kembali ke layar | Tidak perlu paket pemantau koneksi. |
 | "Butuh koneksi" diperiksa dengan membaca server saat kuis dibuka | Status Wi-Fi tidak menjamin server bisa dihubungi. |
-| Tampilan Target harian (02.2) disusun dari pola Beranda | Frame-nya tidak ada di PDF desain dan kuota Figma habis. |
-| Kartu "Pilihan Jati" membuka tab Kamus dan Budaya | Halaman detailnya dikerjakan di Fase 6. |
+| Kartu "Pilihan Untukmu" membuka detail kata dan bacaannya | Mengikuti kartu di Figma. |
 | Profil dan progres dibaca dari salinan di perangkat dulu | Saat offline, Firestore menunggu jaringan sekitar 10 detik per dokumen, sehingga membuka aplikasi makan 20 detik. |
 | Data emulator disimpan di `.emulator-data` | Akun percobaan tidak hilang saat server dimatikan dengan Ctrl+C. |
 | Paket baru: `cloud_functions`, `shared_preferences`, `firebase-functions`, `firebase-admin` | Memanggil server, antrean lokal, dan menulis fungsinya. |
+
+## Penyamaan dengan ekspor Figma
+
+| Keputusan | Alasan |
+|---|---|
+| Alur antarlayar mengikuti label tombol pada ekspor Figma | Panah prototype tidak ikut terekspor dan kuota Figma MCP habis. |
+| Tombol "Periksa jawaban" tetap ada; pembahasan tampil di layar soal | PRD: pilihan boleh diubah sebelum dikunci. Figma langsung membuka pembahasan saat jawaban diketuk. |
+| Judul pembahasan mengikuti jawaban pengguna | Di Figma judulnya selalu "Jawabanmu tepat!". |
+| Hasil menulis "XP baru" dan nilai terbaik, bukan "XP sesi ini" dan "10 XP per jawaban benar" | Mengulang soal yang sudah benar tidak menambah XP. |
+| Katalog menulis "Terkunci" dan "Tersedia" | PRD meminta status misi dan prasyaratnya terbaca. |
+| "Tujuan" di materi dan "Tinjau jawaban" di hasil tetap ada | Diminta PRD, tidak ada di Figma. |
+| Pengenalan memakai teks Figma; syarat lulus ada di materi, aturan XP di Panduan belajar | Teks Figma tidak memuat keduanya. |
+| Panduan belajar dikerjakan lebih awal | Dibuka dari tautan di halaman masuk. Sebelum masuk, tombolnya mengarah ke halaman masuk. |
+| Buang hasil tertunda memakai pola layar "Keluar dari kuis?" | Satu pola konfirmasi untuk semua. |
+
+## Fase 6: kamus, budaya, dan profil
+
+| Keputusan | Alasan |
+|---|---|
+| Teks yang dulu terpotong diisi dari ekspor PNG Figma | Tinggal pengantar M01 yang memang terpotong di gambarnya. Kata terakhir artikel wayang ("kecil") sebagian tertutup, perlu dicek penelaah. |
+| Sumber yang kosong ditulis "belum dicantumkan" | PRD mewajibkan sumber, tetapi penyusunnya belum memberi. Tidak dikarang. |
+| Bentuk penghormatan mendapat kartu sendiri di detail kata | PRD memintanya; di Figma hanya disebut dalam balon. |
+| Kata yang dibuka dari bacaan bertombol "Kembali ke bacaan" | PRD S10: kembali ke asalnya, dan posisi baca bertahan. |
+| Keluar akun ditahan sampai hasil tertunda terkirim | PRD F06 hanya menawarkan sinkronisasi atau batal, supaya hasil tidak hilang diam-diam. |
+| Keluar akun menghapus salinan Firestore di perangkat | Akun lain di HP yang sama tidak menemukan data akun lama. |
+| Ubah nama memakai transaksi | Transaksi gagal saat offline, jadi aplikasi tidak mengaku menyimpan sebelum server mencatat. |
+| Hapus akun lewat Cloud Function `deleteAccount` | Klien tidak boleh menghapus percobaan dan progres. Server menuntut verifikasi sandi paling lama 5 menit sebelumnya. |
+| Penanda `deleting` di profil bertahan sampai identitas akun terhapus | Jika prosesnya terhenti, aplikasi langsung membuka halaman untuk melanjutkannya dan kuis baru ditolak. |
+| Riwayat menampilkan 50 percobaan terakhir | Cukup untuk kelas dan membatasi biaya baca. |
+

@@ -52,6 +52,7 @@ class AttemptQueue extends AsyncNotifier<AttemptQueueState> {
   static const retryDelay = Duration(seconds: 15);
 
   Timer? _retryTimer;
+  Future<void>? _inFlight;
 
   @override
   Future<AttemptQueueState> build() async {
@@ -80,10 +81,13 @@ class AttemptQueue extends AsyncNotifier<AttemptQueueState> {
     return true;
   }
 
-  Future<void> send() async {
-    final current = state.value;
-    final attempt = current?.pending;
-    if (attempt == null || current!.sending) return;
+  /// Mengirim hasil tertunda. Selesai saat kirimannya berhasil atau gagal, termasuk kiriman yang
+  /// sudah berjalan sebelumnya.
+  Future<void> send() => _inFlight ??= _send().whenComplete(() => _inFlight = null);
+
+  Future<void> _send() async {
+    final attempt = state.value?.pending;
+    if (attempt == null) return;
     _retryTimer?.cancel();
 
     // Diambil sebelum menunggu: ref tidak bisa dipakai lagi jika akun berganti di tengah kiriman.

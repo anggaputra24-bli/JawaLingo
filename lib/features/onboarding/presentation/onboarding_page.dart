@@ -5,13 +5,19 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/xp_pill.dart';
 import '../../auth/data/session.dart';
 import '../../auth/presentation/auth_form.dart';
 
 const _steps = [
-  ('chat', 'Pahami situasinya', 'Baca contoh ngoko dan krama.'),
-  ('target', 'Jawab tiga soal', 'Dua jawaban benar untuk lulus.'),
-  ('flag', 'Kumpulkan XP', 'Dapatkan 10 XP untuk setiap soal baru yang kamu jawab benar.'),
+  (
+    AppIcon('chat'),
+    'Belajar Bahasa Jawa',
+    'Pelajari kosakata Ngoko dan Krama dalam kehidupan sehari-hari.',
+  ),
+  (AppIcon('target'), 'Jelajahi Budaya Jawa', 'Kenali batik, wayang, gamelan, dan tradisi Jawa.'),
+  (XpStar(), 'Selesaikan Misi', 'Ikuti kuis, kumpulkan XP, dan raih berbagai lencana.'),
 ];
 
 class OnboardingPage extends ConsumerStatefulWidget {
@@ -22,7 +28,7 @@ class OnboardingPage extends ConsumerStatefulWidget {
 }
 
 class _OnboardingPageState extends ConsumerState<OnboardingPage> with FormSubmission {
-  /// "Lewati" dan "Mulai" sama-sama menandai pengenalan selesai; router lalu membuka Beranda.
+  /// "Lewati" dan "Ayo belajar" sama-sama menandai pengenalan selesai; router lalu membuka Beranda.
   void _finish() {
     final profile = ref.read(sessionProvider).value;
     if (profile == null) return;
@@ -57,7 +63,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> with FormSubmis
                     ClipRRect(
                       borderRadius: BorderRadius.circular(24),
                       child: SizedBox(
-                        height: 240,
+                        height: 255,
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
@@ -85,8 +91,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> with FormSubmis
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Yuk, belajar memilih kata yang pas saat ngobrol dengan teman, guru, dan '
-                      'keluarga.',
+                      'Aku akan menemanimu menjelajahi bahasa dan budaya Jawa dengan cara yang seru '
+                      'melalui 3 tahapan pembelajaran berikut:',
                       textAlign: TextAlign.center,
                       style: text.bodyMedium!.copyWith(color: AppColors.redup),
                     ),
@@ -97,15 +103,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> with FormSubmis
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: AppColors.pucat,
-                                borderRadius: BorderRadius.circular(cornerRadius),
-                              ),
-                              child: AppIcon(icon),
-                            ),
-                            const SizedBox(width: 12),
+                            IconTile(size: 52, child: icon),
+                            const SizedBox(width: 15),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,7 +126,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> with FormSubmis
               child: Column(
                 children: [
                   if (formError != null) FormErrorBox(formError!),
-                  AppButton(label: 'Mulai', icon: 'arrow', onPressed: busy ? null : _finish),
+                  AppButton(label: 'Ayo belajar', onPressed: busy ? null : _finish),
                 ],
               ),
             ),

@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,38 +38,50 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> with Fo
   Widget build(BuildContext context) {
     if (_sent) {
       return AuthFormPage(
-        title: 'Periksa email',
-        subtitle:
-            'Jika email terdaftar, petunjuk untuk mengganti kata sandi akan dikirim ke alamat '
-            'tersebut.',
-        onBack: context.pop,
+        title: 'Pemulihan akun',
         children: [
-          SvgPicture.asset(
-            'assets/images/jati_membaca.svg',
-            height: 200,
-            excludeFromSemantics: true,
+          const SizedBox(height: 28),
+          const AuthIntro(
+            pose: 'terima_kasih',
+            height: 246,
+            title: 'Periksa emailmu',
+            message:
+                'Jika email terdaftar, kamu akan menerima petunjuk untuk membuat kata sandi baru. '
+                'Cek juga folder spam.',
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 96),
           AppButton(label: 'Kembali ke halaman masuk', onPressed: context.pop),
+          const SizedBox(height: 16),
+          TextButton(
+            onPressed: () => setState(() => _sent = false),
+            child: const Text('Gunakan email lain'),
+          ),
         ],
       );
     }
     return AuthFormPage(
-      title: 'Lupa kata sandi?',
-      subtitle: 'Tulis email akunmu. Kami akan mengirim petunjuk untuk membuat kata sandi baru.',
-      onBack: context.pop,
+      title: 'Pemulihan akun',
       children: [
+        const AuthIntro(
+          pose: 'berpikir',
+          height: 184,
+          title: 'Lupa kata sandi?',
+          message: 'Masukkan email akunmu untuk menerima tautan penggantian kata sandi.',
+        ),
+        const SizedBox(height: 48),
         if (formError != null) FormErrorBox(formError!),
         AppTextField(
           label: 'Email',
           controller: _email,
-          hint: 'nama@email.com',
+          hint: 'raka@example.com',
           errorText: _emailError,
           keyboardType: TextInputType.emailAddress,
           autofillHint: AutofillHints.email,
         ),
-        const SizedBox(height: 24),
-        AppButton(label: busy ? 'Memproses…' : 'Kirim petunjuk', onPressed: busy ? null : _send),
+        const SizedBox(height: 48),
+        AppButton(label: busy ? 'Memproses…' : 'Kirim tautan', onPressed: busy ? null : _send),
+        const SizedBox(height: 16),
+        TextButton(onPressed: context.pop, child: const Text('Kembali ke halaman masuk')),
       ],
     );
   }

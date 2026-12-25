@@ -2,61 +2,69 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
-import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/page_header.dart';
 import '../domain/auth_repository.dart';
 
-/// Kerangka halaman masuk, daftar, dan lupa sandi.
+/// Kerangka halaman masuk, daftar, dan pemulihan akun.
 class AuthFormPage extends StatelessWidget {
-  const AuthFormPage({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.onBack,
-    required this.children,
-  });
+  const AuthFormPage({super.key, required this.title, this.onBack, required this.children});
 
   final String title;
-  final String subtitle;
-  final VoidCallback onBack;
+  final VoidCallback? onBack;
   final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(screenPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            PageHeader(title: title, onBack: onBack),
+            const SizedBox(height: 32),
+            ...children,
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// Gambar Jati, judul, dan penjelasan di tengah.
+class AuthIntro extends StatelessWidget {
+  const AuthIntro({
+    super.key,
+    required this.pose,
+    required this.height,
+    required this.title,
+    required this.message,
+  });
+
+  final String pose;
+  final double height;
+  final String title;
+  final String message;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(screenPadding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: IconButton(
-                  tooltip: 'Kembali',
-                  onPressed: onBack,
-                  icon: const AppIcon('back'),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: SvgPicture.asset(
-                  'assets/images/logo_utama.svg',
-                  height: 34,
-                  semanticsLabel: 'Jawalingo',
-                ),
-              ),
-              const SizedBox(height: 20),
-              Text(title, style: text.headlineMedium),
-              const SizedBox(height: 4),
-              Text(subtitle, style: text.bodyMedium!.copyWith(color: AppColors.redup)),
-              const SizedBox(height: 24),
-              ...children,
-            ],
-          ),
+    return Column(
+      children: [
+        SvgPicture.asset(
+          'assets/images/jati_$pose.svg',
+          height: height,
+          excludeFromSemantics: true,
         ),
-      ),
+        const SizedBox(height: 32),
+        Text(title, textAlign: TextAlign.center, style: text.headlineMedium),
+        const SizedBox(height: 14),
+        Text(
+          message,
+          textAlign: TextAlign.center,
+          style: text.bodyLarge!.copyWith(color: AppColors.redup, height: 1.4),
+        ),
+      ],
     );
   }
 }

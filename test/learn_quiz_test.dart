@@ -125,14 +125,14 @@ void main() {
     for (final (i, letter) in letters.split('').indexed) {
       await tap(tester, letter);
       await tap(tester, 'Periksa jawaban');
-      await tap(tester, i == letters.length - 1 ? 'Lihat hasil' : 'Lanjut');
+      await tap(tester, i == letters.length - 1 ? 'Lihat hasil' : 'Soal berikutnya');
     }
   }
 
   testWidgets('U04 M02 menyebut prasyarat; membaca materi tidak menambah progres', (tester) async {
     await open(tester);
-    expect(find.text('Luluskan Misi 01 dulu'), findsOneWidget);
-    expect(find.text('MISI 01 / TERSEDIA'), findsOneWidget);
+    expect(find.text('Terkunci · Luluskan Misi 01 dulu'), findsOneWidget);
+    expect(find.text('Tersedia · Mulai latihan'), findsOneWidget);
 
     await tap(tester, 'Kata sehari-hari');
     expect(find.textContaining('Luluskan Misi 01 dulu dengan minimal 2'), findsOneWidget);
@@ -156,7 +156,7 @@ void main() {
     await openQuiz(tester, 'Unggah-ungguh basa');
     await tap(tester, 'A');
     await tap(tester, 'Periksa jawaban');
-    await tap(tester, 'Lanjut');
+    await tap(tester, 'Soal berikutnya');
 
     final check = find.widgetWithText(FilledButton, 'Periksa jawaban');
     expect(tester.widget<FilledButton>(check).onPressed, isNull, reason: 'belum memilih');
@@ -166,12 +166,12 @@ void main() {
     await tester.tap(check); // ketukan ganda sebelum layar digambar ulang
     await tester.pumpAndSettle();
     expect(find.text('2/3'), findsOneWidget, reason: 'belum pindah soal');
-    expect(find.text('Bener! Jawabanmu tepat.'), findsOneWidget);
+    expect(find.text('Jawabanmu tepat!'), findsOneWidget);
     expect(find.textContaining('tindakanmu sendiri dengan nedha'), findsOneWidget);
     await tap(tester, 'C'); // sudah terkunci
-    expect(find.text('Bener! Jawabanmu tepat.'), findsOneWidget);
+    expect(find.text('Jawabanmu tepat!'), findsOneWidget);
 
-    await tap(tester, 'Lanjut');
+    await tap(tester, 'Soal berikutnya');
     await answer(tester, 'A');
     expect(find.text('Apik tenan!'), findsOneWidget);
     expect(find.text('+20'), findsOneWidget);
@@ -183,21 +183,21 @@ void main() {
     await openQuiz(tester, 'Salam dan sapaan');
 
     await answer(tester, 'BBA');
-    expect(find.text('Coba lagi, yuk!'), findsOneWidget);
+    expect(find.text('Ayo coba lagi!'), findsOneWidget);
     expect(find.text('+10'), findsOneWidget);
     expect(find.text('Pelajari lagi'), findsOneWidget);
     expect(progress().xp, 10);
 
     await tap(tester, 'Ulangi kuis');
     await answer(tester, 'BAA');
-    expect(find.text('Lanjut ke Misi 02'), findsOneWidget);
+    expect(find.text('Lanjut ke misi 02'), findsOneWidget);
     expect(progress().xp, 20);
 
-    await tap(tester, 'Ulangi kuis');
+    await tap(tester, 'Ulangi latihan');
     await answer(tester, 'ABA');
     expect(find.text('+0'), findsOneWidget);
-    expect(find.text('0/3'), findsOneWidget);
-    expect(find.text('2/3'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
+    expect(find.textContaining('Nilai terbaik 2/3'), findsOneWidget);
     expect(find.textContaining('misi ini tetap lulus'), findsOneWidget);
     expect(progress().xp, 20);
 
@@ -215,8 +215,8 @@ void main() {
     await tap(tester, 'Keluar dari kuis');
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('MISI 01 / LULUS'), findsOneWidget);
-    expect(find.text('MISI 02 / TERSEDIA'), findsOneWidget);
+    expect(find.text('Lulus · 2/3'), findsOneWidget);
+    expect(find.text('Tersedia · Lanjutkan latihan'), findsOneWidget);
   });
 
   testWidgets('kembali saat kuis: tetap belajar mempertahankan pilihan, keluar membuangnya', (
@@ -227,7 +227,7 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
     await tap(tester, 'B');
     await tap(tester, 'Periksa jawaban');
-    await tap(tester, 'Lanjut');
+    await tap(tester, 'Soal berikutnya');
     await tap(tester, 'A');
 
     // Aplikasi sempat ke latar belakang.
@@ -255,7 +255,7 @@ void main() {
     await open(tester, passed: 7);
     await openQuiz(tester, 'Jelajah budaya');
     await answer(tester, 'ABC');
-    expect(find.text('Kembali ke daftar misi'), findsOneWidget);
+    expect(find.text('Kembali ke beranda'), findsOneWidget);
     expect(progress().xp, 240);
   });
 
@@ -333,14 +333,13 @@ void main() {
     expect(progress().badges, hasLength(3));
 
     now = now.add(const Duration(days: 1));
-    await tap(tester, 'Ulangi kuis');
+    await tap(tester, 'Ulangi latihan');
     await answer(tester, 'ABC');
     expect(find.text('+0'), findsOneWidget);
     expect(progress().xp, 240);
     expect(progress().reachedTargetAt(now), isTrue);
 
-    await tap(tester, 'Kembali ke daftar misi');
-    await tap(tester, 'Beranda');
+    await tap(tester, 'Kembali ke beranda');
     expect(find.text('Pilih latihan'), findsOneWidget);
     expect(find.text('240 XP'), findsOneWidget);
   });
@@ -354,7 +353,7 @@ void main() {
     expect(find.textContaining('skor sementara 2/3'), findsOneWidget);
     await tap(tester, 'Kembali ke daftar misi');
     expect(progress().xp, 0);
-    expect(find.text('MISI 02 / TERKUNCI'), findsOneWidget);
+    expect(find.text('Terkunci · Luluskan Misi 01 dulu'), findsOneWidget);
     await tap(tester, 'Salam dan sapaan');
     expect(
       tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Mulai kuis')).onPressed,
@@ -435,7 +434,7 @@ void main() {
     for (final letter in ['B', 'A', 'C']) {
       await tap(tester, letter);
       await tap(tester, 'Periksa jawaban');
-      if (letter != 'C') await tap(tester, 'Lanjut');
+      if (letter != 'C') await tap(tester, 'Soal berikutnya');
     }
     expect(find.textContaining('Hasil belum tersimpan di HP'), findsOneWidget);
     expect(repository.requests, 0);
@@ -457,7 +456,11 @@ void main() {
       await open(tester, passed: 4, width: width, textScale: 1.5, tab: 'Beranda');
       await check();
       await tap(tester, 'Target harian');
-      expect(find.text('Buka Misi 05'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Lanjutkan misi 05'),
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
       await check();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -473,13 +476,18 @@ void main() {
       await tester.pumpAndSettle();
       await check();
       await tap(tester, 'Tetap belajar');
-      await tap(tester, 'Lanjut');
+      await tap(tester, 'Soal berikutnya');
       repository.faults.add(Fault.requestLost);
       await answer(tester, 'BC');
       expect(find.text('Menunggu sinkronisasi'), findsOneWidget);
       await check();
       await tap(tester, 'Coba lagi');
       await check();
+      await tester.scrollUntilVisible(
+        find.text('Tinjau jawaban'),
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
       await tap(tester, 'Tinjau jawaban');
       await check();
       semantics.dispose();

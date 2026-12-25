@@ -92,7 +92,6 @@ class _LockedMission extends StatelessWidget {
         const SizedBox(height: 24),
         AppButton(
           label: 'Buka Misi ${missionNumber(next)}',
-          icon: 'arrow',
           onPressed: () => openMission(context, next),
         ),
       ],

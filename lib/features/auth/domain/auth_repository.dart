@@ -6,6 +6,10 @@ enum AuthFailure implements Exception {
   weakPassword('Kata sandi terlalu mudah ditebak. Coba yang lebih panjang.'),
   invalidEmail('Format email belum benar. Contoh: nama@email.com'),
   network('Tidak ada koneksi. Periksa internetmu, lalu coba lagi.'),
+  wrongPassword('Kata sandi belum tepat. Coba lagi.'),
+  deletionIncomplete(
+    'Akunmu belum terhapus seluruhnya. Periksa koneksi, lalu coba lagi untuk melanjutkan.',
+  ),
   tooManyRequests('Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.'),
   unknown('Ada kendala. Coba lagi sebentar lagi.');
 
@@ -30,5 +34,13 @@ abstract interface class AuthRepository {
 
   Future<void> completeOnboarding(String userId);
 
+  /// Butuh koneksi, supaya nama yang belum tercatat di server tidak tampak tersimpan.
+  Future<void> updateName(String userId, String name);
+
+  /// Keluar sekaligus menghapus salinan data akun di perangkat.
   Future<void> signOut();
+
+  /// Memverifikasi ulang [password], menghapus akun lewat server, lalu keluar. Jika gagal di tengah,
+  /// panggil lagi untuk melanjutkan.
+  Future<void> deleteAccount(String password);
 }

@@ -42,6 +42,8 @@ class Progress {
   // R01: nilai terbaik tidak pernah turun, jadi kelulusan permanen.
   bool isPassed(String missionId) => (bestScores[missionId] ?? 0) >= passingScore;
 
+  int get passedCount => bestScores.keys.where(isPassed).length;
+
   // R02
   MissionStatus statusOf(Mission mission, List<Mission> missions) {
     if (isPassed(mission.missionId)) return MissionStatus.passed;
@@ -70,7 +72,6 @@ class Progress {
 
   // R07: syaratnya tidak pernah berkurang, jadi lencana tidak bisa hilang.
   Set<LearningBadge> get badges {
-    final passedCount = bestScores.keys.where(isPassed).length;
     return {
       if (passedCount >= 1) LearningBadge.langkahPertama,
       if (xp >= 30) LearningBadge.rajinSinau,

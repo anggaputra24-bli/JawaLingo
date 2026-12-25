@@ -8,6 +8,9 @@ class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({this.profile});
 
   Profile? profile;
+
+  /// Akun yang bisa dimasuki, menurut email. Email lain masuk sebagai Raka.
+  final accounts = <String, Profile>{};
   AuthFailure? failure;
   Object? profileError;
 
@@ -50,7 +53,8 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> signIn({required String email, required String password}) => _run(
     'signIn $email',
-    () => const Profile(userId: 'lama', displayName: 'Raka', onboardingDone: true),
+    () =>
+        accounts[email] ?? const Profile(userId: 'lama', displayName: 'Raka', onboardingDone: true),
   );
 
   @override
@@ -61,6 +65,24 @@ class FakeAuthRepository implements AuthRepository {
     'onboarding $userId',
     () => Profile(userId: userId, displayName: profile!.displayName, onboardingDone: true),
   );
+
+  @override
+  Future<void> updateName(String userId, String name) => _run('nama $name', () {
+    final renamed = Profile(
+      userId: userId,
+      displayName: name.trim(),
+      onboardingDone: true,
+      email: profile!.email,
+    );
+    accounts[profile!.email] = renamed;
+    return renamed;
+  });
+
+  @override
+  Future<void> deleteAccount(String password) => _run('hapus $password', () {
+    accounts.remove(profile!.email);
+    return null;
+  });
 
   @override
   Future<void> signOut() => _run('signOut', () => null);

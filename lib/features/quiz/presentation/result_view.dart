@@ -4,8 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/page_header.dart';
 import '../../learn/data/learn_data.dart';
 import '../../learn/domain/mission.dart';
 import '../../learn/domain/question.dart';
@@ -51,13 +50,7 @@ class ResultView extends StatelessWidget {
         ? 'Kamu lulus misi ${mission.title}.'
         : best >= passingScore
         ? 'Nilai terbaikmu tetap $best/$questionsPerMission dan misi ini tetap lulus.'
-        : 'Kamu butuh minimal $passingScore jawaban benar untuk lulus. Pelajari lagi contohnya, '
-              'lalu ulangi kuisnya.';
-    final review = AppButton(
-      label: 'Tinjau jawaban',
-      secondary: true,
-      onPressed: () => _review(context),
-    );
+        : 'Perlu $passingScore jawaban benar untuk lulus.';
 
     return ListView(
       padding: const EdgeInsets.all(screenPadding),
@@ -65,81 +58,86 @@ class ResultView extends StatelessWidget {
         Row(
           children: [
             Expanded(child: Text('HASIL MISI ${missionNumber(mission)}', style: text.labelSmall)),
-            IconButton(
-              tooltip: 'Tutup',
-              onPressed: () => context.go('/belajar'),
-              icon: const AppIcon('x'),
-            ),
+            PlainCloseButton(tooltip: 'Tutup', onPressed: () => context.go('/belajar')),
           ],
         ),
-        SvgPicture.asset(
-          'assets/images/jati_${passed ? 'berhasil' : 'berpikir'}.svg',
-          height: 190,
-          excludeFromSemantics: true,
+        Center(
+          child: SizedBox(
+            width: 250,
+            height: 250,
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                Container(
+                  width: 226,
+                  height: 226,
+                  decoration: BoxDecoration(
+                    color: passed ? AppColors.pucat : AppColors.krem,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                SvgPicture.asset(
+                  'assets/images/jati_${passed ? 'berhasil' : 'berpikir'}.svg',
+                  height: 250,
+                  excludeFromSemantics: true,
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 28),
         Text(
-          passed ? 'Apik tenan!' : 'Coba lagi, yuk!',
+          passed ? 'Apik tenan!' : 'Ayo coba lagi!',
           textAlign: TextAlign.center,
-          style: text.headlineMedium,
+          style: text.headlineMedium!.copyWith(fontSize: 29),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         Text(
           message,
           textAlign: TextAlign.center,
-          style: text.bodyMedium!.copyWith(color: AppColors.redup),
+          style: text.bodyLarge!.copyWith(color: AppColors.redup),
         ),
-        const SizedBox(height: 20),
-        AppCard(
+        const SizedBox(height: 32),
+        IntrinsicHeight(
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Stat(value: '$score/$questionsPerMission', label: 'Benar'),
-              _Stat(value: '+$xpDelta', label: 'XP baru'),
-              _Stat(value: '$best/$questionsPerMission', label: 'Terbaik'),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        AppCard(
-          color: AppColors.pucat,
-          child: Row(
-            children: [
-              SvgPicture.asset('assets/images/streak.svg', width: 28, excludeFromSemantics: true),
+              _Stat(value: '$score', label: 'Jawaban benar'),
               const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Target harian tercapai', style: text.titleMedium),
-                    Text(
-                      '${progress.streakAt(attempt.finishedAt)} hari belajar beruntun',
-                      style: text.bodySmall,
-                    ),
-                  ],
-                ),
+              _Stat(
+                value: '+$xpDelta',
+                label: 'XP baru',
+                color: AppColors.krem,
+                valueColor: AppColors.soga,
               ),
             ],
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
+        Text(
+          '$questionsPerMission soal  ·  Nilai terbaik $best/$questionsPerMission',
+          textAlign: TextAlign.center,
+          style: text.bodyMedium!.copyWith(color: AppColors.redup),
+        ),
+        const SizedBox(height: 32),
         if (passed) ...[
           AppButton(
-            label: next == null
-                ? 'Kembali ke daftar misi'
-                : 'Lanjut ke Misi ${missionNumber(next)}',
-            onPressed: () => next == null ? context.go('/belajar') : openMission(context, next),
+            label: next == null ? 'Kembali ke beranda' : 'Lanjut ke misi ${missionNumber(next)}',
+            onPressed: () => next == null ? context.go('/beranda') : openMission(context, next),
           ),
-          const SizedBox(height: 12),
-          review,
-          TextButton(onPressed: onRestart, child: const Text('Ulangi kuis')),
+          const SizedBox(height: 16),
+          AppButton(label: 'Ulangi latihan', secondary: true, onPressed: onRestart),
         ] else ...[
-          AppButton(label: 'Pelajari lagi', onPressed: () => openMission(context, mission)),
-          const SizedBox(height: 12),
-          AppButton(label: 'Ulangi kuis', secondary: true, onPressed: onRestart),
-          const SizedBox(height: 12),
-          review,
+          AppButton(label: 'Ulangi kuis', onPressed: onRestart),
+          const SizedBox(height: 16),
+          AppButton(
+            label: 'Pelajari lagi',
+            secondary: true,
+            onPressed: () => openMission(context, mission),
+          ),
         ],
+        const SizedBox(height: 8),
+        TextButton(onPressed: () => _review(context), child: const Text('Tinjau jawaban')),
       ],
     );
   }
@@ -210,23 +208,42 @@ class PendingResultView extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
+  const _Stat({
+    required this.value,
+    required this.label,
+    this.color = AppColors.pucat,
+    this.valueColor = AppColors.zamrud,
+  });
 
   final String value;
   final String label;
+  final Color color;
+  final Color valueColor;
 
   @override
-  Widget build(BuildContext context) => Expanded(
-    child: MergeSemantics(
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: Theme.of(context).textTheme.titleLarge!.copyWith(color: AppColors.zamrud),
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Expanded(
+      child: MergeSemantics(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20)),
+          child: Column(
+            children: [
+              Text(value, style: text.headlineMedium!.copyWith(fontSize: 31, color: valueColor)),
+              const SizedBox(height: 8),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: text.bodyMedium!.copyWith(
+                  color: AppColors.redup,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
           ),
-          Text(label, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

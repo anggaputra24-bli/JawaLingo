@@ -12,11 +12,12 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     color: color,
-    shape: borderColor == null
+    // Kartu berwarna di desain tidak bergaris.
+    shape: borderColor == null && color == null
         ? null
         : RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: BorderSide(color: borderColor!),
+            borderRadius: BorderRadius.circular(20),
+            side: borderColor == null ? BorderSide.none : BorderSide(color: borderColor!),
           ),
     child: InkWell(
       onTap: onTap,

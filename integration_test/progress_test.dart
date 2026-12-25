@@ -34,6 +34,9 @@ class CuttableRepository implements ProgressRepository {
   Stream<Progress> watchProgress(String userId) => _server.watchProgress(userId);
 
   @override
+  Stream<List<AttemptRecord>> watchAttempts(String userId) => _server.watchAttempts(userId);
+
+  @override
   Future<void> checkConnection(String userId) => _server.checkConnection(userId);
 
   @override
@@ -143,8 +146,8 @@ void main() {
       await tap(tester, letter);
       await tester.pumpAndSettle();
       await tap(tester, 'Periksa jawaban');
-      await waitFor(tester, find.text(i == 2 ? 'Lihat hasil' : 'Lanjut'));
-      await tap(tester, i == 2 ? 'Lihat hasil' : 'Lanjut');
+      await waitFor(tester, find.text(i == 2 ? 'Lihat hasil' : 'Soal berikutnya'));
+      await tap(tester, i == 2 ? 'Lihat hasil' : 'Soal berikutnya');
       await tester.pumpAndSettle();
     }
     await waitFor(tester, find.textContaining('skor sementara 2/3'));

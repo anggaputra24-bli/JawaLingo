@@ -89,7 +89,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
               ),
 
               section('Tombol'),
-              AppButton(label: 'Lanjut belajar', icon: 'arrow', onPressed: () {}),
+              AppButton(label: 'Lanjut belajar', onPressed: () {}),
               const SizedBox(height: 12),
               AppButton(label: 'Tinjau jawaban', secondary: true, onPressed: () {}),
               const SizedBox(height: 12),

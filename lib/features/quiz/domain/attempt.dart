@@ -34,3 +34,6 @@ class Attempt {
     'finishedAt': finishedAt.millisecondsSinceEpoch,
   };
 }
+
+/// Percobaan yang sudah dinilai server.
+typedef AttemptRecord = ({Attempt attempt, int score, int xpDelta});

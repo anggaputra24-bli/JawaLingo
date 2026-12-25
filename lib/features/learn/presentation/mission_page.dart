@@ -39,13 +39,13 @@ class MissionPage extends ConsumerWidget {
                       'Misi ${missionNumber(mission)} dari '
                       '${data.content.missions.length.toString().padLeft(2, '0')}',
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 28),
                 PendingCard(data: data),
                 Text(mission.category, style: text.labelSmall),
                 Text(mission.title, style: text.headlineMedium),
-                const SizedBox(height: 4),
+                const SizedBox(height: 8),
                 const Wrap(
-                  spacing: 16,
+                  spacing: 48,
                   runSpacing: 4,
                   children: [
                     _Fact(icon: 'clock', label: '3–5 menit'),
@@ -57,7 +57,7 @@ class MissionPage extends ConsumerWidget {
                 const SizedBox(height: 16),
                 JatiBubble(mission.body, pose: 'membaca'),
                 const SizedBox(height: 24),
-                Text('Contoh penggunaan', style: text.titleMedium),
+                Text('Contoh penggunaan', style: text.titleLarge),
                 const SizedBox(height: 12),
                 AppCard(
                   child: Column(
@@ -65,10 +65,10 @@ class MissionPage extends ConsumerWidget {
                     children: [for (final example in mission.examples) _ExampleItem(example)],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 20),
                 Text(
-                  'Jawab minimal $passingScore dari $questionsPerMission soal dengan benar untuk '
-                  'lulus. Kamu boleh mengulang kapan saja.',
+                  'Jawab minimal $passingScore soal dengan benar untuk lulus.',
+                  textAlign: TextAlign.center,
                   style: text.bodySmall,
                 ),
               ],
@@ -78,7 +78,6 @@ class MissionPage extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(screenPadding, 8, screenPadding, 20),
             child: AppButton(
               label: 'Mulai kuis',
-              icon: 'arrow',
               onPressed: hasPending ? null : () => context.push('/kuis/${mission.missionId}'),
             ),
           ),
@@ -98,9 +97,13 @@ class _Fact extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      AppIcon(icon, color: AppColors.redup, size: 18),
+      AppIcon(icon, size: 18),
       const SizedBox(width: 6),
-      Text(label, style: Theme.of(context).textTheme.bodySmall),
+      Text(
+        label,
+        style: Theme.of(context).textTheme.bodySmall!
+            .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+      ),
     ],
   );
 }
@@ -124,7 +127,9 @@ class _ExampleItem extends StatelessWidget {
         children: [
           Text(
             example.jawa,
-            style: hasAksara(example.jawa) ? text.headlineMedium : text.titleMedium,
+            style: (hasAksara(example.jawa) ? text.headlineMedium! : text.titleMedium!).copyWith(
+              color: AppColors.zamrud,
+            ),
             semanticsLabel: aksaraLabel(example.jawa),
           ),
           Text(example.arti, style: text.bodySmall),

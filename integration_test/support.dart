@@ -49,7 +49,7 @@ Future<void> openSignIn(WidgetTester tester, {List<Override> overrides = const [
 }
 
 Future<void> register(WidgetTester tester, String email) async {
-  await tap(tester, 'Buat akun');
+  await tap(tester, 'Buat akun baru');
   await waitFor(tester, find.text('Daftar'));
   await fill(tester, ['  Raka  ', email, 'rahasia1', 'rahasia1']);
   await tap(tester, 'Daftar');
@@ -61,6 +61,11 @@ Future<void> register(WidgetTester tester, String email) async {
 Future<void> signOut(WidgetTester tester) async {
   await tap(tester, 'Profil');
   await tester.pumpAndSettle();
+  await waitFor(tester, find.text('Pengaturan akun'));
+  await tap(tester, 'Pengaturan akun');
+  await waitFor(tester, find.text('Keluar dari akun'));
+  await tap(tester, 'Keluar dari akun');
+  await waitFor(tester, find.text('Keluar dari akun?'));
   await tap(tester, 'Keluar');
   await waitFor(tester, find.byType(WelcomePage));
   await waitFor(tester, find.text('Mulai'));

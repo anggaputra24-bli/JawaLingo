@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/auth_repository.dart';
@@ -79,7 +80,7 @@ void main() {
 
   testWidgets('daftar: konfirmasi salah ditolak, lalu Lewati membuka Beranda', (tester) async {
     await openSignIn(tester);
-    await tap(tester, 'Buat akun');
+    await tap(tester, 'Buat akun baru');
     await tester.enterText(field(0), '  Raka  ');
     await tester.enterText(field(1), 'raka@email.com');
     await tester.enterText(field(2), 'rahasia1');
@@ -97,10 +98,10 @@ void main() {
     expect(repository.calls.last, 'onboarding baru');
   });
 
-  testWidgets('Mulai di pengenalan juga membuka Beranda', (tester) async {
+  testWidgets('Ayo belajar di pengenalan juga membuka Beranda', (tester) async {
     repository.profile = const Profile(userId: 'a', displayName: 'Raka', onboardingDone: false);
     await open(tester);
-    await tap(tester, 'Mulai');
+    await tap(tester, 'Ayo belajar');
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(repository.calls, ['onboarding a']);
   });
@@ -128,8 +129,8 @@ void main() {
     await tester.enterText(field(0), 'raka@email.com');
     await tester.enterText(field(1), 'rahasia1');
     // Dua ketukan sebelum layar sempat digambar ulang.
-    await tester.tap(find.text('Masuk'));
-    await tester.tap(find.text('Masuk'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
     await tester.pump();
     expect(find.text('Memproses…'), findsOneWidget);
     expect(repository.calls, ['signIn raka@email.com']);
@@ -137,21 +138,41 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('panduan bisa dibaca sebelum masuk dan mengarah ke halaman masuk', (tester) async {
+    await openSignIn(tester);
+    await tap(tester, 'Lihat panduan belajar');
+    expect(find.text('Cara belajar'), findsOneWidget);
+    await tap(tester, 'Pilih misi');
+    expect(find.byType(SignInPage), findsOneWidget);
+  });
+
+  testWidgets('Pilih misi di panduan membuka Belajar jika sudah masuk', (tester) async {
+    repository.profile = const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true);
+    await open(tester);
+    GoRouter.of(tester.element(find.byType(NavigationBar))).push('/panduan');
+    await tester.pumpAndSettle();
+    await tap(tester, 'Pilih misi');
+    expect(find.text('Sinau basa'), findsOneWidget);
+  });
+
   testWidgets('lupa sandi menampilkan pesan netral lalu kembali ke halaman masuk', (tester) async {
     await openSignIn(tester);
     await tap(tester, 'Lupa kata sandi?');
     await tester.enterText(field(0), 'bukan-email');
-    await tap(tester, 'Kirim petunjuk');
+    await tap(tester, 'Kirim tautan');
     expect(repository.calls, isEmpty);
     await tester.enterText(field(0), 'raka@email.com');
-    await tap(tester, 'Kirim petunjuk');
+    await tap(tester, 'Kirim tautan');
     expect(
       find.text(
-        'Jika email terdaftar, petunjuk untuk mengganti kata sandi akan dikirim ke alamat '
-        'tersebut.',
+        'Jika email terdaftar, kamu akan menerima petunjuk untuk membuat kata sandi baru. '
+        'Cek juga folder spam.',
       ),
       findsOneWidget,
     );
+    await tap(tester, 'Gunakan email lain');
+    expect(find.text('raka@email.com'), findsOneWidget);
+    await tap(tester, 'Kirim tautan');
     await tap(tester, 'Kembali ke halaman masuk');
     expect(find.byType(SignInPage), findsOneWidget);
   });
@@ -160,7 +181,9 @@ void main() {
     repository.profile = const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true);
     await open(tester);
     expect(find.byType(NavigationBar), findsOneWidget);
-    await tap(tester, 'Profil');
+    GoRouter.of(tester.element(find.byType(NavigationBar))).push('/pengaturan');
+    await tester.pumpAndSettle();
+    await tap(tester, 'Keluar dari akun');
     await tap(tester, 'Keluar');
     expect(find.byType(WelcomePage), findsOneWidget);
   });
@@ -191,7 +214,7 @@ void main() {
       await tap(tester, 'Mulai');
       await tap(tester, 'Masuk'); // memunculkan pesan kesalahan kolom
       await check(SignInPage);
-      await tap(tester, 'Buat akun');
+      await tap(tester, 'Buat akun baru');
       await tap(tester, 'Daftar');
       await check(SignUpPage);
       await tester.enterText(field(0), 'Raka');

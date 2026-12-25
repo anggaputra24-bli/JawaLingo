@@ -1,13 +1,19 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../quiz/data/progress_repository.dart' show functionsRegion;
 import '../domain/auth_repository.dart';
 import '../domain/profile.dart';
 import 'firebase_auth_repository.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => FirebaseAuthRepository(FirebaseAuth.instance, FirebaseFirestore.instance),
+  (ref) => FirebaseAuthRepository(
+    FirebaseAuth.instance,
+    FirebaseFirestore.instance,
+    FirebaseFunctions.instanceFor(region: functionsRegion),
+  ),
 );
 
 final _userIdProvider = StreamProvider<String?>(

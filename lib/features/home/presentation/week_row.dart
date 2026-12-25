@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/wib_date.dart';
-import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/done_badge.dart';
 import '../../quiz/domain/progress.dart';
 
 const _dayNames = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
@@ -63,33 +63,29 @@ class _Day extends StatelessWidget {
         children: [
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
-              name.substring(0, 3),
-              style: small.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Text(name.substring(0, 3), style: small.copyWith(fontWeight: FontWeight.w700)),
             ),
           ),
-          const SizedBox(height: 6),
-          Container(
-            width: 34,
-            height: 34,
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: studied
-                  ? AppColors.zamrud
-                  : isToday
-                  ? AppColors.mentega
-                  : AppColors.pudar,
-              border: isToday ? Border.all(color: AppColors.jingga, width: 2) : null,
+          const SizedBox(height: 10),
+          if (studied)
+            const DoneBadge(size: 34)
+          else
+            Container(
+              width: 34,
+              height: 34,
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isToday ? AppColors.krem : AppColors.pudar,
+              ),
+              child: FittedBox(
+                child: isToday
+                    ? SvgPicture.asset('assets/images/streak.svg')
+                    : Text('${date.day}', style: small.copyWith(fontWeight: FontWeight.w700)),
+              ),
             ),
-            child: FittedBox(
-              child: studied
-                  ? const AppIcon('tick', color: AppColors.putih)
-                  : isToday
-                  ? SvgPicture.asset('assets/images/streak.svg')
-                  : Text('${date.day}', style: small),
-            ),
-          ),
         ],
       ),
     );

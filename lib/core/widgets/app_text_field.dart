@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/theme.dart';
+import 'app_icon.dart';
+
 /// Kolom input dengan label di atasnya.
 class AppTextField extends StatelessWidget {
   const AppTextField({
@@ -11,6 +14,8 @@ class AppTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     this.autofillHint,
+    this.icon,
+    this.readOnly = false,
   });
 
   final String label;
@@ -20,6 +25,8 @@ class AppTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final String? autofillHint;
+  final String? icon;
+  final bool readOnly;
 
   @override
   // Label dan kolom digabung supaya pembaca layar menyebut nama kolomnya.
@@ -31,14 +38,26 @@ class AppTextField extends StatelessWidget {
           label,
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w700),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 7),
         TextField(
           controller: controller,
           obscureText: obscureText,
+          readOnly: readOnly,
           keyboardType: keyboardType,
           autofillHints: autofillHint == null ? null : [autofillHint!],
-          style: Theme.of(context).textTheme.bodyLarge,
-          decoration: InputDecoration(hintText: hint, errorText: errorText),
+          style: Theme.of(context).textTheme.bodyLarge!
+              .copyWith(color: readOnly ? AppColors.redup : null),
+          decoration: InputDecoration(
+            hintText: hint,
+            errorText: errorText,
+            prefixIcon: icon == null
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.only(left: 16, right: 12),
+                    child: AppIcon(icon!, size: 20),
+                  ),
+            prefixIconConstraints: const BoxConstraints(),
+          ),
         ),
       ],
     ),

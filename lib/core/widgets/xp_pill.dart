@@ -62,3 +62,12 @@ class _Pill extends StatelessWidget {
     ),
   );
 }
+
+/// Bintang XP sebagai ikon.
+class XpStar extends StatelessWidget {
+  const XpStar({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      SvgPicture.asset('assets/images/xp.svg', width: 26, excludeFromSemantics: true);
+}

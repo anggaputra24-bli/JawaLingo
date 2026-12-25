@@ -44,8 +44,8 @@ Cari IPv4 Wi-Fi laptop dengan `ipconfig`, lalu buka `http://<IPv4>:8090` di Safa
 flutter analyze
 flutter test
 npm run test:rules                  # aturan Firestore; butuh server lokal
-npm run test:functions              # penilaian di server; butuh server lokal
-flutter test integration_test       # U01, U02, U09-U11; butuh server lokal dan emulator Android
+npm run test:functions              # penilaian dan hapus akun di server; butuh server lokal
+flutter test integration_test       # U01-U03, U09-U11; butuh server lokal dan emulator Android
 dart run tool/content_report.dart   # memperbarui docs/KONTEN_DRAFT.md
 ```
 

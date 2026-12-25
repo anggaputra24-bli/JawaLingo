@@ -91,17 +91,16 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    // Beranda dan Belajar sudah punya halaman asli; tab lain masih halaman sementara berjudul nama tab.
-    await tester.tap(find.text('Belajar').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Sinau basa'), findsOneWidget);
-    await tester.tap(find.text('Beranda').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Halo, Raka!'), findsOneWidget);
-    for (final label in ['Kamus', 'Budaya', 'Profil']) {
-      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
+    for (final (tab, content) in [
+      ('Belajar', 'Sinau basa'),
+      ('Kamus', 'Bausastra'),
+      ('Budaya', 'Jelajah budaya'),
+      ('Profil', 'Profilku'),
+      ('Beranda', 'Halo, Raka!'),
+    ]) {
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(tab)));
       await tester.pumpAndSettle();
-      expect(find.text(label), findsNWidgets(2), reason: 'judul halaman dan label tab');
+      expect(find.text(content), findsOneWidget);
     }
   });
 }

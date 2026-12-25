@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/clock.dart';
-import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/xp_pill.dart';
@@ -48,7 +47,7 @@ class HomePage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
               Text('Halo, $name!', style: text.headlineMedium),
               Text(
                 'Ayo, sinau basa Jawa bareng Jati.',
@@ -73,32 +72,27 @@ class HomePage extends ConsumerWidget {
                       spacing: 12,
                       children: [
                         Text('Target harian', style: text.titleMedium),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              '${progress.reachedTargetAt(now) ? 1 : 0}/1 kuis',
-                              style: text.bodyMedium!.copyWith(
-                                color: AppColors.zamrud,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const AppIcon('next', size: 20),
-                          ],
+                        Text(
+                          '${progress.reachedTargetAt(now) ? 1 : 0}/1 kuis',
+                          style: text.bodyMedium!.copyWith(
+                            color: AppColors.zamrud,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                     WeekRow(progress: progress, now: now),
+                    const SizedBox(height: 6),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text('Pilihan Jati', style: text.titleLarge),
+                  Text('Pilihan Untukmu', style: text.titleLarge),
                   TextButton(
                     onPressed: () => context.go('/belajar'),
                     child: const Text('Semua misi'),
@@ -116,7 +110,7 @@ class HomePage extends ConsumerWidget {
                         title: data.content.dictionary.first.krama!,
                         image: 'buku',
                         color: AppColors.pucat,
-                        onTap: () => context.go('/kamus'),
+                        onTap: () => context.push('/kata/${data.content.dictionary.first.wordId}'),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -126,7 +120,9 @@ class HomePage extends ConsumerWidget {
                         title: data.content.articles.first.name,
                         image: 'batik',
                         color: AppColors.krem,
-                        onTap: () => context.go('/budaya'),
+                        labelColor: AppColors.soga,
+                        onTap: () =>
+                            context.push('/bacaan/${data.content.articles.first.articleId}'),
                       ),
                     ),
                   ],
@@ -167,18 +163,18 @@ class _Recommendation extends StatelessWidget {
           ),
           if (!largeText)
             Positioned(
-              right: -16,
-              bottom: -4,
+              right: 4,
+              bottom: -2,
               child: SvgPicture.asset(
                 'assets/images/jati_kedip.svg',
-                height: 190,
+                height: 186,
                 excludeFromSemantics: true,
               ),
             ),
           FractionallySizedBox(
             widthFactor: largeText ? 1 : 0.62,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 200),
+              constraints: const BoxConstraints(minHeight: 209),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -202,14 +198,26 @@ class _Recommendation extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(mission?.title ?? 'Nilaimu sempurna!', style: text.titleLarge),
                     const SizedBox(height: 16),
-                    AppButton(
-                      label: mission == null
-                          ? 'Pilih latihan'
-                          : progress.isPassed(mission.missionId)
-                          ? 'Latihan lagi'
-                          : progress.bestScores.isEmpty
-                          ? 'Mulai belajar'
-                          : 'Lanjut belajar',
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(155, 48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(cornerRadius),
+                        ),
+                        textStyle: text.bodyMedium!.copyWith(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      child: Text(
+                        mission == null
+                            ? 'Pilih latihan'
+                            : progress.isPassed(mission.missionId)
+                            ? 'Latihan lagi'
+                            : progress.bestScores.isEmpty
+                            ? 'Mulai belajar'
+                            : 'Lanjut belajar',
+                      ),
                       onPressed: () =>
                           mission == null ? context.go('/belajar') : openMission(context, mission),
                     ),
@@ -230,6 +238,7 @@ class _Pick extends StatelessWidget {
     required this.title,
     required this.image,
     required this.color,
+    this.labelColor = AppColors.zamrud,
     required this.onTap,
   });
 
@@ -237,28 +246,49 @@ class _Pick extends StatelessWidget {
   final String title;
   final String image;
   final Color color;
+  final Color labelColor;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => AppCard(
-    color: color,
-    onTap: onTap,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: Theme.of(context).textTheme.labelSmall),
-        Text(title, style: Theme.of(context).textTheme.titleMedium),
-        const Spacer(),
-        const SizedBox(height: 8),
-        Align(
-          alignment: Alignment.bottomRight,
-          child: SvgPicture.asset(
-            'assets/images/$image.svg',
-            height: 84,
-            excludeFromSemantics: true,
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Material(
+      color: color,
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(13, 13, 6, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: text.labelSmall!.copyWith(color: labelColor)),
+              const SizedBox(height: 4),
+              Text(title, style: text.titleMedium),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const AppIcon('arrow'),
+                  // Bagian bawah gambar terpotong tepi kartu seperti di desain.
+                  ClipRect(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      heightFactor: 0.94,
+                      child: SvgPicture.asset(
+                        'assets/images/$image.svg',
+                        height: 74,
+                        excludeFromSemantics: true,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }

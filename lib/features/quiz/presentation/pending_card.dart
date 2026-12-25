@@ -5,6 +5,7 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/confirm_page.dart';
 import '../../auth/data/session.dart';
 import '../../learn/data/learn_data.dart';
 import '../../learn/presentation/learn_view.dart';
@@ -31,23 +32,14 @@ class PendingCard extends ConsumerWidget {
     final score = provisionalScore(data, attempt);
 
     Future<void> discard() async {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Buang hasil tertunda?'),
-          content: const Text('Hasil ini tidak akan menambah XP. Progresmu yang lain tetap aman.'),
-          actions: [
-            AppButton(label: 'Simpan dulu', onPressed: () => Navigator.pop(context, false)),
-            const SizedBox(height: 12),
-            AppButton(
-              label: 'Buang hasil',
-              secondary: true,
-              onPressed: () => Navigator.pop(context, true),
-            ),
-          ],
-        ),
+      final confirmed = await askConfirmation(
+        context,
+        title: 'Buang hasil tertunda?',
+        message: 'Hasil ini tidak akan menambah XP. Progresmu yang lain tetap aman.',
+        cancel: 'Simpan dulu',
+        confirm: 'Buang hasil',
       );
-      if (confirmed != true) return;
+      if (!confirmed) return;
       await ref.read(attemptQueueProvider.notifier).discard();
       if (context.mounted && mission != null) openMission(context, mission);
     }

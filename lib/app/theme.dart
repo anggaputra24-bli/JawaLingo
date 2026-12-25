@@ -33,8 +33,8 @@ abstract final class AppFonts {
 }
 
 /// Jarak tepi kiri dan kanan layar.
-const screenPadding = 20.0;
-const cornerRadius = 14.0;
+const screenPadding = 22.0;
+const cornerRadius = 16.0;
 
 ThemeData buildTheme() {
   TextStyle heading(double size) => TextStyle(
@@ -43,6 +43,7 @@ ThemeData buildTheme() {
     fontWeight: FontWeight.w700,
     fontSize: size,
     height: 1.3,
+    letterSpacing: size * -0.025,
     color: AppColors.tinta,
   );
   TextStyle body(double size, {Color color = AppColors.tinta, FontWeight? weight}) => TextStyle(
@@ -50,7 +51,8 @@ ThemeData buildTheme() {
     fontFamilyFallback: const [AppFonts.javanese],
     fontWeight: weight ?? FontWeight.w400,
     fontSize: size,
-    height: 1.5,
+    height: 1.45,
+    letterSpacing: 0,
     color: color,
   );
   OutlineInputBorder inputBorder(Color color, [double width = 1]) => OutlineInputBorder(
@@ -73,13 +75,13 @@ ThemeData buildTheme() {
     fontFamily: AppFonts.body,
     fontFamilyFallback: const [AppFonts.javanese],
     textTheme: TextTheme(
-      headlineMedium: heading(26),
+      headlineMedium: heading(27),
       titleLarge: heading(20),
       titleMedium: heading(16),
       bodyLarge: body(16),
       bodyMedium: body(14),
       bodySmall: body(13, color: AppColors.redup),
-      labelLarge: heading(15),
+      labelLarge: heading(16),
       labelSmall: body(
         11,
         color: AppColors.zamrud,
@@ -92,7 +94,7 @@ ThemeData buildTheme() {
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         side: const BorderSide(color: AppColors.garis),
       ),
     ),
@@ -102,6 +104,13 @@ ThemeData buildTheme() {
         backgroundColor: AppColors.putih,
         side: const BorderSide(color: AppColors.garis),
         minimumSize: const Size.square(48),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.zamrud,
+        minimumSize: const Size.square(48),
+        textStyle: body(15, weight: FontWeight.w700),
       ),
     ),
     inputDecorationTheme: InputDecorationThemeData(
@@ -118,9 +127,9 @@ ThemeData buildTheme() {
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: AppColors.daun,
-      linearTrackColor: AppColors.latar,
-      linearMinHeight: 8,
-      borderRadius: BorderRadius.circular(4),
+      linearTrackColor: AppColors.garis,
+      linearMinHeight: 9,
+      borderRadius: BorderRadius.circular(5),
     ),
     chipTheme: ChipThemeData(
       showCheckmark: false,

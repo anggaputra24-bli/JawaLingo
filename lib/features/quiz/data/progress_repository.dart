@@ -39,6 +39,24 @@ class FirebaseProgressRepository implements ProgressRepository {
     controller.onCancel = () => Future.wait(subscriptions.map((s) => s.cancel()));
   });
 
+  // shortcut: hanya 50 percobaan terakhir, tambahkan halaman jika riwayat lama perlu dibuka.
+  @override
+  Stream<List<AttemptRecord>> watchAttempts(String userId) => _firestore
+      .collection('users/$userId/attempts')
+      .orderBy('finishedAt', descending: true)
+      .limit(50)
+      .snapshots()
+      .map(
+        (snapshot) => [
+          for (final document in snapshot.docs)
+            (
+              attempt: Attempt.fromJson(document.data()),
+              score: (document['score'] as num).toInt(),
+              xpDelta: (document['xpDelta'] as num).toInt(),
+            ),
+        ],
+      );
+
   @override
   Future<AttemptResult> submitAttempt(String userId, Attempt attempt) => _guard(() async {
     await _requireSession(userId);

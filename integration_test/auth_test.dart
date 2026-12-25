@@ -36,13 +36,13 @@ void main() {
     final email = 'u01-$run@example.com';
     await openSignIn(tester);
 
-    await tap(tester, 'Buat akun');
+    await tap(tester, 'Buat akun baru');
     await waitFor(tester, find.text('Daftar'));
     await fill(tester, ['Raka', email, 'rahasia1', 'rahasia2']);
     await tap(tester, 'Daftar');
     await waitFor(tester, find.text('Kata sandi tidak sama.'));
     expect(FirebaseAuth.instance.currentUser, isNull);
-    await tap(tester, 'Sudah punya akun');
+    await tap(tester, 'Sudah punya akun? Masuk');
     await tester.pumpAndSettle();
 
     await register(tester, email);
@@ -81,9 +81,9 @@ void main() {
     // Email yang tidak terdaftar mendapat jawaban yang sama persis.
     for (final address in ['tidak-ada-$run@example.com', email]) {
       await tap(tester, 'Lupa kata sandi?');
-      await waitFor(tester, find.text('Kirim petunjuk'));
+      await waitFor(tester, find.text('Kirim tautan'));
       await fill(tester, [address]);
-      await tap(tester, 'Kirim petunjuk');
+      await tap(tester, 'Kirim tautan');
       await waitFor(tester, find.textContaining('Jika email terdaftar'));
       await tap(tester, 'Kembali ke halaman masuk');
       await waitFor(tester, find.byType(SignInPage));

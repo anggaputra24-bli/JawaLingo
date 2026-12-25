@@ -30,16 +30,16 @@ class JatiBubble extends StatelessWidget {
           decoration: const BoxDecoration(
             color: AppColors.krem,
             borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(18),
-              topRight: Radius.circular(18),
-              bottomRight: Radius.circular(18),
+              topLeft: Radius.circular(22),
+              topRight: Radius.circular(22),
+              bottomRight: Radius.circular(22),
             ),
           ),
           child: Text(
             text,
             // Aksara perlu lebih besar supaya bentuknya terbaca.
             style: Theme.of(context).textTheme.bodyMedium!
-                .copyWith(fontWeight: FontWeight.w600, fontSize: hasAksara(text) ? 20 : null),
+                .copyWith(fontWeight: FontWeight.w600, fontSize: hasAksara(text) ? 20 : 15),
             semanticsLabel: aksaraLabel(text),
           ),
         ),

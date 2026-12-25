@@ -23,6 +23,7 @@ class FakeProgressRepository implements ProgressRepository {
   Completer<void>? hold;
   int requests = 0;
   final attempts = <String, Map<String, AttemptResult>>{};
+  final _records = <String, List<AttemptRecord>>{};
   final _progress = <String, Progress>{};
   final _changes = StreamController<String>.broadcast();
 
@@ -32,6 +33,12 @@ class FakeProgressRepository implements ProgressRepository {
   Stream<Progress> watchProgress(String userId) async* {
     yield progressOf(userId);
     yield* _changes.stream.where((id) => id == userId).map(progressOf);
+  }
+
+  @override
+  Stream<List<AttemptRecord>> watchAttempts(String userId) async* {
+    yield _records[userId] ?? const [];
+    yield* _changes.stream.where((id) => id == userId).map((_) => _records[userId]!);
   }
 
   @override
@@ -55,6 +62,10 @@ class FakeProgressRepository implements ProgressRepository {
         finishedAt: attempt.finishedAt,
       );
       _progress[userId] = result.progress;
+      _records[userId] = [
+        (attempt: attempt, score: result.score, xpDelta: result.xpDelta),
+        ...?_records[userId],
+      ];
       return result;
     });
     if (fault == Fault.responseLost) throw SubmitFailure.network;

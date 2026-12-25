@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme.dart';
 import '../../../core/aksara.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/done_badge.dart';
 import '../../learn/domain/question.dart';
 
 /// Tiga pilihan jawaban. Jika [checked], kunci dan pilihan pengguna ditandai.
@@ -25,7 +26,7 @@ class QuestionOptions extends StatelessWidget {
     children: [
       for (final option in question.options)
         Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: 16),
           child: _OptionTile(
             option: option,
             selected: option.optionId == selected,
@@ -86,43 +87,43 @@ class _OptionTile extends StatelessWidget {
             ? AppColors.pucat
             : AppColors.putih,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(cornerRadius),
+          borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: wrong || highlighted ? color : AppColors.garis),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.fromLTRB(15, 17, 15, 17),
             child: Row(
               children: [
                 Container(
-                  constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                  constraints: const BoxConstraints(minWidth: 43, minHeight: 43),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: highlighted ? AppColors.zamrud : AppColors.pudar,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   // Tanpa ini Container meregang selebar baris.
-                  width: MediaQuery.textScalerOf(context).scale(32),
+                  width: MediaQuery.textScalerOf(context).scale(43),
                   child: Text(
                     option.optionId,
-                    style: text.bodyMedium!.copyWith(
+                    style: text.bodyLarge!.copyWith(
                       color: highlighted ? AppColors.putih : AppColors.redup,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Text(
                     option.text,
                     style: hasAksara(option.text)
                         ? text.headlineMedium!.copyWith(color: color)
-                        : text.bodyMedium!.copyWith(color: color, fontWeight: FontWeight.w600),
+                        : text.bodyLarge!.copyWith(color: color, fontWeight: FontWeight.w600),
                   ),
                 ),
-                if (checked && correct) const AppIcon('tick'),
+                if (checked && correct) const DoneBadge(size: 24),
                 if (wrong) const AppIcon('x', color: AppColors.salah),
               ],
             ),
@@ -144,36 +145,55 @@ class AnswerFeedback extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final correct = answer == question.correctId;
-    final color = correct ? AppColors.hutan : AppColors.salah;
+    final key = question.options.firstWhere((o) => o.optionId == question.correctId);
     final explanation = question.explanationFor(answer);
     return Semantics(
       liveRegion: true,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: correct ? AppColors.pucat : AppColors.koral,
-          borderRadius: BorderRadius.circular(cornerRadius),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              correct
-                  ? 'Bener! Jawabanmu tepat.'
-                  : 'Belum tepat. Jawabannya ${question.correctId}.',
-              style: text.titleMedium!.copyWith(color: color),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(
+              correct ? 'Jawabanmu tepat!' : 'Belum tepat. Jawabannya ${question.correctId}.',
+              textAlign: TextAlign.center,
+              style: text.titleLarge!.copyWith(color: correct ? null : AppColors.salah),
             ),
-            if (explanation != null) ...[
-              const SizedBox(height: 4),
-              Text(
-                explanation,
-                style: text.bodyMedium!.copyWith(color: color),
-                semanticsLabel: aksaraLabel(explanation),
-              ),
-            ],
-          ],
-        ),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.all(17),
+            decoration: BoxDecoration(
+              color: AppColors.pucat,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: Text('JAWABAN TEPAT', style: text.labelSmall)),
+                    const DoneBadge(size: 24),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${key.optionId}  ${key.text}',
+                  style: text.titleMedium!.copyWith(fontSize: 18, color: AppColors.zamrud),
+                  semanticsLabel: '${key.optionId}, ${aksaraLabel(key.text) ?? key.text}',
+                ),
+                if (explanation != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    explanation,
+                    style: text.bodyMedium!.copyWith(fontSize: 15),
+                    semanticsLabel: aksaraLabel(explanation),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

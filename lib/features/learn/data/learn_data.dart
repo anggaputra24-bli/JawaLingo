@@ -36,6 +36,13 @@ final progressProvider = StreamProvider<Progress>((ref) {
       : ref.watch(progressRepositoryProvider).watchProgress(userId);
 }, retry: (_, _) => null);
 
+final attemptsProvider = StreamProvider.autoDispose<List<AttemptRecord>>((ref) {
+  final userId = ref.watch(currentUserIdProvider);
+  return userId == null
+      ? Stream.value(const [])
+      : ref.watch(progressRepositoryProvider).watchAttempts(userId);
+}, retry: (_, _) => null);
+
 typedef LearnData = ({Content content, Progress progress});
 
 /// Materi dan progres sekaligus, untuk layar yang membutuhkan keduanya.

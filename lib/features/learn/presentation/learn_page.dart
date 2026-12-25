@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../../../core/widgets/xp_pill.dart';
+import '../../../core/widgets/done_badge.dart';
+import '../../../core/widgets/icon_tile.dart';
 import '../../quiz/domain/progress.dart';
 import '../domain/mission.dart';
 import 'learn_view.dart';
@@ -26,21 +27,14 @@ class LearnPage extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(screenPadding),
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              children: [
-                Text('Sinau basa', style: text.headlineMedium),
-                XpPill(progress.xp),
-              ],
-            ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 14),
+            Text('Sinau basa', style: text.headlineMedium),
+            const SizedBox(height: 8),
             Text(
               'Belajar selangkah demi selangkah.',
               style: text.bodyMedium!.copyWith(color: AppColors.redup),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             AppCard(
               color: AppColors.pucat,
               child: Column(
@@ -62,22 +56,18 @@ class LearnPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  ExcludeSemantics(
-                    child: LinearProgressIndicator(
-                      value: passed / missions.length,
-                      backgroundColor: AppColors.putih,
-                    ),
-                  ),
+                  ExcludeSemantics(child: LinearProgressIndicator(value: passed / missions.length)),
                 ],
               ),
             ),
             for (final mission in missions)
               Padding(
-                padding: const EdgeInsets.only(top: 12),
+                padding: const EdgeInsets.only(top: 8),
                 child: _MissionCard(
                   mission: mission,
                   status: progress.statusOf(mission, missions),
                   bestScore: progress.bestScores[mission.missionId],
+                  firstTime: progress.bestScores.isEmpty,
                 ),
               ),
           ],
@@ -88,77 +78,85 @@ class LearnPage extends StatelessWidget {
 }
 
 class _MissionCard extends StatelessWidget {
-  const _MissionCard({required this.mission, required this.status, required this.bestScore});
+  const _MissionCard({
+    required this.mission,
+    required this.status,
+    required this.bestScore,
+    required this.firstTime,
+  });
 
   final Mission mission;
   final MissionStatus status;
   final int? bestScore;
 
+  /// Akun ini belum pernah menyelesaikan kuis.
+  final bool firstTime;
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final (label, icon) = switch (status) {
-      MissionStatus.locked => ('TERKUNCI', 'lock'),
-      MissionStatus.available => ('TERSEDIA', 'next'),
-      MissionStatus.needsPractice => ('PERLU LATIHAN', 'redo'),
-      MissionStatus.passed => ('LULUS', 'tick'),
-    };
-    final locked = status == MissionStatus.locked;
     final open = status == MissionStatus.available || status == MissionStatus.needsPractice;
-    final accent = locked ? AppColors.redup : AppColors.zamrud;
+    final previous = (mission.order - 1).toString().padLeft(2, '0');
+    final (label, trailing) = switch (status) {
+      MissionStatus.locked => (
+        'Terkunci · Luluskan Misi $previous dulu',
+        const AppIcon('lock', color: AppColors.redup, size: 20),
+      ),
+      MissionStatus.available => (
+        'Tersedia · ${firstTime ? 'Mulai' : 'Lanjutkan'} latihan',
+        const AppIcon('next', size: 20),
+      ),
+      MissionStatus.needsPractice => (
+        'Perlu latihan · $bestScore/$questionsPerMission',
+        const AppIcon('next', size: 20),
+      ),
+      MissionStatus.passed => ('Lulus · $bestScore/$questionsPerMission', const DoneBadge()),
+    };
 
-    return AppCard(
-      color: locked
-          ? AppColors.pudar
-          : open
-          ? AppColors.pucat
-          : null,
-      borderColor: open ? AppColors.zamrud : null,
-      onTap: () => context.push('/materi/${mission.missionId}'),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: locked
-                  ? AppColors.latar
-                  : open
-                  ? AppColors.zamrud
-                  : AppColors.pucat,
-              borderRadius: BorderRadius.circular(cornerRadius),
-            ),
-            child: AppIcon(
-              _missionIcons[mission.order - 1],
-              color: open ? AppColors.putih : accent,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'MISI ${missionNumber(mission)} / $label',
-                  style: text.labelSmall!.copyWith(color: accent),
+    return Material(
+      color: open ? AppColors.mentega : AppColors.putih,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: open ? BorderSide.none : const BorderSide(color: AppColors.garis),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push('/materi/${mission.missionId}'),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(11, 8, 16, 8),
+          child: Row(
+            children: [
+              IconTile(
+                size: 42,
+                color: switch (status) {
+                  MissionStatus.passed => AppColors.pucat,
+                  MissionStatus.locked => AppColors.pudar,
+                  _ => AppColors.krem,
+                },
+                child: AppIcon(_missionIcons[mission.order - 1], size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(missionNumber(mission), style: text.titleMedium),
+                        const SizedBox(width: 10),
+                        Expanded(child: Text(mission.title, style: text.titleMedium)),
+                      ],
+                    ),
+                    Text(label, style: text.bodySmall!.copyWith(fontSize: 12.5, letterSpacing: 0)),
+                  ],
                 ),
-                Text(
-                  mission.title,
-                  style: text.titleMedium!.copyWith(color: locked ? AppColors.redup : null),
-                ),
-                if (locked)
-                  Text(
-                    'Luluskan Misi ${(mission.order - 1).toString().padLeft(2, '0')} dulu',
-                    style: text.bodySmall,
-                  ),
-                if (bestScore != null)
-                  Text('Nilai terbaik $bestScore/$questionsPerMission', style: text.bodySmall),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              trailing,
+            ],
           ),
-          const SizedBox(width: 8),
-          AppIcon(icon, color: accent),
-        ],
+        ),
       ),
     );
   }

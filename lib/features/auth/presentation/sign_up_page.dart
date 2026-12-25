@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../data/session.dart';
@@ -52,28 +53,33 @@ class _SignUpPageState extends ConsumerState<SignUpPage> with FormSubmission {
   @override
   Widget build(BuildContext context) => AuthFormPage(
     title: 'Buat akun',
-    subtitle: 'Simpan progres belajarmu bersama Jati.',
-    onBack: context.pop,
     children: [
+      Text('Kenalan dulu, yuk!', style: Theme.of(context).textTheme.headlineMedium),
+      const SizedBox(height: 4),
+      Text(
+        'Simpan hasil latihanmu di satu akun.',
+        style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: AppColors.redup),
+      ),
+      const SizedBox(height: 28),
       if (formError != null) FormErrorBox(formError!),
       AppTextField(
-        label: 'Nama',
+        label: 'Nama tampilan',
         controller: _name,
-        hint: 'Nama panggilanmu',
+        hint: 'Raka',
         errorText: _nameError,
         keyboardType: TextInputType.name,
         autofillHint: AutofillHints.name,
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 22),
       AppTextField(
         label: 'Email',
         controller: _email,
-        hint: 'nama@email.com',
+        hint: 'raka@example.com',
         errorText: _emailError,
         keyboardType: TextInputType.emailAddress,
         autofillHint: AutofillHints.email,
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 22),
       AppTextField(
         label: 'Kata sandi',
         controller: _password,
@@ -82,18 +88,21 @@ class _SignUpPageState extends ConsumerState<SignUpPage> with FormSubmission {
         obscureText: true,
         autofillHint: AutofillHints.newPassword,
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 22),
       AppTextField(
-        label: 'Ulangi kata sandi',
+        label: 'Konfirmasi kata sandi',
         controller: _confirmation,
         errorText: _confirmationError,
         obscureText: true,
         autofillHint: AutofillHints.newPassword,
       ),
-      const SizedBox(height: 24),
+      const SizedBox(height: 48),
       AppButton(label: busy ? 'Memproses…' : 'Daftar', onPressed: busy ? null : _signUp),
       const SizedBox(height: 12),
-      AppButton(label: 'Sudah punya akun', secondary: true, onPressed: busy ? null : context.pop),
+      TextButton(
+        onPressed: busy ? null : context.pop,
+        child: const Text('Sudah punya akun? Masuk'),
+      ),
     ],
   );
 }

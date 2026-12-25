@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme.dart';
 import '../../../core/clock.dart';
 import '../../../core/widgets/app_button.dart';
-import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/confirm_page.dart';
 import '../../../core/widgets/jati_bubble.dart';
 import '../../../core/widgets/load_error.dart';
 import '../../../core/widgets/page_header.dart';
@@ -104,23 +104,14 @@ class _QuizState extends ConsumerState<_Quiz> {
   }
 
   Future<void> _confirmExit() async {
-    final leave = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Keluar dari kuis?'),
-        content: const Text('Jawaban di kuis ini tidak disimpan. XP-mu tidak berubah.'),
-        actions: [
-          AppButton(label: 'Tetap belajar', onPressed: () => Navigator.pop(context, false)),
-          const SizedBox(height: 12),
-          AppButton(
-            label: 'Keluar dari kuis',
-            secondary: true,
-            onPressed: () => Navigator.pop(context, true),
-          ),
-        ],
-      ),
+    final leave = await askConfirmation(
+      context,
+      title: 'Keluar dari kuis?',
+      message: 'Jawaban pada sesi ini akan hilang. Kamu bisa memulai lagi dari daftar misi.',
+      cancel: 'Tetap belajar',
+      confirm: 'Keluar dari kuis',
     );
-    if (leave == true && mounted) Navigator.pop(context);
+    if (leave && mounted) Navigator.pop(context);
   }
 
   @override
@@ -203,13 +194,12 @@ class _QuizState extends ConsumerState<_Quiz> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(screenPadding, 20, screenPadding, 0),
+          padding: const EdgeInsets.fromLTRB(10, 20, screenPadding, 0),
           child: Row(
             children: [
-              IconButton(
+              PlainCloseButton(
                 tooltip: 'Keluar dari kuis',
                 onPressed: () => Navigator.maybePop(context),
-                icon: const AppIcon('x'),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -232,13 +222,17 @@ class _QuizState extends ConsumerState<_Quiz> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'MISI ${missionNumber(widget.mission)} / ${widget.mission.category}',
+                  'MISI ${missionNumber(widget.mission)}  /  ${widget.mission.category}',
                   style: text.labelSmall,
                 ),
-                Text(question.instruction, style: text.titleLarge),
-                const SizedBox(height: 16),
+                const SizedBox(height: 10),
+                Text(
+                  question.instruction,
+                  style: text.headlineMedium!.copyWith(fontSize: 24, letterSpacing: -0.6),
+                ),
+                const SizedBox(height: 24),
                 JatiBubble(question.prompt, pose: 'berpikir'),
-                const SizedBox(height: 20),
+                const SizedBox(height: 28),
                 QuestionOptions(
                   question: question,
                   selected: _session.selected,
@@ -278,10 +272,9 @@ class _QuizState extends ConsumerState<_Quiz> {
                     ? AppButton(label: 'Coba simpan lagi', onPressed: _save)
                     : AppButton(
                         label: _settled ? 'Lihat hasil' : 'Menyimpan…',
-                        icon: _settled ? 'arrow' : null,
                         onPressed: _settled ? () => setState(() => _showResult = true) : null,
                       )
-              : AppButton(label: 'Lanjut', icon: 'arrow', onPressed: () => setState(_session.next)),
+              : AppButton(label: 'Soal berikutnya', onPressed: () => setState(_session.next)),
         ),
       ],
     );
