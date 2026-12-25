@@ -1,53 +1,128 @@
 # Jawalingo
 
-Aplikasi Android untuk belajar bahasa dan budaya Jawa bagi pemula.
+Aplikasi Android untuk belajar bahasa dan budaya Jawa bagi pemula: 8 misi berisi 24 soal, 30 kata
+kamus, dan 3 bacaan budaya. Dibuat dengan Flutter dan Firebase.
 
-## Menjalankan
+Versi 1.0.0 masih memakai Firebase Emulator di laptop, jadi laptopnya harus menyala saat aplikasi
+dipakai. Isi materinya masih draf; lihat `docs/KONTEN_DRAFT.md`.
 
-1. Nyalakan server lokal dan biarkan terminalnya terbuka. Butuh Node 24 dan Java 21 atau
-   lebih baru; tulis lokasi JDK-nya lewat `-Jdk`.
+## Yang dibutuhkan
 
-   ```
-   npm install
-   npm install --prefix functions
-   .\tool\emulators.ps1 -Jdk "<folder JDK>"
-   ```
+- Flutter 3.50 dan Android SDK
+- Node 24
+- JDK 21 atau lebih baru
 
-2. Di terminal lain, jalankan aplikasinya di emulator Android:
+## 1. Menyalakan server
 
-   ```
-   flutter pub get
-   flutter run
-   ```
+Sekali saja di awal:
 
-   Di HP Android fisik: `flutter run --dart-define=EMULATOR_HOST=<IPv4 laptop>`.
+```
+npm install
+npm install --prefix functions
+```
 
-Isi akun dan profil bisa dilihat di http://localhost:4000. Hentikan server dengan
-Ctrl+C supaya datanya tersimpan di `.emulator-data` dan dimuat lagi berikutnya.
+Setiap kali dipakai, dan biarkan terminalnya terbuka:
 
-Galeri komponen (tidak ada di versi rilis): tombol "Galeri komponen" di tab Kamus.
+```
+.\tool\emulators.ps1 -Jdk "<folder JDK>"
+```
 
-### Melihat di iPhone lewat Safari
+Hentikan dengan Ctrl+C supaya data tersimpan di `.emulator-data` dan dimuat lagi berikutnya. Isi basis
+data bisa dilihat di http://localhost:4000.
 
-Versi web hanya untuk pratinjau; target aplikasinya tetap Android. Laptop dan iPhone harus di Wi-Fi
-yang sama.
+## 2. Membuat akun demo
+
+```
+npm run demo
+```
+
+Skrip ini menanyakan kata sandi, lalu membuat tiga akun. Sandinya tidak disimpan di berkas mana pun.
+Menjalankannya lagi mengembalikan ketiga akun ke kondisi awal tanpa menyentuh akun lain.
+
+| Akun | Kondisi |
+|---|---|
+| `baru@demo.test` | Akun baru, 0 XP |
+| `m05@demo.test` | M01-M04 lulus |
+| `lengkap@demo.test` | Semua misi terbuka |
+
+Urutan tampilnya ada di `docs/NASKAH_DEMO.md`.
+
+## 3. Menjalankan aplikasi
+
+Di emulator Android:
+
+```
+flutter pub get
+flutter run
+```
+
+### Memasang APK
+
+Alamat server ditanam saat APK dibangun, jadi pilih sesuai tempat memasangnya.
+
+| Dipasang di | Perintah |
+|---|---|
+| Emulator Android | `flutter build apk --release` |
+| HP, lewat hotspot laptop | `flutter build apk --release --dart-define=EMULATOR_HOST=192.168.137.1` |
+| HP, lewat Wi-Fi yang sama | `flutter build apk --release --dart-define=EMULATOR_HOST=<IPv4 laptop>` |
+
+Hasilnya `build/app/outputs/flutter-apk/app-release.apk`. Hotspot Windows selalu memakai alamat
+192.168.137.1, jadi APK-nya tidak perlu dibangun ulang saat berpindah tempat.
+
+Di HP:
+
+1. Nyalakan Mobile hotspot di laptop, lalu sambungkan HP ke hotspot itu.
+2. Buka `http://192.168.137.1:9099` di browser HP. Jika muncul tulisan `"ready": true`, server
+   terjangkau. Jika tidak, izinkan Node.js dan Java di Windows Firewall.
+3. Kirim APK ke HP, buka, dan izinkan pemasangan dari sumber itu.
+
+### Kunci tanda tangan
+
+APK rilis ditandatangani dengan `android/jawalingo-release.jks`, yang sandinya ada di
+`android/key.properties`. Keduanya sengaja tidak masuk git. **Cadangkan keduanya**: tanpa kunci yang
+sama, versi baru tidak bisa dipasang di atas versi lama. Jika berkasnya tidak ada, APK memakai kunci
+debug dan tetap bisa dicoba.
+
+### Pratinjau di iPhone
+
+Versi web hanya untuk melihat tampilan; target aplikasinya tetap Android. Laptop dan iPhone harus di
+Wi-Fi yang sama.
 
 ```
 flutter run --profile -d web-server --web-hostname 0.0.0.0 --web-port 8090 --no-web-resources-cdn
 ```
 
-Cari IPv4 Wi-Fi laptop dengan `ipconfig`, lalu buka `http://<IPv4>:8090` di Safari.
+Buka `http://<IPv4 laptop>:8090` di Safari.
 
 ## Memeriksa
 
 ```
 flutter analyze
 flutter test
-npm run test:rules                  # aturan Firestore; butuh server lokal
-npm run test:functions              # penilaian dan hapus akun di server; butuh server lokal
-flutter test integration_test       # U01-U03, U09-U11; butuh server lokal dan emulator Android
-dart run tool/content_report.dart   # memperbarui docs/KONTEN_DRAFT.md
+npm run test:rules                  # aturan Firestore; butuh server
+npm run test:functions              # penilaian dan hapus akun; butuh server
+dart run tool/content_report.dart   # memeriksa materi, memperbarui docs/KONTEN_DRAFT.md
 ```
 
-Acuan produk ada di `docs/`, keputusan teknis di `docs/DECISIONS.md`.
+Uji di emulator Android, satu berkas setiap kali; butuh server:
+
+```
+flutter test integration_test/auth_test.dart        # U01, U02
+flutter test integration_test/account_test.dart     # U03
+flutter test integration_test/learning_test.dart    # U04-U08, N02
+flutter test integration_test/progress_test.dart    # U09-U11
+```
+
+Jangan menjalankan uji saat APK sedang dibangun; keduanya menulis berkas yang sama.
+
+## Dokumen
+
+| Berkas | Isi |
+|---|---|
+| `docs/PRD_JAWALINGO.pdf` | Kebutuhan produk |
+| `docs/TEST_REPORT.md` | Hasil uji U01-U12 dan N01-N07 |
+| `docs/NASKAH_DEMO.md` | Naskah demo 5 menit |
+| `docs/KONTEN_DRAFT.md` | Kekurangan materi |
+| `docs/DECISIONS.md` | Keputusan teknis dan alasannya |
+
 Lisensi fon (OFL) ada di `assets/fonts/`.

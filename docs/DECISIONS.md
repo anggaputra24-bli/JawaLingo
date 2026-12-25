@@ -102,3 +102,26 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Penanda `deleting` di profil bertahan sampai identitas akun terhapus | Jika prosesnya terhenti, aplikasi langsung membuka halaman untuk melanjutkannya dan kuis baru ditolak. |
 | Riwayat menampilkan 50 percobaan terakhir | Cukup untuk kelas dan membatasi biaya baca. |
 
+
+## Fase 7: uji akhir dan rilis
+
+| Keputusan | Alasan |
+|---|---|
+| Versi 1.0.0 tetap memakai Firebase Emulator di laptop | Proyek Firebase asli butuh paket Blaze untuk Cloud Functions dan persetujuan pemilik produk. |
+| Dua APK: untuk emulator Android dan untuk hotspot laptop (192.168.137.1) | Alamat server ditanam saat membangun. Alamat hotspot Windows tidak berubah saat pindah tempat. |
+| HTTP diizinkan di APK rilis | Firebase Emulator tidak punya HTTPS. Hapus `android/app/src/release/AndroidManifest.xml` saat pindah ke Firebase asli. |
+| Kunci rilis di `android/key.properties` dan `.jks`, di luar git | Sandi tidak boleh ada di kode. Tanpa berkas itu, APK memakai kunci debug. |
+| Cadangan otomatis Android dimatikan | Sesi masuk dan hasil tertunda tidak ikut tersalin ke cloud atau HP lain. |
+| Kalimat materi yang terpotong tidak ditampilkan | Tanda `[LENGKAPI]` di M01 sebelumnya terlihat pengguna. Kelanjutannya tidak dikarang dan tetap tercatat di `KONTEN_DRAFT.md`. |
+| Akun demo dibuat lewat `submitAttempt` | Progresnya melewati aturan yang sama dengan pengguna biasa. |
+| Kontras 4,5:1 diperiksa otomatis di uji tata letak | Perubahan warna yang melanggar N04 langsung menggagalkan tes. |
+| Memori Gradle diturunkan dari 8 GB ke 3 GB | Laptop 16 GB kehabisan RAM saat emulator Android ikut menyala. |
+| Semua kolom sandi punya tombol lihat/sembunyikan; awalnya tersembunyi | Diminta pemilik produk; tidak ada di Figma. Dipasang di komponennya supaya Masuk, Daftar, dan Hapus akun seragam. |
+
+## Fase 8: aksara Jawa (tambahan di luar PRD)
+
+| Keputusan | Alasan |
+|---|---|
+| Halaman 20 aksara dasar dibuka dari tab Budaya | Diminta pemilik produk. PRD hanya meminta lima aksara di Misi 07; misi itu tidak berubah. |
+| Huruf dan bunyinya mengikuti nama huruf di blok Javanese pada standar Unicode | Tidak mengarang; bisa diperiksa siapa pun. |
+| Halaman ini tidak memberi XP | XP hanya dari kuis (R03). |
