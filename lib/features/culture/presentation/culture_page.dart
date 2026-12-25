@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/aksara.dart';
+import '../../../core/widgets/aksara_title.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/art_card.dart';
@@ -32,7 +33,7 @@ class CulturePage extends StatelessWidget {
             padding: const EdgeInsets.all(screenPadding),
             children: [
               const SizedBox(height: 14),
-              Text('Jelajah budaya', style: text.headlineMedium),
+              AksaraTitle('Jelajah budaya', style: text.headlineMedium!),
               const SizedBox(height: 8),
               Text(
                 'Kenali tiga tradisi lewat cerita singkat.',

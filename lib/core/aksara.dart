@@ -13,6 +13,16 @@ const angkaJawa = [
   ('꧖', '6'), ('꧗', '7'), ('꧘', '8'), ('꧙', '9'), ('꧐', '0'), //
 ];
 
+/// Tulisan aksara untuk judul halaman. Status: draft, perlu ditinjau penelaah bahasa.
+const judulAksara = {
+  'Sinau basa': 'ꦱꦶꦤꦲꦸ ꦧꦱ',
+  'Bausastra': 'ꦧꦲꦸꦱꦱ꧀ꦠꦿ',
+  'Jelajah budaya': 'ꦗꦼꦭꦗꦃ ꦧꦸꦢꦪ',
+  'Profilku': 'ꦥꦿꦺꦴꦥ꦳ꦶꦭ꧀ꦏꦸ',
+  'Aksara Jawa': 'ꦲꦏ꧀ꦱꦫ ꦗꦮ',
+  'Angka Jawa': 'ꦲꦁꦏ ꦗꦮ',
+};
+
 /// [number] dalam angka Jawa, diapit pada pangkat seperti di dalam kalimat: 28 menjadi ꧇꧒꧘꧇.
 String tulisAngkaJawa(int number) {
   final glyphs = {for (final (glyph, digit) in angkaJawa) digit: glyph};

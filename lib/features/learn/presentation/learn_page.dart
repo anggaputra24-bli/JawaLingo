@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/widgets/aksara_title.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/done_badge.dart';
@@ -31,7 +32,7 @@ class LearnPage extends StatelessWidget {
           padding: const EdgeInsets.all(screenPadding),
           children: [
             const SizedBox(height: 14),
-            Text('Sinau basa', style: text.headlineMedium),
+            AksaraTitle('Sinau basa', style: text.headlineMedium!),
             const SizedBox(height: 8),
             Text(
               'Belajar selangkah demi selangkah.',

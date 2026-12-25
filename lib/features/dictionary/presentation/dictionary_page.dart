@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/content/content.dart';
+import '../../../core/widgets/aksara_title.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/art_card.dart';
@@ -55,7 +56,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
       padding: const EdgeInsets.all(screenPadding),
       children: [
         const SizedBox(height: 14),
-        Text('Bausastra', style: text.headlineMedium),
+        AksaraTitle('Bausastra', style: text.headlineMedium!),
         const SizedBox(height: 8),
         Text(
           'Kamus bahasa Indonesia dan Jawa',

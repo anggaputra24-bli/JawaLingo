@@ -40,6 +40,8 @@ String readAksara(String aksara) {
           changeVowel('');
         case '\u{A9B4}': // tarung: e menjadi o
           changeVowel('o');
+        case '\u{A9B3}': // cecak telu: pa menjadi fa (aksara rekan)
+          latin = '${latin.substring(0, latin.length - 2)}fa';
         case '\u{A9BF}': // cakra
           changeVowel('ra');
         case '\u{A989}': // pa cerek
@@ -108,6 +110,12 @@ void main() {
       }
     }
     expect(taught, sounds.values.toSet());
+  });
+
+  test('judul beraksara terbaca kembali sebagai judul Latinnya', () {
+    for (final MapEntry(key: latin, value: aksara) in judulAksara.entries) {
+      expect(aksara.split(' ').map(readAksara).join(' '), latin.toLowerCase());
+    }
   });
 
   test('tulisan aksara kamus terbaca kembali sebagai kata Latinnya', () async {

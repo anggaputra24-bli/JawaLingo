@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/clock.dart';
+import '../../../core/widgets/aksara_title.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/link_card.dart';
@@ -37,7 +38,7 @@ class ProfilePage extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Expanded(child: Text('Profilku', style: text.headlineMedium)),
+                  Expanded(child: AksaraTitle('Profilku', style: text.headlineMedium!)),
                   IconButton(
                     tooltip: 'Ubah nama',
                     onPressed: () => context.push('/pengaturan'),

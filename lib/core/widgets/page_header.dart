@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'aksara_title.dart';
 import 'app_icon.dart';
 
 /// Tanda silang tanpa lingkaran untuk menutup kuis dan hasilnya.
@@ -36,11 +37,7 @@ class PageHeader extends StatelessWidget {
         icon: const AppIcon('back'),
       ),
       Expanded(
-        child: Text(
-          title,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        child: AksaraTitle(title, centered: true, style: Theme.of(context).textTheme.titleMedium!),
       ),
       const SizedBox(width: 48), // menyeimbangkan tombol kembali
     ],

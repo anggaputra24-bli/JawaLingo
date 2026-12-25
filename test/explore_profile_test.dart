@@ -372,6 +372,9 @@ void main() {
       await check();
       await tester.enterText(find.byType(TextField), 'xyz');
       await tester.pumpAndSettle();
+      // Teks yang separuh tertutup menu bawah tidak bisa diukur kontrasnya.
+      await tester.drag(find.byType(ListView), const Offset(0, -2000));
+      await tester.pumpAndSettle();
       await check();
       await tap(tester, 'Hapus pencarian');
       await tap(tester, 'Akan');

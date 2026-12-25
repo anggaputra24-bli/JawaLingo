@@ -126,6 +126,7 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Huruf dan bunyinya mengikuti nama huruf di blok Javanese pada standar Unicode | Tidak mengarang; bisa diperiksa siapa pun. |
 | Halaman ini tidak memberi XP | XP hanya dari kuis (R03). |
 | Aksara tampil di daftar kamus dan di detail kata | Diminta pemilik produk; di detail saja mudah terlewat. |
+| Judul beraksara hanya di tab Belajar, Kamus, Budaya, dan Profil, serta halaman aksara dan angka; Latin tetap ada di bawahnya | Halaman akun, kuis, dan semua tombol tetap Latin supaya pemula tidak salah langkah. |
 | Tulisan aksara di kamus disimpan sebagai data, bukan diubah otomatis saat aplikasi berjalan | Ejaan Latin tidak membedakan pepet dan taling, jadi penelaah harus bisa memperbaikinya kata per kata. |
 | Selama belum disetujui, detail kata menulis "masih draf dan menunggu tinjauan" | Tulisannya disusun dari aturan, belum diperiksa penutur. |
 | Lima misi tambahan M09-M13 untuk 15 aksara sisanya | Diminta pemilik produk. PRD menetapkan 8 misi, 24 soal, 240 XP; sekarang 13 misi, 39 soal, dan paling banyak 390 XP (level 8). |
