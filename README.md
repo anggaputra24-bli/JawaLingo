@@ -1,6 +1,6 @@
 # Jawalingo
 
-Aplikasi Android untuk belajar bahasa dan budaya Jawa bagi pemula: 8 misi berisi 24 soal, 30 kata
+Aplikasi Android untuk belajar bahasa dan budaya Jawa bagi pemula: 13 misi berisi 39 soal, 30 kata
 kamus, dan 3 bacaan budaya. Dibuat dengan Flutter dan Firebase.
 
 Versi 1.0.0 masih memakai Firebase Emulator di laptop, jadi laptopnya harus menyala saat aplikasi

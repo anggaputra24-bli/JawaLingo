@@ -114,13 +114,15 @@ test('jam HP yang terlalu maju dibatasi ke waktu server', async () => {
   assert.deepEqual((await user.progress()).studyDays, { [today]: 1 });
 });
 
-test('U10 seluruh soal benar berhenti di 240 XP', async () => {
+test('U10 seluruh soal benar berhenti di 390 XP', async () => {
   const user = await client();
-  for (let m = 1; m <= 8; m++) await user.submit(attempt(`M0${m}`, m === 8 ? 2 : 3));
-  assert.equal(xpOf(await user.progress()), 230);
-  assert.equal((await user.submit(attempt('M08', 3))).xpDelta, 10);
-  assert.equal((await user.submit(attempt('M08', 3))).xpDelta, 0);
-  assert.equal(xpOf(await user.progress()), 240);
+  for (let m = 1; m <= 13; m++) {
+    await user.submit(attempt(`M${String(m).padStart(2, '0')}`, m === 13 ? 2 : 3));
+  }
+  assert.equal(xpOf(await user.progress()), 380);
+  assert.equal((await user.submit(attempt('M13', 3))).xpDelta, 10);
+  assert.equal((await user.submit(attempt('M13', 3))).xpDelta, 0);
+  assert.equal(xpOf(await user.progress()), 390);
 });
 
 test('percobaan tidak sah ditolak tanpa mengubah progres', async () => {

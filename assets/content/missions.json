@@ -178,5 +178,105 @@
     ],
     "version": 1,
     "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M09",
+    "order": 9,
+    "category": "HANACARAKA",
+    "title": "Aksara da, ta, dan sa",
+    "objective": "Mengenali bentuk dasar da, ta, dan sa.",
+    "body": "Lanjutkan urutan Hanacaraka dengan da, ta, dan sa. Da berciri atap datar di kiri yang menyambung ke garis miring bersimpul, dan satu lengkung di kanan. Ta berciri lengkung di kiri, garis berkelok seperti huruf S di tengah, dan satu lengkung rapat di kanan. Sa berciri lengkung lebar di kiri dengan simpul di bawahnya, dan satu lengkung terpisah di kanan. Amati bedanya, lalu bandingkan dengan huruf lain di halaman 20 aksara Jawa pada tab Budaya.",
+    "examples": [
+      {
+        "jawa": "ꦢ ꦠ",
+        "arti": "Da, Ta"
+      },
+      {
+        "jawa": "ꦱ",
+        "arti": "Sa"
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M10",
+    "order": 10,
+    "category": "HANACARAKA",
+    "title": "Aksara wa, la, dan pa",
+    "objective": "Mengenali bentuk dasar wa, la, dan pa.",
+    "body": "Lanjutkan urutan Hanacaraka dengan wa, la, dan pa. Wa berciri lengkung di kiri, lekuk terbuka di tengah bawah, dan ujung datar di kanan atas. La berciri dua lengkung rapat di kiri, lekuk terbuka di tengah bawah, dan satu lengkung di kanan. Pa berciri lengkung di kiri, lekuk terbuka di tengah bawah, dan satu lengkung di kanan. Amati bedanya, lalu bandingkan dengan huruf lain di halaman 20 aksara Jawa pada tab Budaya.",
+    "examples": [
+      {
+        "jawa": "ꦮ ꦭ",
+        "arti": "Wa, La"
+      },
+      {
+        "jawa": "ꦥ",
+        "arti": "Pa"
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M11",
+    "order": 11,
+    "category": "HANACARAKA",
+    "title": "Aksara dha, ja, dan ya",
+    "objective": "Mengenali bentuk dasar dha, ja, dan ya.",
+    "body": "Lanjutkan urutan Hanacaraka dengan dha, ja, dan ya. Dha berciri lengkung di kiri, dua lekuk kecil di tengah bawah, dan satu lengkung di kanan. Ja berciri lengkung di kiri, dan garis datar di kanan atas yang menekuk tajam ke dalam lalu turun ke kanan. Ya berciri tiga lengkung berjajar yang dihubungkan dua lekuk terbuka di bawah. Amati bedanya, lalu bandingkan dengan huruf lain di halaman 20 aksara Jawa pada tab Budaya.",
+    "examples": [
+      {
+        "jawa": "ꦝ ꦗ",
+        "arti": "Dha, Ja"
+      },
+      {
+        "jawa": "ꦪ",
+        "arti": "Ya"
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M12",
+    "order": 12,
+    "category": "HANACARAKA",
+    "title": "Aksara nya, ma, dan ga",
+    "objective": "Mengenali bentuk dasar nya, ma, dan ga.",
+    "body": "Lanjutkan urutan Hanacaraka dengan nya, ma, dan ga. Nya berciri lengkung di kiri, kait kecil di tengah, dan tiga kaki rapat di kanan. Ma berciri atap datar di kiri, lekuk seperti angka tiga di tengah, dan satu lengkung di kanan. Ga berciri kait terbuka di kiri dan tiga kaki rapat tanpa lekuk di bawah. Amati bedanya, lalu bandingkan dengan huruf lain di halaman 20 aksara Jawa pada tab Budaya.",
+    "examples": [
+      {
+        "jawa": "ꦚ ꦩ",
+        "arti": "Nya, Ma"
+      },
+      {
+        "jawa": "ꦒ",
+        "arti": "Ga"
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M13",
+    "order": 13,
+    "category": "HANACARAKA",
+    "title": "Aksara ba, tha, dan nga",
+    "objective": "Mengenali bentuk dasar ba, tha, dan nga.",
+    "body": "Lanjutkan urutan Hanacaraka dengan ba, tha, dan nga. Ba berciri lengkung di kiri, kait kecil di tengah, dan dua kaki rapat di kanan. Tha berciri lengkung di kiri, kait kecil di tengah, ekor melingkar di bawah, dan satu kaki di kanan. Nga berciri lengkung di kiri, kait kecil di tengah, dan satu kaki di kanan. Amati bedanya, lalu bandingkan dengan huruf lain di halaman 20 aksara Jawa pada tab Budaya.",
+    "examples": [
+      {
+        "jawa": "ꦧ ꦛ",
+        "arti": "Ba, Tha"
+      },
+      {
+        "jawa": "ꦔ",
+        "arti": "Nga"
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
   }
 ]

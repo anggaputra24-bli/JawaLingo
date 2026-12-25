@@ -6,9 +6,9 @@ import 'package:jawalingo/features/learn/domain/question.dart';
 import 'package:jawalingo/features/quiz/domain/progress.dart';
 
 final missions = [
-  for (var i = 1; i <= 8; i++)
+  for (var i = 1; i <= 13; i++)
     Mission(
-      missionId: 'M0$i',
+      missionId: 'M${'$i'.padLeft(2, '0')}',
       order: i,
       category: '',
       title: '',
@@ -138,21 +138,30 @@ void main() {
       expect(p.bestScores['M01'], 2);
     });
 
-    test('uji U10: berhenti di 240 XP, level 5, tiga lencana', () {
-      var p = completeAll((id) => id == 'M08' ? {1, 2} : {1, 2, 3});
-      expect(p.xp, 230);
-      p = attempt(p, 'M08', {1, 2, 3}).progress;
-      final ulang = attempt(p, 'M08', {1, 2, 3}, selasa);
+    test('uji U10: berhenti di 390 XP, level 8, tiga lencana', () {
+      var p = completeAll((id) => id == 'M13' ? {1, 2} : {1, 2, 3});
+      expect(p.xp, 380);
+      p = attempt(p, 'M13', {1, 2, 3}).progress;
+      final ulang = attempt(p, 'M13', {1, 2, 3}, selasa);
       expect(ulang.xpDelta, 0);
-      expect(ulang.progress.xp, 240);
-      expect(ulang.progress.level, 5);
+      expect(ulang.progress.xp, 390);
+      expect(ulang.progress.level, 8);
       expect(ulang.progress.badges, LearningBadge.values.toSet());
       expect(ulang.progress.reachedTargetAt(selasa), isTrue);
     });
   });
 
   test('R04 batas level', () {
-    for (final (xp, level) in [(0, 1), (40, 1), (50, 2), (100, 3), (150, 4), (200, 5), (240, 5)]) {
+    for (final (xp, level) in [
+      (0, 1),
+      (40, 1),
+      (50, 2),
+      (100, 3),
+      (150, 4),
+      (200, 5),
+      (240, 5),
+      (390, 8),
+    ]) {
       final p = Progress(correctQuestionIds: {for (var i = 0; i < xp ~/ 10; i++) '$i'});
       expect(p.level, level, reason: '$xp XP');
     }

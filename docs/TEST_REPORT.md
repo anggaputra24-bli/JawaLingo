@@ -7,7 +7,7 @@ Tanggal uji: 25 Desember 2026. Acuan: PRD halaman 14 (N01-N07) dan 15 (U01-U12).
 **Aplikasi belum siap dirilis sebagai versi final.** Semua alur fitur (U01-U11) lulus di emulator
 Android. Yang masih menghambat:
 
-1. **N07, konten:** belum ada sumber dan tinjauan penutur, dan 42 dari 72 opsi belum punya alasan.
+1. **N07, konten:** belum ada sumber dan tinjauan penutur, dan 42 dari 117 opsi belum punya alasan.
 2. **N01, waktu buka:** harus diukur di HP Android fisik. Di emulator hasilnya belum memenuhi target.
 3. **N04, pembaca layar:** perlu dicoba dengan TalkBack di HP fisik.
 
@@ -46,7 +46,7 @@ tes otomatis tambahan untuk aturan yang sama.
 | U07 | Entri Makan tampil, kata kunci pulih, "xyzxyz" memberi pilihan hapus. | Lulus | Android: `learning_test.dart`; [APK rilis](bukti/u07-kamus-apk-rilis.png) |
 | U08 | Tiga artikel dan enam istilah terbuka, posisi baca pulih, lima aksara utuh di tiga lebar layar. | Lulus | Android: `learning_test.dart`; [tangkapan layar](bukti/n03-lebar-320-360-430-teks-150.png) |
 | U09 | Rentetan 1, 1, 2, lalu 0. Target kosong lagi pada hari baru. | Lulus | Android: `progress_test.dart` |
-| U10 | Berhenti di 240 XP, level 5, tiga lencana. Latihan ulang tetap memenuhi target. | Lulus | Android: `progress_test.dart` |
+| U10 | Berhenti di 390 XP, level 8, tiga lencana (PRD: 240 XP, level 5; kini ada 13 misi). Latihan ulang tetap memenuhi target. | Lulus | Android: `progress_test.dart` |
 | U11 | Hasil tertunda pulih setelah dibuka ulang. Satu catatan, 20 XP, satu tanggal belajar. | Lulus | Android: `progress_test.dart`; server: `submit.test.mjs` |
 | U12 | Protokol N01-N07 dijalankan pada APK rilis, tetapi materinya belum final. | Gagal | Tabel di bawah |
 
@@ -78,8 +78,8 @@ memakai satu laptop, jadi hasil di HP bisa berbeda.
 
 | Syarat | Keadaan |
 |---|---|
-| Satu kunci per soal | 24 dari 24 |
-| Alasan untuk setiap opsi | 30 dari 72 |
+| Satu kunci per soal | 39 dari 39 |
+| Alasan untuk setiap opsi | 75 dari 117 |
 | Sumber entri kamus | 0 dari 30 |
 | Sumber artikel | 0 dari 3 |
 | Sudah ditinjau penelaah | 0; semua masih "draft" |

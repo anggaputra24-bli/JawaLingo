@@ -12,6 +12,9 @@ import 'learn_view.dart';
 
 const _missionIcons = ['sun', 'dict', 'chat', 'user', 'chat', 'chat', 'edit', 'temple'];
 
+// Misi tambahan semuanya tentang aksara, sama seperti Misi 07.
+String _missionIcon(int order) => _missionIcons.elementAtOrNull(order - 1) ?? 'edit';
+
 /// Katalog misi.
 class LearnPage extends StatelessWidget {
   const LearnPage({super.key});
@@ -133,7 +136,7 @@ class _MissionCard extends StatelessWidget {
                   MissionStatus.locked => AppColors.pudar,
                   _ => AppColors.krem,
                 },
-                child: AppIcon(_missionIcons[mission.order - 1], size: 20),
+                child: AppIcon(_missionIcon(mission.order), size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(

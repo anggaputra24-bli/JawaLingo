@@ -5,8 +5,8 @@ Dibuat otomatis oleh `dart run tool/content_report.dart`. Jangan diedit langsung
 
 | Jenis | Draft | Total |
 |---|---|---|
-| Misi | 8 | 8 |
-| Soal | 24 | 24 |
+| Misi | 13 | 13 |
+| Soal | 39 | 39 |
 | Kata kamus | 30 | 30 |
 | Artikel | 3 | 3 |
 

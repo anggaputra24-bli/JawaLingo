@@ -94,19 +94,19 @@ void main() {
     expect(streak(), 0);
   });
 
-  testWidgets('U10 berhenti di 240 XP, level 5, tiga lencana', (tester) async {
+  testWidgets('U10 berhenti di 390 XP, level 8, tiga lencana', (tester) async {
     await start(tester, 'u10');
-    for (var i = 1; i <= 8; i++) {
-      await submit(tester, 'M0$i', i == 8 ? 2 : 3);
+    for (var i = 1; i <= 13; i++) {
+      await submit(tester, 'M${'$i'.padLeft(2, '0')}', i == 13 ? 2 : 3);
     }
-    await waitFor(tester, find.text('230 XP'));
-    expect((await submit(tester, 'M08', 3)).xpDelta, 10);
-    final repeated = await submit(tester, 'M08', 3);
+    await waitFor(tester, find.text('380 XP'));
+    expect((await submit(tester, 'M13', 3)).xpDelta, 10);
+    final repeated = await submit(tester, 'M13', 3);
     expect(repeated.xpDelta, 0);
-    expect(repeated.progress.level, 5);
+    expect(repeated.progress.level, 8);
     expect(repeated.progress.badges, hasLength(3));
     expect(repeated.progress.reachedTargetAt(now), isTrue);
-    await waitFor(tester, find.text('240 XP'));
+    await waitFor(tester, find.text('390 XP'));
     await waitFor(tester, find.text('Pilih latihan'));
   });
 

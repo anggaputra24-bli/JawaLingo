@@ -15,7 +15,7 @@ Mengikuti urutan demo di PRD halaman 18.
 |---|---|---|
 | `baru@demo.test` (Raka) | Baru, 0 XP | M01, target harian, membuka M02 |
 | `m05@demo.test` (Sari) | M01-M04 lulus, 110 XP | M05 |
-| `lengkap@demo.test` (Bima) | Semua misi terbuka, 220 XP | Kamus, budaya, aksara, riwayat |
+| `lengkap@demo.test` (Bima) | Semua misi terbuka, 330 XP | Kamus, budaya, aksara, riwayat |
 
 ## Urutan tampil
 
@@ -65,7 +65,8 @@ Belajar → Unggah-ungguh basa → Mulai kuis.
 
 1. Kamus → ketik `nedha` → Makan. Tunjukkan ngoko, krama, dan bentuk penghormatannya.
 2. Budaya → Batik tulis → ketuk istilah **Canting** → Kembali ke bacaan (posisi bacanya tetap).
-3. Belajar → Misi 07. Tunjukkan aksara Jawa.
+3. Budaya → Kenali 20 aksara Jawa → ketuk satu huruf, lalu kembali → Kenali angka Jawa.
+4. Belajar → Misi 13. Tunjukkan kuis aksara.
 
 > "Pencarian menemukan kata lewat bahasa Indonesia, ngoko, maupun krama. Font aksara ikut di dalam
 > aplikasi, jadi tampil di semua HP."

@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/core/aksara.dart';
-import 'package:jawalingo/features/debug/component_gallery_page.dart';
 import 'package:jawalingo/features/quiz/domain/quiz_session.dart';
 
 import 'progress_test.dart';
@@ -46,11 +45,17 @@ void main() {
   });
 
   test('label aksara berbeda untuk tiap huruf dan tidak menyebut bunyinya', () {
-    final labels = {for (final (glyph, _) in aksaraDasar) aksaraLabel(glyph)!};
-    expect(labels, hasLength(aksaraDasar.length));
+    final labels = {for (final (glyph, _) in aksaraNglegena) aksaraLabel(glyph)!};
+    expect(labels, hasLength(aksaraNglegena.length));
     for (final label in labels) {
       expect(hasAksara(label), isFalse);
-      expect(RegExp(r'\b(ha|na|ca|ra|ka)\b', caseSensitive: false).hasMatch(label), isFalse);
+      expect(
+        RegExp(
+          '\\b(${aksaraNglegena.map((a) => a.$2).join('|')})\\b',
+          caseSensitive: false,
+        ).hasMatch(label),
+        isFalse,
+      );
     }
     expect(aksaraLabel('Ayo mangan.'), isNull);
   });

@@ -28,6 +28,7 @@ import 'support/fake_progress_repository.dart';
 const keys = {
   'M01': 'BAC', 'M02': 'BAC', 'M03': 'CAB', 'M04': 'BAC', //
   'M05': 'ABC', 'M06': 'ABC', 'M07': 'CAB', 'M08': 'ABC',
+  'M09': 'BCA', 'M10': 'CAB', 'M11': 'ABC', 'M12': 'BAC', 'M13': 'CBA',
 };
 
 /// Penyimpanan perangkat yang bisa dibuat gagal.
@@ -253,12 +254,12 @@ void main() {
     expect(progress().studyDates, isEmpty);
   });
 
-  testWidgets('M08 lulus tidak menawarkan misi berikutnya', (tester) async {
-    await open(tester, passed: 7);
-    await openQuiz(tester, 'Jelajah budaya');
-    await answer(tester, 'ABC');
+  testWidgets('M13 lulus tidak menawarkan misi berikutnya', (tester) async {
+    await open(tester, passed: 12);
+    await openQuiz(tester, 'Aksara ba, tha, dan nga');
+    await answer(tester, 'CBA');
     expect(find.text('Kembali ke beranda'), findsOneWidget);
-    expect(progress().xp, 240);
+    expect(progress().xp, 390);
   });
 
   testWidgets('soal aksara dibacakan sebagai ciri visual', (tester) async {
@@ -320,30 +321,30 @@ void main() {
     expect(find.text('0/1 kuis'), findsOneWidget);
   });
 
-  testWidgets('U10 berhenti di 240 XP, level 5, tiga lencana; latihan tetap memenuhi target', (
+  testWidgets('U10 berhenti di 390 XP, level 8, tiga lencana; latihan tetap memenuhi target', (
     tester,
   ) async {
-    await open(tester, passed: 7);
-    await submit('M08', 'ABA');
+    await open(tester, passed: 12);
+    await submit('M13', 'CBB');
     await tester.pumpAndSettle();
-    expect(progress().xp, 230);
-    await openQuiz(tester, 'Jelajah budaya');
-    await answer(tester, 'ABC');
+    expect(progress().xp, 380);
+    await openQuiz(tester, 'Aksara ba, tha, dan nga');
+    await answer(tester, 'CBA');
     expect(find.text('+10'), findsOneWidget);
-    expect(progress().xp, 240);
-    expect(progress().level, 5);
+    expect(progress().xp, 390);
+    expect(progress().level, 8);
     expect(progress().badges, hasLength(3));
 
     now = now.add(const Duration(days: 1));
     await tap(tester, 'Ulangi latihan');
-    await answer(tester, 'ABC');
+    await answer(tester, 'CBA');
     expect(find.text('+0'), findsOneWidget);
-    expect(progress().xp, 240);
+    expect(progress().xp, 390);
     expect(progress().reachedTargetAt(now), isTrue);
 
     await tap(tester, 'Kembali ke beranda');
     expect(find.text('Pilih latihan'), findsOneWidget);
-    expect(find.text('240 XP'), findsOneWidget);
+    expect(find.text('390 XP'), findsOneWidget);
   });
 
   testWidgets('U11 putus sebelum tersimpan, buka ulang, lalu tercatat sekali', (tester) async {

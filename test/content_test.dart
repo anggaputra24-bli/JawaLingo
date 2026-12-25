@@ -57,8 +57,8 @@ String readAksara(String aksara) {
 void main() {
   test('materi di aplikasi sah dan jumlahnya lengkap', () async {
     final content = await Content.load(rootBundle.loadString);
-    expect(content.missions, hasLength(8));
-    expect(content.questions, hasLength(24));
+    expect(content.missions, hasLength(13));
+    expect(content.questions, hasLength(39));
     expect(content.dictionary, hasLength(30));
     expect(content.articles, hasLength(3));
     expect(validateContent(content).errors, isEmpty);
@@ -70,6 +70,44 @@ void main() {
     for (final mission in content.missions.skip(1)) {
       expect(mission.shownBody, mission.body);
     }
+  });
+
+  test('kunci dan alasan soal aksara cocok dengan tabel aksara', () async {
+    final sounds = {for (final (glyph, sound) in aksaraNglegena) glyph: sound};
+    // "ꦧ ꦛ" dan "Ba dan Tha" sama-sama menjadi "ba tha".
+    String read(String text) => text
+        .split('')
+        .map((char) => sounds[char] ?? char)
+        .join()
+        .replaceAll(' dan ', ' ')
+        .toLowerCase();
+    final asked = RegExp(
+      r'^(?:Pilih aksara |Apa bunyi aksara |Pasangan mana yang dibaca )(.+)[.?]$',
+    );
+    final pair = RegExp(r'(\S+) (?:dibaca|ditulis) (\S+?)\.?(?= dan|$)');
+
+    final content = await Content.load(rootBundle.loadString);
+    final taught = <String>{};
+    for (final mission in content.missions.where((m) => m.category == 'HANACARAKA')) {
+      taught.addAll(mission.examples.expand((e) => read(e.jawa).split(' ')));
+      for (final question in content.questionsOf(mission.missionId)) {
+        final answer = read(asked.firstMatch(question.prompt)!.group(1)!);
+        for (final option in question.options) {
+          expect(
+            read(option.text) == answer,
+            option.optionId == question.correctId,
+            reason: '${question.questionId} ${option.optionId}',
+          );
+        }
+        for (final reason in question.explanations.values) {
+          expect(pair.hasMatch(reason), isTrue, reason: reason);
+          for (final match in pair.allMatches(reason)) {
+            expect(read(match[1]!), read(match[2]!), reason: reason);
+          }
+        }
+      }
+    }
+    expect(taught, sounds.values.toSet());
   });
 
   test('tulisan aksara kamus terbaca kembali sebagai kata Latinnya', () async {
@@ -89,7 +127,7 @@ void main() {
   });
 
   final mistakes = <String, (String, void Function(List<dynamic>), String)>{
-    'misi kekurangan soal': ('questions', (q) => q.removeLast(), 'M08 punya 2 soal'),
+    'misi kekurangan soal': ('questions', (q) => q.removeLast(), 'M13 punya 2 soal'),
     'ID soal ganda': ('questions', (q) => q[1]['questionId'] = 'M01-Q01', 'Soal M01-Q01 ganda'),
     'kunci tidak ada': ('questions', (q) => q[0]['correctId'] = 'D', 'kunci D'),
     'opsi kembar': (

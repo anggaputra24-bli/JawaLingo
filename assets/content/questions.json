@@ -604,5 +604,410 @@
       "C": "Gong dimainkan dengan cara dipukul."
     },
     "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M09-Q01",
+    "missionId": "M09",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pilih aksara Da.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦕ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦢ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦱ"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "A": "ꦕ dibaca Ca.",
+      "B": "ꦢ dibaca Da.",
+      "C": "ꦱ dibaca Sa."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M09-Q02",
+    "missionId": "M09",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Apa bunyi aksara ꦠ?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Da"
+      },
+      {
+        "optionId": "B",
+        "text": "Sa"
+      },
+      {
+        "optionId": "C",
+        "text": "Ta"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "A": "Da ditulis ꦢ.",
+      "B": "Sa ditulis ꦱ.",
+      "C": "ꦠ dibaca Ta."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M09-Q03",
+    "missionId": "M09",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pasangan mana yang dibaca Ta dan Sa?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦠ ꦱ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦠ ꦕ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦢ ꦱ"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "ꦠ dibaca Ta dan ꦱ dibaca Sa.",
+      "B": "ꦠ dibaca Ta dan ꦕ dibaca Ca.",
+      "C": "ꦢ dibaca Da dan ꦱ dibaca Sa."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M10-Q01",
+    "missionId": "M10",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pilih aksara Wa.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦥ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦲ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦮ"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "A": "ꦥ dibaca Pa.",
+      "B": "ꦲ dibaca Ha.",
+      "C": "ꦮ dibaca Wa."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M10-Q02",
+    "missionId": "M10",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Apa bunyi aksara ꦭ?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "La"
+      },
+      {
+        "optionId": "B",
+        "text": "Pa"
+      },
+      {
+        "optionId": "C",
+        "text": "Ha"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "ꦭ dibaca La.",
+      "B": "Pa ditulis ꦥ.",
+      "C": "Ha ditulis ꦲ."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M10-Q03",
+    "missionId": "M10",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pasangan mana yang dibaca La dan Pa?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦮ ꦥ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦭ ꦥ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦭ ꦲ"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "A": "ꦮ dibaca Wa dan ꦥ dibaca Pa.",
+      "B": "ꦭ dibaca La dan ꦥ dibaca Pa.",
+      "C": "ꦭ dibaca La dan ꦲ dibaca Ha."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M11-Q01",
+    "missionId": "M11",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pilih aksara Dha.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦝ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦢ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦥ"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "ꦝ dibaca Dha.",
+      "B": "ꦢ dibaca Da.",
+      "C": "ꦥ dibaca Pa."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M11-Q02",
+    "missionId": "M11",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Apa bunyi aksara ꦗ?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Dha"
+      },
+      {
+        "optionId": "B",
+        "text": "Ja"
+      },
+      {
+        "optionId": "C",
+        "text": "Ya"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "A": "Dha ditulis ꦝ.",
+      "B": "ꦗ dibaca Ja.",
+      "C": "Ya ditulis ꦪ."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M11-Q03",
+    "missionId": "M11",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pasangan mana yang dibaca Ja dan Ya?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦗ ꦭ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦝ ꦪ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦗ ꦪ"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "A": "ꦗ dibaca Ja dan ꦭ dibaca La.",
+      "B": "ꦝ dibaca Dha dan ꦪ dibaca Ya.",
+      "C": "ꦗ dibaca Ja dan ꦪ dibaca Ya."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M12-Q01",
+    "missionId": "M12",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pilih aksara Nya.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦪ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦚ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦒ"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "A": "ꦪ dibaca Ya.",
+      "B": "ꦚ dibaca Nya.",
+      "C": "ꦒ dibaca Ga."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M12-Q02",
+    "missionId": "M12",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Apa bunyi aksara ꦩ?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Ma"
+      },
+      {
+        "optionId": "B",
+        "text": "Da"
+      },
+      {
+        "optionId": "C",
+        "text": "Nya"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "ꦩ dibaca Ma.",
+      "B": "Da ditulis ꦢ.",
+      "C": "Nya ditulis ꦚ."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M12-Q03",
+    "missionId": "M12",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pasangan mana yang dibaca Ma dan Ga?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦒ ꦩ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦩ ꦏ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦩ ꦒ"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "A": "ꦒ dibaca Ga dan ꦩ dibaca Ma.",
+      "B": "ꦩ dibaca Ma dan ꦏ dibaca Ka.",
+      "C": "ꦩ dibaca Ma dan ꦒ dibaca Ga."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M13-Q01",
+    "missionId": "M13",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pilih aksara Ba.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦚ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦔ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦧ"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "A": "ꦚ dibaca Nya.",
+      "B": "ꦔ dibaca Nga.",
+      "C": "ꦧ dibaca Ba."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M13-Q02",
+    "missionId": "M13",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Apa bunyi aksara ꦛ?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Ba"
+      },
+      {
+        "optionId": "B",
+        "text": "Tha"
+      },
+      {
+        "optionId": "C",
+        "text": "Nga"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "A": "Ba ditulis ꦧ.",
+      "B": "ꦛ dibaca Tha.",
+      "C": "Nga ditulis ꦔ."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M13-Q03",
+    "missionId": "M13",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pasangan mana yang dibaca Tha dan Nga?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦛ ꦔ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦔ ꦛ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦛ ꦧ"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "ꦛ dibaca Tha dan ꦔ dibaca Nga.",
+      "B": "ꦔ dibaca Nga dan ꦛ dibaca Tha.",
+      "C": "ꦛ dibaca Tha dan ꦧ dibaca Ba."
+    },
+    "reviewStatus": "draft"
   }
 ]
