@@ -81,6 +81,19 @@ test('klien tidak bisa menulis XP, mengganti tanggal dibuat, atau menghapus prof
   await assertFails(setDoc(doc(as('a'), 'users/a/attempts/1'), { score: 3 }));
 });
 
+test('penanda penghapusan hanya milik server dan mengunci profil', async () => {
+  const mine = profile(as('a'), 'a');
+  await assertFails(setDoc(mine, newProfile({ deleting: true })));
+  await setDoc(mine, newProfile());
+  await assertFails(updateDoc(mine, { deleting: true }));
+  await env.withSecurityRulesDisabled((context) =>
+    setDoc(profile(context.firestore(), 'a'), { deleting: true }),
+  );
+  await assertSucceeds(getDoc(mine));
+  await assertFails(updateDoc(mine, { displayName: 'Raka', onboardingDone: true }));
+  await assertFails(setDoc(mine, newProfile()));
+});
+
 test('progres dan percobaan hanya bisa dibaca pemiliknya, tidak bisa ditulis siapa pun', async () => {
   await env.withSecurityRulesDisabled(async (context) => {
     await setDoc(doc(context.firestore(), 'progress/a'), { missions: {} });

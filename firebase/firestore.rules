@@ -33,7 +33,9 @@ service cloud.firestore {
         && validProfile(request.resource.data)
         && request.resource.data.onboardingDone == false
         && request.resource.data.createdAt == request.time;
+      // Profil yang sedang dihapus hanya boleh disentuh Cloud Function deleteAccount.
       allow update: if isOwner()
+        && !('deleting' in resource.data)
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['displayName', 'onboardingDone'])
         && validProfile(request.resource.data);
