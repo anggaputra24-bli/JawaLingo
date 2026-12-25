@@ -310,13 +310,14 @@ void main() {
     expect(find.text('Belum tepat. Jawabannya C.'), findsOneWidget);
   });
 
-  for (final width in [320.0, 430.0]) {
+  for (final width in [320.0, 360.0, 430.0]) {
     testWidgets('kamus, budaya, dan profil rapi di $width dp dengan teks 150%', (tester) async {
       final semantics = tester.ensureSemantics();
       Future<void> check() async {
         expect(tester.takeException(), isNull);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
       }
 
       await repository.submitAttempt('a', attempt('a', 'M01', 'BAC'));

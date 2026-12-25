@@ -55,7 +55,7 @@ class MissionPage extends ConsumerWidget {
                 const SizedBox(height: 16),
                 Text('Tujuan: ${mission.objective}', style: text.bodyMedium),
                 const SizedBox(height: 16),
-                JatiBubble(mission.body, pose: 'membaca'),
+                JatiBubble(mission.shownBody, pose: 'membaca'),
                 const SizedBox(height: 24),
                 Text('Contoh penggunaan', style: text.titleLarge),
                 const SizedBox(height: 12),

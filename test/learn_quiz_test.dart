@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
@@ -387,6 +389,29 @@ void main() {
     expect(find.text('1/3'), findsOneWidget);
   });
 
+  testWidgets('N02 server lambat: status tampil dan kirim ganda dicegah', (tester) async {
+    await open(tester);
+    await openQuiz(tester, 'Salam dan sapaan');
+    final hold = repository.hold = Completer<void>();
+    for (final letter in ['B', 'A']) {
+      await tap(tester, letter);
+      await tap(tester, 'Periksa jawaban');
+      await tap(tester, 'Soal berikutnya');
+    }
+    await tap(tester, 'C');
+    final check = find.widgetWithText(FilledButton, 'Periksa jawaban');
+    await tester.tap(check);
+    await tester.tap(check);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Menyimpan…'), findsOneWidget);
+    expect(repository.requests, 1);
+    hold.complete();
+    await tester.pumpAndSettle();
+    await tap(tester, 'Lihat hasil');
+    expect(find.text('+30'), findsOneWidget);
+    expect(progress().xp, 30);
+  });
+
   testWidgets('hasil yang terkirim belakangan mengubah layar hasil', (tester) async {
     await open(tester);
     await openQuiz(tester, 'Salam dan sapaan');
@@ -444,13 +469,14 @@ void main() {
     expect(find.text('+30'), findsOneWidget);
   });
 
-  for (final width in [320.0, 430.0]) {
+  for (final width in [320.0, 360.0, 430.0]) {
     testWidgets('layar belajar rapi di $width dp dengan teks 150%', (tester) async {
       final semantics = tester.ensureSemantics();
       Future<void> check() async {
         expect(tester.takeException(), isNull);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
       }
 
       await open(tester, passed: 4, width: width, textScale: 1.5, tab: 'Beranda');

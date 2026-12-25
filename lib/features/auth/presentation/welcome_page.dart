@@ -6,11 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../data/session.dart';
+import '../domain/profile.dart';
 import 'auth_form.dart';
 
 /// Layar pembuka sekaligus tempat menunggu pemeriksaan sesi.
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
+
+  static const _checking = CircularProgressIndicator(semanticsLabel: 'Memeriksa akun');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,9 +80,7 @@ class WelcomePage extends ConsumerWidget {
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 280),
                       child: switch (session) {
-                        AsyncValue(isLoading: true) => const CircularProgressIndicator(
-                          semanticsLabel: 'Memeriksa akun',
-                        ),
+                        AsyncValue(isLoading: true) => _checking,
                         AsyncValue(hasError: true) => Column(
                           children: [
                             const FormErrorBox('Data akunmu belum bisa dimuat.'),
@@ -89,6 +90,8 @@ class WelcomePage extends ConsumerWidget {
                             ),
                           ],
                         ),
+                        // Beranda sedang dibuka: tombol Mulai tidak boleh berkedip.
+                        AsyncValue(value: Profile()) => _checking,
                         _ => AppButton(label: 'Mulai', onPressed: () => context.go('/masuk')),
                       },
                     ),

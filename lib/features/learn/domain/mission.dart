@@ -1,3 +1,4 @@
+import '../../../core/content/content_validator.dart';
 import '../../../core/content/review_status.dart';
 
 typedef Example = ({String jawa, String arti});
@@ -40,4 +41,9 @@ class Mission {
   final List<Example> examples;
   final int version;
   final ReviewStatus reviewStatus;
+
+  /// [body] tanpa kalimat yang terpotong, supaya tanda kerja penyusun tidak tampil ke pengguna.
+  String get shownBody => body.contains(truncatedMarker)
+      ? body.substring(0, body.lastIndexOf('.', body.indexOf(truncatedMarker)) + 1)
+      : body;
 }

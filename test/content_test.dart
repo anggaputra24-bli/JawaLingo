@@ -27,6 +27,14 @@ void main() {
     expect(validateContent(content).errors, isEmpty);
   });
 
+  test('pengantar yang terpotong hanya menampilkan kalimat utuhnya', () async {
+    final content = await Content.load(rootBundle.loadString);
+    expect(content.missions.first.shownBody, 'Sapalah orang sesuai waktu pertemuan.');
+    for (final mission in content.missions.skip(1)) {
+      expect(mission.shownBody, mission.body);
+    }
+  });
+
   test('soal M05 punya alasan untuk setiap opsi', () async {
     final gaps = (await validateWith('missions', (_) {})).gaps;
     expect(gaps.where((g) => g.field.startsWith('M05-Q')), isEmpty);
