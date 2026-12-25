@@ -45,4 +45,7 @@ class Question {
   /// Alasan per optionId. Pada draf, alasan untuk opsi salah bisa belum ada.
   final Map<String, String> explanations;
   final ReviewStatus reviewStatus;
+
+  /// Alasan untuk pilihan pengguna; jika belum ditulis, alasan untuk jawaban yang benar.
+  String? explanationFor(String optionId) => explanations[optionId] ?? explanations[correctId];
 }

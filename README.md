@@ -21,6 +21,9 @@ Aplikasi Android untuk belajar bahasa dan budaya Jawa bagi pemula.
 
    Di HP Android fisik: `flutter run --dart-define=EMULATOR_HOST=<IPv4 laptop>`.
 
+Progres belajar (XP dan misi lulus) masih di memori aplikasi dan hilang saat aplikasi ditutup; server
+menyusul di Fase 5.
+
 Isi akun dan profil bisa dilihat di http://localhost:4000. Semua data hilang saat server dimatikan.
 
 Galeri komponen (tidak ada di versi rilis): tombol "Galeri komponen" di tiap tab.

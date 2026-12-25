@@ -43,3 +43,16 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Tampilan daftar, lupa sandi, dan periksa email disusun dari pola halaman masuk | Frame 01.3-01.5 tidak ada di PDF desain dan kuota Figma habis. |
 | Tombol "Keluar" sementara di tab Profil | Dibutuhkan untuk uji akun; versi lengkapnya di Fase 6. |
 | `kotlin.incremental=false` | Proyek di drive D dan paket pub di drive C membuat cache Kotlin gagal di Windows. |
+
+## Fase 4 (25 Desember 2026)
+
+| Keputusan | Alasan |
+|---|---|
+| Hasil kuis disimpan di memori (`MemoryProgressRepository`) | Sesuai prompt Fase 4. Progres hilang saat aplikasi ditutup sampai server dibuat di Fase 5. |
+| Percobaan dikirim saat jawaban ketiga diperiksa | Pengguna yang menutup layar sebelum "Lihat hasil" tidak kehilangan percobaan lengkapnya. |
+| Keluar di tengah kuis membuang jawaban setelah konfirmasi | Percobaan yang tidak lengkap tidak dinilai dan tidak memberi XP. |
+| Soal dan pilihan bertahan saat aplikasi di latar belakang, tetapi tidak jika sistem mematikan aplikasi | Sesi kuis hanya ada di memori. |
+| Misi terkunci tetap bisa dibuka, isinya prasyarat dan tombol ke misi yang bisa dikerjakan | Pengguna tahu apa yang harus dilakukan (U04). |
+| Jika alasan opsi salah belum ditulis, yang tampil alasan jawaban benar | Penjelasan tidak dikarang; kekurangannya tercatat di `KONTEN_DRAFT.md`. |
+| Aksara dibacakan sebagai ciri visual (`lib/core/aksara.dart`) | Nama huruf akan membocorkan kunci. Deskripsinya draf dan perlu ditinjau penelaah. |
+| `firebase-tools` dikunci di 15.40 | Versi 16 mewajibkan Java 25, sedangkan laptop memakai JDK 21. |

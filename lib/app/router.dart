@@ -12,7 +12,10 @@ import '../features/auth/presentation/sign_in_page.dart';
 import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/welcome_page.dart';
 import '../features/debug/component_gallery_page.dart';
+import '../features/learn/presentation/learn_page.dart';
+import '../features/learn/presentation/mission_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
+import '../features/quiz/presentation/quiz_page.dart';
 import 'theme.dart';
 
 const _tabs = [
@@ -70,9 +73,24 @@ GoRouter _createRouter(Ref ref, Listenable sessionChanged) => GoRouter(
       branches: [
         for (final tab in _tabs)
           StatefulShellBranch(
-            routes: [GoRoute(path: tab.path, builder: (_, _) => _TabPlaceholder(tab.label))],
+            routes: [
+              GoRoute(
+                path: tab.path,
+                builder: (_, _) =>
+                    tab.path == '/belajar' ? const LearnPage() : _TabPlaceholder(tab.label),
+              ),
+            ],
           ),
       ],
+    ),
+    // Di luar tab, jadi navigasi bawah tersembunyi selama belajar dan kuis.
+    GoRoute(
+      path: '/materi/:id',
+      builder: (_, state) => MissionPage(missionId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/kuis/:id',
+      builder: (_, state) => QuizPage(missionId: state.pathParameters['id']!),
     ),
     if (!kReleaseMode) GoRoute(path: '/galeri', builder: (_, _) => const ComponentGalleryPage()),
   ],
@@ -105,7 +123,7 @@ class AppBottomNav extends StatelessWidget {
   );
 }
 
-/// Isi sementara; diganti halaman asli di Fase 3-6.
+/// Isi sementara; diganti halaman asli di Fase 5-6.
 class _TabPlaceholder extends ConsumerWidget {
   const _TabPlaceholder(this.title);
 

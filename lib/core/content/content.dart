@@ -19,6 +19,11 @@ class Content {
   final List<DictionaryEntry> dictionary;
   final List<Article> articles;
 
+  List<Question> questionsOf(String missionId) => [
+    for (final question in questions)
+      if (question.missionId == missionId) question,
+  ];
+
   /// [read] membaca isi berkas dari path-nya: `rootBundle.loadString` di aplikasi, `File` di alat.
   static Future<Content> load(Future<String> Function(String path) read) async {
     Future<List<T>> list<T>(String name, T Function(Map<String, dynamic>) fromJson) async => [

@@ -85,7 +85,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final label in ['Belajar', 'Kamus', 'Budaya', 'Profil', 'Beranda']) {
+    // Belajar sudah punya halaman asli; tab lain masih halaman sementara berjudul nama tab.
+    await tester.tap(find.text('Belajar').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Sinau basa'), findsOneWidget);
+    for (final label in ['Kamus', 'Budaya', 'Profil', 'Beranda']) {
       await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
       await tester.pumpAndSettle();
       expect(find.text(label), findsNWidgets(2), reason: 'judul halaman dan label tab');

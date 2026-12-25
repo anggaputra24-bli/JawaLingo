@@ -2,6 +2,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import '../aksara.dart';
 
 /// Jati dengan balon ucapan. Tinggi balon mengikuti isi, jadi teks tidak terpotong.
 class JatiBubble extends StatelessWidget {
@@ -36,7 +37,10 @@ class JatiBubble extends StatelessWidget {
           ),
           child: Text(
             text,
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w600),
+            // Aksara perlu lebih besar supaya bentuknya terbaca.
+            style: Theme.of(context).textTheme.bodyMedium!
+                .copyWith(fontWeight: FontWeight.w600, fontSize: hasAksara(text) ? 20 : null),
+            semanticsLabel: aksaraLabel(text),
           ),
         ),
       ),
