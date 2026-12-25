@@ -34,7 +34,7 @@ GoRouter createRouter() => GoRouter(
           ),
       ],
     ),
-    if (kDebugMode) GoRoute(path: '/galeri', builder: (_, _) => const ComponentGalleryPage()),
+    if (!kReleaseMode) GoRoute(path: '/galeri', builder: (_, _) => const ComponentGalleryPage()),
   ],
 );
 
@@ -79,7 +79,7 @@ class _TabPlaceholder extends StatelessWidget {
         Text(title, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
         const Text('Halaman ini dikerjakan di fase berikutnya.'),
-        if (kDebugMode) ...[
+        if (!kReleaseMode) ...[
           const SizedBox(height: 24),
           AppButton(
             label: 'Galeri komponen',

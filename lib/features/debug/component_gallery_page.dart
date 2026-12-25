@@ -23,7 +23,7 @@ const _icons = [
   'search', 'edit', 'logout', 'clock', 'target', 'flag', 'chat', 'sun', 'redo', 'play', 'save',
 ];
 
-/// Khusus mode debug: semua komponen bersama dalam satu layar.
+/// Tidak ada di versi rilis: semua komponen bersama dalam satu layar.
 class ComponentGalleryPage extends StatefulWidget {
   const ComponentGalleryPage({super.key});
 

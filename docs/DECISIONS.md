@@ -12,5 +12,6 @@
 | Label navigasi bawah berhenti membesar di 130% | Batas bawaan Material agar lima label tetap muat di 320 dp. |
 | Riverpod belum dipasang | Belum ada state bersama; dipasang saat pertama dibutuhkan. |
 | ID aplikasi `com.jawalingo.jawalingo` | Masih bisa diganti sebelum didaftarkan ke Firebase. |
+| Versi web ditambahkan untuk pratinjau di iPhone, dijalankan dengan `--profile` | Mode debug memuat ribuan berkas dan tampil kosong saat diuji. Uji penerimaan tetap di Android. |
 
 Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset SVG).
