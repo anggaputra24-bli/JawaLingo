@@ -1,15 +1,11 @@
 // U09, U10, dan U11 di perangkat dengan submitAttempt sungguhan di Firebase Emulator:
 // flutter test integration_test/progress_test.dart -d emulator-5554
-import 'dart:math';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/app/bootstrap.dart';
 import 'package:jawalingo/core/clock.dart';
 import 'package:jawalingo/features/learn/data/learn_data.dart';
@@ -52,7 +48,6 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(initFirebase);
 
-  final random = Random();
   late CuttableRepository repository;
   late DateTime now;
   late List<Override> overrides;
@@ -66,34 +61,14 @@ void main() {
     ];
   });
 
-  ProviderContainer container(WidgetTester tester) =>
-      ProviderScope.containerOf(tester.element(find.byType(JawalingoApp)));
-
   Future<void> start(WidgetTester tester, String id) async {
     await openSignIn(tester, overrides: overrides);
     await register(tester, '$id-${DateTime.now().millisecondsSinceEpoch}@example.com');
     await waitFor(tester, find.text('Halo, Raka!'));
   }
 
-  /// Mengirim percobaan dengan [correct] jawaban benar pertama.
-  Future<AttemptResult> submit(WidgetTester tester, String missionId, int correct) async {
-    final content = await container(tester).read(contentProvider.future);
-    return repository.submitAttempt(
-      FirebaseAuth.instance.currentUser!.uid,
-      Attempt(
-        attemptId: List.generate(32, (_) => random.nextInt(16).toRadixString(16)).join(),
-        missionId: missionId,
-        version: 1,
-        answers: {
-          for (final (i, q) in content.questionsOf(missionId).indexed)
-            q.questionId: i < correct
-                ? q.correctId
-                : q.options.firstWhere((o) => o.optionId != q.correctId).optionId,
-        },
-        finishedAt: now,
-      ),
-    );
-  }
+  Future<AttemptResult> submit(WidgetTester tester, String missionId, int correct) =>
+      submitTo(tester, repository, missionId, correct, now);
 
   testWidgets('U09 rentetan 1, 1, 2, lalu 0', (tester) async {
     now = DateTime.utc(2026, 12, 14, 3); // Senin

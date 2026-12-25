@@ -1,11 +1,18 @@
 // Langkah bersama untuk uji penerimaan dengan Firebase Emulator.
+import 'dart:math';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/features/auth/presentation/sign_in_page.dart';
 import 'package:jawalingo/features/auth/presentation/welcome_page.dart';
+import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:jawalingo/features/onboarding/presentation/onboarding_page.dart';
+import 'package:jawalingo/features/quiz/domain/attempt.dart';
+import 'package:jawalingo/features/quiz/domain/progress.dart';
+import 'package:jawalingo/features/quiz/domain/progress_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Menunggu jaringan sungguhan sampai [finder] muncul.
@@ -30,9 +37,20 @@ Future<void> tap(WidgetTester tester, String label) async {
   await tester.pump();
 }
 
+/// Menyentuh kolomnya dulu, seperti pengguna. Tanpa itu, papan ketik asli yang baru muncul mengirim
+/// ulang teks lamanya dan menimpa [value].
+Future<void> enter(WidgetTester tester, Finder field, String value) async {
+  await tester.ensureVisible(field);
+  await tester.pumpAndSettle();
+  await tester.tap(field);
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pumpAndSettle();
+  await tester.enterText(field, value);
+}
+
 Future<void> fill(WidgetTester tester, List<String> values) async {
   for (final (i, value) in values.indexed) {
-    await tester.enterText(find.byType(TextField).at(i), value);
+    await enter(tester, find.byType(TextField).at(i), value);
   }
   await tester.pump();
 }
@@ -69,4 +87,33 @@ Future<void> signOut(WidgetTester tester) async {
   await tap(tester, 'Keluar');
   await waitFor(tester, find.byType(WelcomePage));
   await waitFor(tester, find.text('Mulai'));
+}
+
+ProviderContainer container(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(JawalingoApp)));
+
+/// Mengirim percobaan dengan [correct] jawaban benar pertama ke [repository].
+Future<AttemptResult> submitTo(
+  WidgetTester tester,
+  ProgressRepository repository,
+  String missionId,
+  int correct,
+  DateTime finishedAt,
+) async {
+  final content = await container(tester).read(contentProvider.future);
+  return repository.submitAttempt(
+    FirebaseAuth.instance.currentUser!.uid,
+    Attempt(
+      attemptId: List.generate(32, (_) => Random().nextInt(16).toRadixString(16)).join(),
+      missionId: missionId,
+      version: 1,
+      answers: {
+        for (final (i, q) in content.questionsOf(missionId).indexed)
+          q.questionId: i < correct
+              ? q.correctId
+              : q.options.firstWhere((o) => o.optionId != q.correctId).optionId,
+      },
+      finishedAt: finishedAt,
+    ),
+  );
 }
