@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/theme.dart';
 import 'app_icon.dart';
 
-/// Kolom input dengan label di atasnya.
-class AppTextField extends StatelessWidget {
+/// Kolom input dengan label di atasnya. Kolom sandi mendapat tombol untuk melihat isinya.
+class AppTextField extends StatefulWidget {
   const AppTextField({
     super.key,
     required this.label,
@@ -29,37 +29,58 @@ class AppTextField extends StatelessWidget {
   final bool readOnly;
 
   @override
-  // Label dan kolom digabung supaya pembaca layar menyebut nama kolomnya.
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
+  State<AppTextField> createState() => _AppTextFieldState();
+}
+
+class _AppTextFieldState extends State<AppTextField> {
+  var _hidden = true;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      // Nama kolom sudah dibacakan bersama kolomnya.
+      ExcludeSemantics(
+        child: Text(
+          widget.label,
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w700),
         ),
-        const SizedBox(height: 7),
-        TextField(
-          controller: controller,
-          obscureText: obscureText,
-          readOnly: readOnly,
-          keyboardType: keyboardType,
-          autofillHints: autofillHint == null ? null : [autofillHint!],
+      ),
+      const SizedBox(height: 7),
+      Semantics(
+        label: widget.label,
+        child: TextField(
+          controller: widget.controller,
+          obscureText: widget.obscureText && _hidden,
+          readOnly: widget.readOnly,
+          keyboardType: widget.keyboardType,
+          autofillHints: widget.autofillHint == null ? null : [widget.autofillHint!],
           style: Theme.of(context).textTheme.bodyLarge!
-              .copyWith(color: readOnly ? AppColors.redup : null),
+              .copyWith(color: widget.readOnly ? AppColors.redup : null),
           decoration: InputDecoration(
-            hintText: hint,
-            errorText: errorText,
-            prefixIcon: icon == null
+            hintText: widget.hint,
+            errorText: widget.errorText,
+            prefixIcon: widget.icon == null
                 ? null
                 : Padding(
                     padding: const EdgeInsets.only(left: 16, right: 12),
-                    child: AppIcon(icon!, size: 20),
+                    child: AppIcon(widget.icon!, size: 20),
                   ),
             prefixIconConstraints: const BoxConstraints(),
+            suffixIcon: widget.obscureText
+                ? IconButton(
+                    tooltip: _hidden ? 'Tampilkan sandi' : 'Sembunyikan sandi',
+                    onPressed: () => setState(() => _hidden = !_hidden),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      side: BorderSide.none,
+                    ),
+                    icon: AppIcon(_hidden ? 'eye' : 'eye_off', size: 22),
+                  )
+                : null,
           ),
         ),
-      ],
-    ),
+      ),
+    ],
   );
 }

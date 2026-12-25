@@ -123,6 +123,25 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
+  testWidgets('sandi bisa ditampilkan lalu disembunyikan lagi', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await openSignIn(tester);
+    bool hidden() => tester.widget<TextField>(field(1)).obscureText;
+    await tester.enterText(field(1), 'rahasia1');
+    expect(hidden(), isTrue, reason: 'awalnya tersembunyi');
+    expect(find.bySemanticsLabel(RegExp('Kata sandi')), findsWidgets);
+
+    await tester.tap(find.byTooltip('Tampilkan sandi'));
+    await tester.pumpAndSettle();
+    expect(hidden(), isFalse);
+    expect(find.text('rahasia1'), findsOneWidget, reason: 'isinya tidak hilang');
+
+    await tester.tap(find.byTooltip('Sembunyikan sandi'));
+    await tester.pumpAndSettle();
+    expect(hidden(), isTrue);
+    semantics.dispose();
+  });
+
   testWidgets('ketukan ganda hanya mengirim satu permintaan', (tester) async {
     await openSignIn(tester);
     repository.pending = Completer();
@@ -199,7 +218,7 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  for (final width in [320.0, 430.0]) {
+  for (final width in [320.0, 360.0, 430.0]) {
     testWidgets('halaman akun rapi di $width dp dengan teks 150%', (tester) async {
       final semantics = tester.ensureSemantics();
       Future<void> check(Type page) async {
@@ -207,6 +226,7 @@ void main() {
         expect(tester.takeException(), isNull);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
       }
 
       await open(tester, width: width, textScale: 1.5);
