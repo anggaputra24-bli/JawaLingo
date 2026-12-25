@@ -1,10 +1,18 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/app_button.dart';
 import '../core/widgets/app_icon.dart';
+import '../features/auth/data/session.dart';
+import '../features/auth/domain/profile.dart';
+import '../features/auth/presentation/forgot_password_page.dart';
+import '../features/auth/presentation/sign_in_page.dart';
+import '../features/auth/presentation/sign_up_page.dart';
+import '../features/auth/presentation/welcome_page.dart';
 import '../features/debug/component_gallery_page.dart';
+import '../features/onboarding/presentation/onboarding_page.dart';
 import 'theme.dart';
 
 const _tabs = [
@@ -15,9 +23,41 @@ const _tabs = [
   (path: '/profil', label: 'Profil', icon: 'user'),
 ];
 
-GoRouter createRouter() => GoRouter(
-  initialLocation: _tabs.first.path,
+const _signedOutPaths = {'/pembuka', '/masuk', '/daftar', '/lupa-sandi'};
+
+/// Halaman pengganti sesuai status akun, atau null jika [path] boleh dibuka.
+String? redirectFor(AsyncValue<Profile?> session, String path) {
+  String? unless(bool allowed, String target) => allowed ? null : target;
+
+  // Belum tahu statusnya, atau profil gagal dimuat: tunggu di layar pembuka.
+  if (!session.hasValue || session.hasError) return unless(path == '/pembuka', '/pembuka');
+  final profile = session.value;
+  if (profile == null) return unless(_signedOutPaths.contains(path), '/pembuka');
+  if (!profile.onboardingDone) return unless(path == '/kenalan', '/kenalan');
+  return unless(!_signedOutPaths.contains(path) && path != '/kenalan', _tabs.first.path);
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final sessionChanged = ValueNotifier(0);
+  ref.listen(sessionProvider, (_, _) => sessionChanged.value++);
+  final router = _createRouter(ref, sessionChanged);
+  ref.onDispose(() {
+    router.dispose();
+    sessionChanged.dispose();
+  });
+  return router;
+});
+
+GoRouter _createRouter(Ref ref, Listenable sessionChanged) => GoRouter(
+  initialLocation: '/pembuka',
+  refreshListenable: sessionChanged,
+  redirect: (_, state) => redirectFor(ref.read(sessionProvider), state.uri.path),
   routes: [
+    GoRoute(path: '/pembuka', builder: (_, _) => const WelcomePage()),
+    GoRoute(path: '/masuk', builder: (_, _) => const SignInPage()),
+    GoRoute(path: '/daftar', builder: (_, _) => const SignUpPage()),
+    GoRoute(path: '/lupa-sandi', builder: (_, _) => const ForgotPasswordPage()),
+    GoRoute(path: '/kenalan', builder: (_, _) => const OnboardingPage()),
     // Tiap tab punya tumpukan halaman sendiri, jadi posisinya bertahan saat berpindah tab.
     StatefulShellRoute.indexedStack(
       builder: (_, _, shell) => Scaffold(
@@ -66,13 +106,13 @@ class AppBottomNav extends StatelessWidget {
 }
 
 /// Isi sementara; diganti halaman asli di Fase 3-6.
-class _TabPlaceholder extends StatelessWidget {
+class _TabPlaceholder extends ConsumerWidget {
   const _TabPlaceholder(this.title);
 
   final String title;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
+  Widget build(BuildContext context, WidgetRef ref) => SafeArea(
     child: ListView(
       padding: const EdgeInsets.all(screenPadding),
       children: [
@@ -85,6 +125,14 @@ class _TabPlaceholder extends StatelessWidget {
             label: 'Galeri komponen',
             secondary: true,
             onPressed: () => context.push('/galeri'),
+          ),
+        ],
+        if (title == 'Profil') ...[
+          const SizedBox(height: 12),
+          AppButton(
+            label: 'Keluar',
+            secondary: true,
+            onPressed: () => ref.read(authRepositoryProvider).signOut(),
           ),
         ],
       ],

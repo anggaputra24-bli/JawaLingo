@@ -2,11 +2,16 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/app/theme.dart';
+import 'package:jawalingo/features/auth/data/session.dart';
+import 'package:jawalingo/features/auth/domain/profile.dart';
 import 'package:jawalingo/features/debug/component_gallery_page.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support/fake_auth_repository.dart';
 
 Future<void> pumpGallery(WidgetTester tester, double width) async {
   tester.view.devicePixelRatio = 1;
@@ -70,7 +75,15 @@ void main() {
   });
 
   testWidgets('kelima tab bisa dibuka', (tester) async {
-    await tester.pumpWidget(const JawalingoApp());
+    final repository = FakeAuthRepository(
+      profile: const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [authRepositoryProvider.overrideWithValue(repository)],
+        child: const JawalingoApp(),
+      ),
+    );
     await tester.pumpAndSettle();
     for (final label in ['Belajar', 'Kamus', 'Budaya', 'Profil', 'Beranda']) {
       await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));

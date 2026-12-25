@@ -10,6 +10,7 @@ class AppTextField extends StatelessWidget {
     this.errorText,
     this.obscureText = false,
     this.keyboardType,
+    this.autofillHint,
   });
 
   final String label;
@@ -18,6 +19,7 @@ class AppTextField extends StatelessWidget {
   final String? errorText;
   final bool obscureText;
   final TextInputType? keyboardType;
+  final String? autofillHint;
 
   @override
   // Label dan kolom digabung supaya pembaca layar menyebut nama kolomnya.
@@ -34,6 +36,7 @@ class AppTextField extends StatelessWidget {
           controller: controller,
           obscureText: obscureText,
           keyboardType: keyboardType,
+          autofillHints: autofillHint == null ? null : [autofillHint!],
           style: Theme.of(context).textTheme.bodyLarge,
           decoration: InputDecoration(hintText: hint, errorText: errorText),
         ),

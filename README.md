@@ -4,10 +4,24 @@ Aplikasi Android untuk belajar bahasa dan budaya Jawa bagi pemula.
 
 ## Menjalankan
 
-```
-flutter pub get
-flutter run
-```
+1. Nyalakan server lokal dan biarkan terminalnya terbuka. Butuh Java 21 atau lebih baru; tulis lokasi
+   JDK-nya lewat `-Jdk`.
+
+   ```
+   npm install
+   .\tool\emulators.ps1 -Jdk "<folder JDK>"
+   ```
+
+2. Di terminal lain, jalankan aplikasinya di emulator Android:
+
+   ```
+   flutter pub get
+   flutter run
+   ```
+
+   Di HP Android fisik: `flutter run --dart-define=EMULATOR_HOST=<IPv4 laptop>`.
+
+Isi akun dan profil bisa dilihat di http://localhost:4000. Semua data hilang saat server dimatikan.
 
 Galeri komponen (tidak ada di versi rilis): tombol "Galeri komponen" di tiap tab.
 
@@ -27,6 +41,8 @@ Cari IPv4 Wi-Fi laptop dengan `ipconfig`, lalu buka `http://<IPv4>:8090` di Safa
 ```
 flutter analyze
 flutter test
+npm run test:rules                    # butuh server lokal
+flutter test integration_test          # U01 dan U02, butuh server lokal dan emulator Android
 dart run tool/content_report.dart   # memperbarui docs/KONTEN_DRAFT.md
 ```
 

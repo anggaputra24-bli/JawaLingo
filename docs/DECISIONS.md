@@ -28,3 +28,18 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Alasan tunggal dari Figma dipasang pada opsi yang benar | Alasan untuk opsi salah menunggu penyusun. |
 | `source` dibiarkan kosong | PRD menyebut rujukan yang harus dipakai, tetapi isinya belum diperiksa terhadap rujukan itu. |
 | Kamus sementara memakai 30 kata dari Figma | Komposisi menurut PRD belum diputuskan. |
+
+## Fase 3 (25 Desember 2026)
+
+| Keputusan | Alasan |
+|---|---|
+| Kamus tetap 30 kata dari Figma; penelaah bahasa ditentukan nanti | Diputuskan pemilik produk. |
+| Proyek Firebase `demo-jawalingo` hanya ada di emulator | Awalan `demo-` menjamin tidak ada layanan asli yang tersentuh. Opsi asli diisi sebelum rilis. |
+| Emulator Firestore memakai port 8085 | Port bawaan 8080 sudah dipakai di laptop. |
+| Firebase CLI dipasang di folder proyek (`node_modules`) | Tidak mengubah pengaturan laptop. |
+| Profil dibuat saat pertama dibaca, bukan di formulir daftar | Akun yang koneksinya putus di tengah pendaftaran tetap mendapat profil saat masuk lagi. |
+| Halaman yang terbuka ditentukan `redirectFor` di router | Satu tempat menentukan akses; halaman tidak perlu berpindah sendiri. |
+| "Periksa email" menjadi kondisi kedua halaman lupa sandi | Isinya hanya pesan netral dan tombol kembali. |
+| Tampilan daftar, lupa sandi, dan periksa email disusun dari pola halaman masuk | Frame 01.3-01.5 tidak ada di PDF desain dan kuota Figma habis. |
+| Tombol "Keluar" sementara di tab Profil | Dibutuhkan untuk uji akun; versi lengkapnya di Fase 6. |
+| `kotlin.incremental=false` | Proyek di drive D dan paket pub di drive C membuat cache Kotlin gagal di Windows. |

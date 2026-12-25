@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Firebase Emulator memakai HTTP biasa. Versi rilis tetap wajib HTTPS. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

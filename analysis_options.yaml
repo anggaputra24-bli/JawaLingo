@@ -6,4 +6,5 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    - node_modules/**
     - web/**

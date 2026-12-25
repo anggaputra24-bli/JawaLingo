@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Semua yang tidak disebut di sini ditolak.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function validProfile(data) {
+        return data.displayName is string
+          && data.displayName == data.displayName.trim()
+          && data.displayName.size() >= 2
+          && data.displayName.size() <= 30
+          && data.onboardingDone is bool;
+      }
+
+      allow get: if isOwner();
+      allow create: if isOwner()
+        && request.resource.data.keys().hasOnly(['displayName', 'onboardingDone', 'createdAt'])
+        && validProfile(request.resource.data)
+        && request.resource.data.onboardingDone == false
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'onboardingDone'])
+        && validProfile(request.resource.data);
+    }
+  }
+}
