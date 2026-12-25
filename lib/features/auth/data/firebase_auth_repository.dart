@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../../core/firestore_cache.dart';
 import '../domain/auth_repository.dart';
 import '../domain/profile.dart';
 
@@ -26,7 +27,7 @@ class FirebaseAuthRepository implements AuthRepository {
   /// akun langganannya masih hidup dan ditolak server.
   @override
   Stream<Profile> watchProfile(String userId) =>
-      _profile(userId).snapshots().asyncExpand((snapshot) {
+      watchCacheFirst(_profile(userId)).asyncExpand((snapshot) {
         final data = snapshot.data();
         if (data != null) {
           return Stream.value(

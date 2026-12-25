@@ -5,6 +5,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../core/firestore_cache.dart';
 import '../domain/attempt.dart';
 import '../domain/progress.dart';
 import '../domain/progress_repository.dart';
@@ -29,7 +30,7 @@ class FirebaseProgressRepository implements ProgressRepository {
   @override
   Stream<Progress> watchProgress(String userId) => Stream.multi((controller) {
     final subscriptions = [
-      _document(userId).snapshots().listen(
+      watchCacheFirst(_document(userId)).listen(
         (snapshot) => controller.add(_parseProgress(snapshot.data() ?? const {})),
         onError: controller.addError,
       ),

@@ -71,5 +71,6 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | "Butuh koneksi" diperiksa dengan membaca server saat kuis dibuka | Status Wi-Fi tidak menjamin server bisa dihubungi. |
 | Tampilan Target harian (02.2) disusun dari pola Beranda | Frame-nya tidak ada di PDF desain dan kuota Figma habis. |
 | Kartu "Pilihan Jati" membuka tab Kamus dan Budaya | Halaman detailnya dikerjakan di Fase 6. |
+| Profil dan progres dibaca dari salinan di perangkat dulu | Saat offline, Firestore menunggu jaringan sekitar 10 detik per dokumen, sehingga membuka aplikasi makan 20 detik. |
 | Data emulator disimpan di `.emulator-data` | Akun percobaan tidak hilang saat server dimatikan dengan Ctrl+C. |
 | Paket baru: `cloud_functions`, `shared_preferences`, `firebase-functions`, `firebase-admin` | Memanggil server, antrean lokal, dan menulis fungsinya. |

@@ -55,3 +55,4 @@ node_modules/
 # Data emulator lokal dan kunci jawaban hasil salinan
 /.emulator-data/
 /functions/answer-key.json
+/android/.kotlin/
