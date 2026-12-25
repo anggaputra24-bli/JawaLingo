@@ -3,9 +3,21 @@ rules_version = '2';
 // Semua yang tidak disebut di sini ditolak.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isUser(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Percobaan dan progres hanya ditulis Cloud Function submitAttempt.
+    match /progress/{userId} {
+      allow get: if isUser(userId);
+    }
+    match /users/{userId}/attempts/{attemptId} {
+      allow read: if isUser(userId);
+    }
+
     match /users/{userId} {
       function isOwner() {
-        return request.auth != null && request.auth.uid == userId;
+        return isUser(userId);
       }
       function validProfile(data) {
         return data.displayName is string

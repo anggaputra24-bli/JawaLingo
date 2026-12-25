@@ -80,3 +80,20 @@ test('klien tidak bisa menulis XP, mengganti tanggal dibuat, atau menghapus prof
   await assertFails(deleteDoc(mine));
   await assertFails(setDoc(doc(as('a'), 'users/a/attempts/1'), { score: 3 }));
 });
+
+test('progres dan percobaan hanya bisa dibaca pemiliknya, tidak bisa ditulis siapa pun', async () => {
+  await env.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), 'progress/a'), { missions: {} });
+    await setDoc(doc(context.firestore(), 'users/a/attempts/1'), { score: 2 });
+  });
+  await assertSucceeds(getDoc(doc(as('a'), 'progress/a')));
+  await assertSucceeds(getDocs(collection(as('a'), 'users/a/attempts')));
+  for (const db of [as('b'), env.unauthenticatedContext().firestore()]) {
+    await assertFails(getDoc(doc(db, 'progress/a')));
+    await assertFails(getDocs(collection(db, 'users/a/attempts')));
+  }
+  for (const path of ['progress/a', 'users/a/attempts/1', 'users/a/attempts/2']) {
+    await assertFails(setDoc(doc(as('a'), path), { score: 3 }));
+    await assertFails(deleteDoc(doc(as('a'), path)));
+  }
+});

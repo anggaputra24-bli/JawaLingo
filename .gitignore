@@ -51,3 +51,7 @@ app.*.map.json
 node_modules/
 .firebase/
 *-debug.log
+
+# Data emulator lokal dan kunci jawaban hasil salinan
+/.emulator-data/
+/functions/answer-key.json
