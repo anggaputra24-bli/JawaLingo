@@ -8,10 +8,12 @@ import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/app/theme.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
+import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:jawalingo/features/debug/component_gallery_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_auth_repository.dart';
+import 'support/fake_progress_repository.dart';
 
 Future<void> pumpGallery(WidgetTester tester, double width) async {
   tester.view.devicePixelRatio = 1;
@@ -80,16 +82,23 @@ void main() {
     );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(repository),
+          progressRepositoryProvider.overrideWithValue(FakeProgressRepository()),
+          contentProvider.overrideWith((ref) => testContent),
+        ],
         child: const JawalingoApp(),
       ),
     );
     await tester.pumpAndSettle();
-    // Belajar sudah punya halaman asli; tab lain masih halaman sementara berjudul nama tab.
+    // Beranda dan Belajar sudah punya halaman asli; tab lain masih halaman sementara berjudul nama tab.
     await tester.tap(find.text('Belajar').last);
     await tester.pumpAndSettle();
     expect(find.text('Sinau basa'), findsOneWidget);
-    for (final label in ['Kamus', 'Budaya', 'Profil', 'Beranda']) {
+    await tester.tap(find.text('Beranda').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Halo, Raka!'), findsOneWidget);
+    for (final label in ['Kamus', 'Budaya', 'Profil']) {
       await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
       await tester.pumpAndSettle();
       expect(find.text(label), findsNWidgets(2), reason: 'judul halaman dan label tab');

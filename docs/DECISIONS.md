@@ -56,3 +56,20 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Jika alasan opsi salah belum ditulis, yang tampil alasan jawaban benar | Penjelasan tidak dikarang; kekurangannya tercatat di `KONTEN_DRAFT.md`. |
 | Aksara dibacakan sebagai ciri visual (`lib/core/aksara.dart`) | Nama huruf akan membocorkan kunci. Deskripsinya draf dan perlu ditinjau penelaah. |
 | `firebase-tools` dikunci di 15.40 | Versi 16 mewajibkan Java 25, sedangkan laptop memakai JDK 21. |
+
+## Fase 5 (25 Desember 2026)
+
+| Keputusan | Alasan |
+|---|---|
+| Aplikasi diuji di Android; versi web hanya pratinjau | Ditegaskan pemilik produk. |
+| Progres satu akun disimpan dalam satu dokumen `progress/{userId}` | Soal benar, nilai misi, dan hari belajar berubah bersamaan, jadi Beranda dan Profil tidak pernah membaca setengah pembaruan. Isinya kecil (24 soal, 8 misi, satu angka per hari belajar). |
+| Percobaan disimpan di `users/{userId}/attempts/{attemptId}` | ID dokumen yang unik mencegah satu percobaan tercatat dua kali. |
+| Server memakai kunci dari `functions/answer-key.json`, dibuat otomatis dari `assets/content` | Satu sumber materi; kunci di server tidak bisa berbeda dari aplikasi. |
+| Kunci jawaban juga ada di aplikasi | Pembahasan harus tampil saat offline. Server tetap menghitung skor sendiri dan mengabaikan skor kiriman. |
+| Waktu selesai yang melewati jam server dibatasi ke jam server | Jam HP bisa salah. Hasil tidak ditolak, tetapi tanggal belajar tidak bisa di masa depan. |
+| Coba lagi otomatis tiap 15 detik, saat aplikasi dibuka, dan saat kembali ke layar | Tidak perlu paket pemantau koneksi. |
+| "Butuh koneksi" diperiksa dengan membaca server saat kuis dibuka | Status Wi-Fi tidak menjamin server bisa dihubungi. |
+| Tampilan Target harian (02.2) disusun dari pola Beranda | Frame-nya tidak ada di PDF desain dan kuota Figma habis. |
+| Kartu "Pilihan Jati" membuka tab Kamus dan Budaya | Halaman detailnya dikerjakan di Fase 6. |
+| Data emulator disimpan di `.emulator-data` | Akun percobaan tidak hilang saat server dimatikan dengan Ctrl+C. |
+| Paket baru: `cloud_functions`, `shared_preferences`, `firebase-functions`, `firebase-admin` | Memanggil server, antrean lokal, dan menulis fungsinya. |

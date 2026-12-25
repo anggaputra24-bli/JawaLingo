@@ -1,40 +1,112 @@
 import 'dart:async';
 
-import '../../learn/domain/question.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+
 import '../domain/attempt.dart';
 import '../domain/progress.dart';
+import '../domain/progress_repository.dart';
 
-abstract interface class ProgressRepository {
-  Stream<Progress> watchProgress(String userId);
+const functionsRegion = 'asia-southeast2';
+const _timeout = Duration(seconds: 10);
 
-  Future<AttemptResult> submitAttempt(String userId, Attempt attempt, List<Question> questions);
+class FirebaseProgressRepository implements ProgressRepository {
+  FirebaseProgressRepository(this._auth, this._firestore, this._functions);
+
+  final FirebaseAuth _auth;
+  final FirebaseFirestore _firestore;
+  final FirebaseFunctions _functions;
+
+  /// Progres dari jawaban submitAttempt. Langganan Firestore bisa terlambat menyusul setelah koneksi
+  /// pulih, padahal misi berikutnya harus langsung terbuka.
+  final _confirmed = StreamController<(String, Progress)>.broadcast();
+
+  DocumentReference<Map<String, dynamic>> _document(String userId) =>
+      _firestore.collection('progress').doc(userId);
+
+  @override
+  Stream<Progress> watchProgress(String userId) => Stream.multi((controller) {
+    final subscriptions = [
+      _document(userId).snapshots().listen(
+        (snapshot) => controller.add(_parseProgress(snapshot.data() ?? const {})),
+        onError: controller.addError,
+      ),
+      _confirmed.stream.where((event) => event.$1 == userId).listen((e) => controller.add(e.$2)),
+    ];
+    controller.onCancel = () => Future.wait(subscriptions.map((s) => s.cancel()));
+  });
+
+  @override
+  Future<AttemptResult> submitAttempt(String userId, Attempt attempt) => _guard(() async {
+    await _requireSession(userId);
+    final response = await _functions
+        .httpsCallable('submitAttempt', options: HttpsCallableOptions(timeout: _timeout))
+        .call<Map<Object?, Object?>>(attempt.toJson());
+    final progress = _parseProgress(response.data['progress']! as Map);
+    _confirmed.add((userId, progress));
+    return (
+      progress: progress,
+      score: (response.data['score']! as num).toInt(),
+      xpDelta: (response.data['xpDelta']! as num).toInt(),
+    );
+  });
+
+  @override
+  Future<void> checkConnection(String userId) => _guard(() async {
+    await _requireSession(userId);
+    await _document(userId).get(const GetOptions(source: Source.server));
+  });
+
+  /// Token diperbarui di sini supaya sesi yang berakhir dikenali, bukan dianggap gangguan jaringan.
+  Future<void> _requireSession(String userId) async {
+    final user = _auth.currentUser;
+    if (user?.uid != userId) throw SubmitFailure.sessionExpired;
+    await user!.getIdToken();
+  }
+
+  Future<T> _guard<T>(Future<T> Function() action) async {
+    try {
+      return await action().timeout(_timeout + const Duration(seconds: 2));
+    } on TimeoutException {
+      throw SubmitFailure.network;
+    } on FirebaseFunctionsException catch (e) {
+      // Tanpa ini, kesalahan konfigurasi terlihat seperti gangguan jaringan.
+      if (kDebugMode) debugPrint('submitAttempt gagal: ${e.code} ${e.message}');
+      final details = e.details;
+      throw switch (e.code) {
+        'unauthenticated' => SubmitFailure.sessionExpired,
+        'failed-precondition' when details is Map && details['reason'] == 'version' =>
+          SubmitFailure.outdated,
+        'failed-precondition' || 'already-exists' || 'invalid-argument' => SubmitFailure.rejected,
+        _ => SubmitFailure.network,
+      };
+    } on FirebaseAuthException catch (e) {
+      throw switch (e.code) {
+        'user-token-expired' ||
+        'invalid-user-token' ||
+        'user-disabled' ||
+        'user-not-found' => SubmitFailure.sessionExpired,
+        _ => SubmitFailure.network,
+      };
+    } on FirebaseException catch (e) {
+      throw switch (e.code) {
+        'unauthenticated' || 'permission-denied' => SubmitFailure.sessionExpired,
+        _ => SubmitFailure.network,
+      };
+    }
+  }
 }
 
-// shortcut: progres hanya di memori dan hilang saat aplikasi ditutup, ganti dengan server di Fase 5.
-class MemoryProgressRepository implements ProgressRepository {
-  final _progress = <String, Progress>{};
-  final _changes = StreamController<String>.broadcast();
-
-  @override
-  Stream<Progress> watchProgress(String userId) async* {
-    yield _progress[userId] ?? const Progress();
-    yield* _changes.stream.where((id) => id == userId).map((_) => _progress[userId]!);
-  }
-
-  @override
-  Future<AttemptResult> submitAttempt(
-    String userId,
-    Attempt attempt,
-    List<Question> questions,
-  ) async {
-    final result = (_progress[userId] ?? const Progress()).applyAttempt(
-      missionId: attempt.missionId,
-      questions: questions,
-      answers: attempt.answers,
-      finishedAt: attempt.finishedAt,
-    );
-    _progress[userId] = result.progress;
-    _changes.add(userId);
-    return result;
-  }
+Progress _parseProgress(Map<Object?, Object?> data) {
+  Map<String, Object?> section(String name) =>
+      Map<String, Object?>.from(data[name] as Map? ?? const {});
+  return Progress(
+    correctQuestionIds: section('correctAnswers').keys.toSet(),
+    bestScores: section('missions').map(
+      (missionId, mission) => MapEntry(missionId, ((mission! as Map)['bestScore'] as num).toInt()),
+    ),
+    studyDates: {for (final day in section('studyDays').keys) DateTime.parse('${day}T00:00:00Z')},
+  );
 }

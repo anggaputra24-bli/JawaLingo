@@ -7,6 +7,7 @@ import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/auth_repository.dart';
 import 'package:jawalingo/features/auth/domain/auth_validation.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
+import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:jawalingo/features/auth/presentation/sign_in_page.dart';
 import 'package:jawalingo/features/auth/presentation/sign_up_page.dart';
 import 'package:jawalingo/features/auth/presentation/welcome_page.dart';
@@ -14,6 +15,7 @@ import 'package:jawalingo/features/onboarding/presentation/onboarding_page.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_auth_repository.dart';
+import 'support/fake_progress_repository.dart';
 
 void main() {
   late FakeAuthRepository repository;
@@ -27,7 +29,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(repository),
+          progressRepositoryProvider.overrideWithValue(FakeProgressRepository()),
+          contentProvider.overrideWith((ref) => testContent),
+        ],
         child: const JawalingoApp(),
       ),
     );

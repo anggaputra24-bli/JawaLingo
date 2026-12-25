@@ -9,18 +9,54 @@ class XpPill extends StatelessWidget {
   final int xp;
 
   @override
+  Widget build(BuildContext context) =>
+      _Pill(image: 'xp', label: '$xp XP', color: AppColors.pucat, textColor: AppColors.zamrud);
+}
+
+class StreakPill extends StatelessWidget {
+  const StreakPill(this.days, {super.key});
+
+  final int days;
+
+  @override
+  Widget build(BuildContext context) => _Pill(
+    image: 'streak',
+    label: '$days',
+    semanticsLabel: '$days hari belajar beruntun',
+    color: AppColors.krem,
+    textColor: AppColors.soga,
+  );
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill({
+    required this.image,
+    required this.label,
+    required this.color,
+    required this.textColor,
+    this.semanticsLabel,
+  });
+
+  final String image;
+  final String label;
+  final Color color;
+  final Color textColor;
+  final String? semanticsLabel;
+
+  @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-    decoration: BoxDecoration(color: AppColors.pucat, borderRadius: BorderRadius.circular(20)),
+    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20)),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SvgPicture.asset('assets/images/xp.svg', width: 20, excludeFromSemantics: true),
+        SvgPicture.asset('assets/images/$image.svg', width: 20, excludeFromSemantics: true),
         const SizedBox(width: 6),
         Text(
-          '$xp XP',
+          label,
+          semanticsLabel: semanticsLabel,
           style: Theme.of(context).textTheme.bodyMedium!
-              .copyWith(color: AppColors.zamrud, fontWeight: FontWeight.w700),
+              .copyWith(color: textColor, fontWeight: FontWeight.w700),
         ),
       ],
     ),

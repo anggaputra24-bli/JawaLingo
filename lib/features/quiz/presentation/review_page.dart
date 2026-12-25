@@ -16,11 +16,15 @@ class ReviewPage extends StatelessWidget {
     required this.mission,
     required this.questions,
     required this.answers,
+    this.canRestart = true,
   });
 
   final Mission mission;
   final List<Question> questions;
   final Map<String, String> answers;
+
+  /// False selama hasilnya belum terkirim, karena kuis baru belum boleh dimulai.
+  final bool canRestart;
 
   @override
   Widget build(BuildContext context) {
@@ -49,8 +53,10 @@ class ReviewPage extends StatelessWidget {
                 ),
                 AnswerFeedback(question: question, answer: answers[question.questionId]!),
               ],
-              const SizedBox(height: 28),
-              AppButton(label: 'Ulangi kuis', onPressed: () => Navigator.pop(context, true)),
+              if (canRestart) ...[
+                const SizedBox(height: 28),
+                AppButton(label: 'Ulangi kuis', onPressed: () => Navigator.pop(context, true)),
+              ],
             ],
           ),
         ),

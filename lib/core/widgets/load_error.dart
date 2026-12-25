@@ -6,10 +6,16 @@ import 'jati_bubble.dart';
 
 /// Kondisi gagal memuat dengan tombol coba lagi.
 class LoadError extends StatelessWidget {
-  const LoadError({super.key, required this.message, required this.onRetry});
+  const LoadError({
+    super.key,
+    required this.message,
+    required this.onRetry,
+    this.label = 'Coba lagi',
+  });
 
   final String message;
   final VoidCallback onRetry;
+  final String label;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -19,7 +25,7 @@ class LoadError extends StatelessWidget {
         children: [
           JatiBubble(message, pose: 'berpikir'),
           const SizedBox(height: 20),
-          AppButton(label: 'Coba lagi', onPressed: onRetry),
+          AppButton(label: label, onPressed: onRetry),
         ],
       ),
     ),

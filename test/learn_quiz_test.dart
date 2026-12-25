@@ -2,32 +2,51 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/core/aksara.dart';
+import 'package:jawalingo/core/clock.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
+import 'package:jawalingo/features/auth/presentation/welcome_page.dart';
 import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:jawalingo/features/learn/presentation/learn_page.dart';
 import 'package:jawalingo/features/learn/presentation/mission_page.dart';
-import 'package:jawalingo/features/quiz/data/progress_repository.dart';
+import 'package:jawalingo/features/quiz/data/attempt_queue.dart';
 import 'package:jawalingo/features/quiz/domain/attempt.dart';
 import 'package:jawalingo/features/quiz/domain/progress.dart';
+import 'package:jawalingo/features/quiz/domain/progress_repository.dart';
+import 'package:jawalingo/features/quiz/presentation/pending_card.dart';
 import 'package:jawalingo/features/quiz/presentation/quiz_page.dart';
 import 'package:jawalingo/features/quiz/presentation/review_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'domain/progress_test.dart' show senin;
 import 'support/fake_auth_repository.dart';
+import 'support/fake_progress_repository.dart';
 
 const keys = {
   'M01': 'BAC', 'M02': 'BAC', 'M03': 'CAB', 'M04': 'BAC', //
   'M05': 'ABC', 'M06': 'ABC', 'M07': 'CAB', 'M08': 'ABC',
 };
 
-void main() {
-  late MemoryProgressRepository repository;
-  late ProviderContainer container;
-  setUp(() => repository = MemoryProgressRepository());
+/// Penyimpanan perangkat yang bisa dibuat gagal.
+class FlakyStore extends PendingAttemptStore {
+  var broken = false;
 
-  Progress progress() => container.read(progressProvider).requireValue;
+  @override
+  Future<bool> write(String userId, Attempt attempt) async =>
+      !broken && await super.write(userId, attempt);
+}
+
+void main() {
+  late FakeProgressRepository repository;
+  late DateTime now;
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    repository = FakeProgressRepository();
+    now = senin;
+  });
+
+  Progress progress() => repository.progressOf('a');
 
   Future<void> tap(WidgetTester tester, String label) async {
     final target = find.text(label).last;
@@ -37,48 +56,58 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Membuka aplikasi dari awal di Beranda.
+  Future<void> launch(WidgetTester tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuthRepository(
+              profile: const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true),
+            ),
+          ),
+          progressRepositoryProvider.overrideWithValue(repository),
+          contentProvider.overrideWith((ref) => testContent),
+          clockProvider.overrideWithValue(() => now),
+          pendingAttemptStoreProvider.overrideWithValue(FlakyStore()),
+        ],
+        child: const JawalingoApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// Mengirim percobaan langsung ke server palsu, dengan huruf jawaban berurutan.
+  Future<void> submit(String missionId, String letters, {String? id}) => repository.submitAttempt(
+    'a',
+    Attempt(
+      attemptId: id ?? '$missionId-$letters-$now',
+      missionId: missionId,
+      version: 1,
+      answers: {for (var i = 0; i < 3; i++) '$missionId-Q0${i + 1}': letters[i]},
+      finishedAt: now,
+    ),
+  );
+
   /// Membuka tab Belajar dengan [passed] misi pertama sudah lulus sempurna.
   Future<void> open(
     WidgetTester tester, {
     int passed = 0,
     double width = 390,
     double textScale = 1,
+    String tab = 'Belajar',
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = Size(width, 844);
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    container = ProviderContainer(
-      overrides: [
-        authRepositoryProvider.overrideWithValue(
-          FakeAuthRepository(
-            profile: const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true),
-          ),
-        ),
-        progressRepositoryProvider.overrideWithValue(repository),
-      ],
-    );
-    addTearDown(container.dispose);
-    final content = (await tester.runAsync(() => container.read(contentProvider.future)))!;
-    for (final MapEntry(key: missionId, value: answers) in keys.entries.take(passed)) {
-      await repository.submitAttempt(
-        'a',
-        Attempt(
-          attemptId: missionId,
-          missionId: missionId,
-          version: 1,
-          answers: {for (var i = 0; i < 3; i++) '$missionId-Q0${i + 1}': answers[i]},
-          finishedAt: senin,
-        ),
-        content.questionsOf(missionId),
-      );
+    for (final MapEntry(key: missionId, value: letters) in keys.entries.take(passed)) {
+      await submit(missionId, letters);
     }
-    await tester.pumpWidget(
-      UncontrolledProviderScope(container: container, child: const JawalingoApp()),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Belajar').last);
+    await launch(tester);
+    await tester.tap(find.text(tab).last);
     await tester.pumpAndSettle();
   }
 
@@ -240,6 +269,182 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('U09 rentetan 1, 1, 2, lalu 0; target kosong lagi pada hari baru', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await open(tester, tab: 'Beranda');
+    void expectHome({required int streak, required int target}) {
+      expect(find.bySemanticsLabel(RegExp('(^|\\n)$streak hari belajar beruntun')), findsOneWidget);
+      expect(find.text('$target/1 kuis'), findsOneWidget);
+    }
+
+    Future<void> resume() async {
+      for (final state in [AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pumpAndSettle();
+    }
+
+    expectHome(streak: 0, target: 0);
+    expect(find.text('Mulai belajar'), findsOneWidget);
+    for (final letters in ['CCC', 'BAC']) {
+      await submit('M01', letters);
+      await tester.pumpAndSettle();
+      expectHome(streak: 1, target: 1);
+    }
+    expect(find.text('Kata sehari-hari'), findsOneWidget, reason: 'rekomendasi menjadi M02');
+
+    now = now.add(const Duration(days: 1));
+    await resume();
+    expectHome(streak: 1, target: 0);
+    await submit('M01', 'CCC');
+    await tester.pumpAndSettle();
+    expectHome(streak: 2, target: 1);
+
+    now = now.add(const Duration(days: 2));
+    await resume();
+    expectHome(streak: 0, target: 0);
+    expect(find.bySemanticsLabel(RegExp('Selasa, sudah belajar')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Kamis, hari ini, belum belajar')), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('target kosong saat tengah malam WIB tanpa membuka ulang aplikasi', (tester) async {
+    now = DateTime.utc(2026, 12, 21, 16, 59); // 23.59 WIB
+    await open(tester, passed: 1, tab: 'Beranda');
+    expect(find.text('1/1 kuis'), findsOneWidget);
+    now = now.add(const Duration(minutes: 1));
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('0/1 kuis'), findsOneWidget);
+  });
+
+  testWidgets('U10 berhenti di 240 XP, level 5, tiga lencana; latihan tetap memenuhi target', (
+    tester,
+  ) async {
+    await open(tester, passed: 7);
+    await submit('M08', 'ABA');
+    await tester.pumpAndSettle();
+    expect(progress().xp, 230);
+    await openQuiz(tester, 'Jelajah budaya');
+    await answer(tester, 'ABC');
+    expect(find.text('+10'), findsOneWidget);
+    expect(progress().xp, 240);
+    expect(progress().level, 5);
+    expect(progress().badges, hasLength(3));
+
+    now = now.add(const Duration(days: 1));
+    await tap(tester, 'Ulangi kuis');
+    await answer(tester, 'ABC');
+    expect(find.text('+0'), findsOneWidget);
+    expect(progress().xp, 240);
+    expect(progress().reachedTargetAt(now), isTrue);
+
+    await tap(tester, 'Kembali ke daftar misi');
+    await tap(tester, 'Beranda');
+    expect(find.text('Pilih latihan'), findsOneWidget);
+    expect(find.text('240 XP'), findsOneWidget);
+  });
+
+  testWidgets('U11 putus sebelum tersimpan, buka ulang, lalu tercatat sekali', (tester) async {
+    await open(tester);
+    await openQuiz(tester, 'Salam dan sapaan');
+    repository.failure = SubmitFailure.network; // putus di tengah kuis
+    await answer(tester, 'BAA');
+    expect(find.text('Menunggu sinkronisasi'), findsOneWidget);
+    expect(find.textContaining('skor sementara 2/3'), findsOneWidget);
+    await tap(tester, 'Kembali ke daftar misi');
+    expect(progress().xp, 0);
+    expect(find.text('MISI 02 / TERKUNCI'), findsOneWidget);
+    await tap(tester, 'Salam dan sapaan');
+    expect(
+      tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Mulai kuis')).onPressed,
+      isNull,
+      reason: 'kuis baru menunggu hasil lama',
+    );
+
+    await launch(tester);
+    expect(find.byType(PendingCard), findsOneWidget);
+    expect(find.text('Menunggu sinkronisasi'), findsOneWidget);
+    repository.failure = null;
+    repository.faults.add(Fault.responseLost); // tercatat, tetapi jawabannya hilang
+    await tap(tester, 'Coba lagi');
+    expect(find.text('Menunggu sinkronisasi'), findsOneWidget);
+    await tester.pump(AttemptQueue.retryDelay); // coba lagi otomatis
+    await tester.pumpAndSettle();
+    expect(find.text('Menunggu sinkronisasi'), findsNothing);
+    expect(find.text('20 XP'), findsOneWidget);
+    expect(repository.attempts['a'], hasLength(1));
+    expect(progress().studyDates, hasLength(1));
+    expect(find.text('Kata sehari-hari'), findsOneWidget);
+  });
+
+  testWidgets('kuis baru butuh koneksi', (tester) async {
+    await open(tester);
+    repository.failure = SubmitFailure.network;
+    await openQuiz(tester, 'Salam dan sapaan');
+    expect(find.textContaining('Kuis baru butuh koneksi'), findsOneWidget);
+    repository.failure = null;
+    await tap(tester, 'Coba lagi');
+    expect(find.text('1/3'), findsOneWidget);
+  });
+
+  testWidgets('hasil yang terkirim belakangan mengubah layar hasil', (tester) async {
+    await open(tester);
+    await openQuiz(tester, 'Salam dan sapaan');
+    repository.faults.add(Fault.requestLost);
+    await answer(tester, 'BAC');
+    expect(find.text('Kuismu selesai!'), findsOneWidget);
+    await tap(tester, 'Coba lagi');
+    expect(find.text('Apik tenan!'), findsOneWidget);
+    expect(find.text('+30'), findsOneWidget);
+  });
+
+  testWidgets('versi materi ditolak: jelaskan, minta persetujuan, lalu buka materi', (
+    tester,
+  ) async {
+    await open(tester);
+    await openQuiz(tester, 'Salam dan sapaan');
+    repository.failure = SubmitFailure.outdated;
+    await answer(tester, 'BAC');
+    expect(find.textContaining('sudah diperbarui'), findsOneWidget);
+    await tap(tester, 'Buang dan ulangi kuis');
+    await tap(tester, 'Simpan dulu');
+    expect(find.textContaining('sudah diperbarui'), findsOneWidget);
+    await tap(tester, 'Buang dan ulangi kuis');
+    await tap(tester, 'Buang hasil');
+    expect(find.byType(MissionPage), findsOneWidget);
+    expect(find.text('Menunggu sinkronisasi'), findsNothing);
+    expect(progress().xp, 0);
+  });
+
+  testWidgets('sesi berakhir: diminta masuk lagi', (tester) async {
+    await open(tester);
+    await openQuiz(tester, 'Salam dan sapaan');
+    repository.failure = SubmitFailure.sessionExpired;
+    await answer(tester, 'BAC');
+    expect(find.textContaining('akun yang sama'), findsOneWidget);
+    await tap(tester, 'Masuk lagi');
+    expect(find.byType(WelcomePage), findsOneWidget);
+  });
+
+  testWidgets('perangkat gagal menyimpan: layar bertahan dan bisa dicoba lagi', (tester) async {
+    await open(tester);
+    await openQuiz(tester, 'Salam dan sapaan');
+    final container = ProviderScope.containerOf(tester.element(find.byType(QuizPage)));
+    final store = container.read(pendingAttemptStoreProvider) as FlakyStore..broken = true;
+    for (final letter in ['B', 'A', 'C']) {
+      await tap(tester, letter);
+      await tap(tester, 'Periksa jawaban');
+      if (letter != 'C') await tap(tester, 'Lanjut');
+    }
+    expect(find.textContaining('Hasil belum tersimpan di HP'), findsOneWidget);
+    expect(repository.requests, 0);
+    store.broken = false;
+    await tap(tester, 'Coba simpan lagi');
+    await tap(tester, 'Lihat hasil');
+    expect(find.text('+30'), findsOneWidget);
+  });
+
   for (final width in [320.0, 430.0]) {
     testWidgets('layar belajar rapi di $width dp dengan teks 150%', (tester) async {
       final semantics = tester.ensureSemantics();
@@ -249,7 +454,14 @@ void main() {
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       }
 
-      await open(tester, passed: 4, width: width, textScale: 1.5);
+      await open(tester, passed: 4, width: width, textScale: 1.5, tab: 'Beranda');
+      await check();
+      await tap(tester, 'Target harian');
+      expect(find.text('Buka Misi 05'), findsOneWidget);
+      await check();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tap(tester, 'Belajar');
       await check();
       await openQuiz(tester, 'Unggah-ungguh basa');
       await check();
@@ -262,7 +474,11 @@ void main() {
       await check();
       await tap(tester, 'Tetap belajar');
       await tap(tester, 'Lanjut');
+      repository.faults.add(Fault.requestLost);
       await answer(tester, 'BC');
+      expect(find.text('Menunggu sinkronisasi'), findsOneWidget);
+      await check();
+      await tap(tester, 'Coba lagi');
       await check();
       await tap(tester, 'Tinjau jawaban');
       await check();

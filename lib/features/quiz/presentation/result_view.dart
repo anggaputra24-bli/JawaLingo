@@ -6,11 +6,13 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../learn/data/learn_data.dart';
 import '../../learn/domain/mission.dart';
 import '../../learn/domain/question.dart';
 import '../../learn/presentation/learn_view.dart';
 import '../domain/attempt.dart';
 import '../domain/progress.dart';
+import 'pending_card.dart';
 import 'review_page.dart';
 
 /// Hasil satu percobaan, lulus maupun belum.
@@ -33,13 +35,7 @@ class ResultView extends StatelessWidget {
   final VoidCallback onRestart;
 
   Future<void> _review(BuildContext context) async {
-    final restart = await Navigator.push<bool>(
-      context,
-      MaterialPageRoute(
-        builder: (_) =>
-            ReviewPage(mission: mission, questions: questions, answers: attempt.answers),
-      ),
-    );
+    final restart = await openReview(context, mission, questions, attempt);
     if (restart == true) onRestart();
   }
 
@@ -144,6 +140,70 @@ class ResultView extends StatelessWidget {
           const SizedBox(height: 12),
           review,
         ],
+      ],
+    );
+  }
+}
+
+Future<bool?> openReview(
+  BuildContext context,
+  Mission mission,
+  List<Question> questions,
+  Attempt attempt, {
+  bool canRestart = true,
+}) => Navigator.push<bool>(
+  context,
+  MaterialPageRoute(
+    builder: (_) => ReviewPage(
+      mission: mission,
+      questions: questions,
+      answers: attempt.answers,
+      canRestart: canRestart,
+    ),
+  ),
+);
+
+/// Hasil yang sudah aman di perangkat tetapi belum dikonfirmasi server.
+class PendingResultView extends StatelessWidget {
+  const PendingResultView({
+    super.key,
+    required this.mission,
+    required this.questions,
+    required this.attempt,
+    required this.data,
+  });
+
+  final Mission mission;
+  final List<Question> questions;
+  final Attempt attempt;
+  final LearnData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return ListView(
+      padding: const EdgeInsets.all(screenPadding),
+      children: [
+        Text('HASIL MISI ${missionNumber(mission)}', style: text.labelSmall),
+        const SizedBox(height: 12),
+        SvgPicture.asset('assets/images/jati_membaca.svg', height: 170, excludeFromSemantics: true),
+        const SizedBox(height: 12),
+        Text('Kuismu selesai!', textAlign: TextAlign.center, style: text.headlineMedium),
+        const SizedBox(height: 4),
+        Text(
+          'XP, target harian, dan misi berikutnya diperbarui setelah hasil terkirim.',
+          textAlign: TextAlign.center,
+          style: text.bodyMedium!.copyWith(color: AppColors.redup),
+        ),
+        const SizedBox(height: 20),
+        PendingCard(data: data),
+        AppButton(label: 'Kembali ke daftar misi', onPressed: () => context.go('/belajar')),
+        const SizedBox(height: 12),
+        AppButton(
+          label: 'Tinjau jawaban',
+          secondary: true,
+          onPressed: () => openReview(context, mission, questions, attempt, canRestart: false),
+        ),
       ],
     );
   }

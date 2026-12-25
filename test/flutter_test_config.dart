@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jawalingo/core/content/content.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/fake_progress_repository.dart';
 
 /// Memuat fon asli; tanpa ini tes memakai fon kotak dan ukuran teksnya keliru.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
@@ -18,5 +22,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     }
     await loader.load();
   }
+  testContent = await Content.load(rootBundle.loadString);
+  SharedPreferences.setMockInitialValues({});
   await testMain();
 }

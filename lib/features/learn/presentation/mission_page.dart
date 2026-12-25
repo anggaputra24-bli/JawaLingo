@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,21 +9,25 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/jati_bubble.dart';
 import '../../../core/widgets/page_header.dart';
+import '../../quiz/data/attempt_queue.dart';
 import '../../quiz/domain/progress.dart';
+import '../../quiz/presentation/pending_card.dart';
 import '../domain/mission.dart';
 import 'learn_view.dart';
 
 /// Materi satu misi: tujuan, pengantar, contoh, lalu tombol kuis.
-class MissionPage extends StatelessWidget {
+class MissionPage extends ConsumerWidget {
   const MissionPage({super.key, required this.missionId});
 
   final String missionId;
 
   @override
-  Widget build(BuildContext context) => MissionGate(
+  Widget build(BuildContext context, WidgetRef ref) => MissionGate(
     missionId: missionId,
     builder: (mission, data) {
       final text = Theme.of(context).textTheme;
+      // Satu hasil tertunda per akun: kuis baru menunggu yang lama tercatat.
+      final hasPending = ref.watch(attemptQueueProvider).value?.pending != null;
       return Column(
         children: [
           Expanded(
@@ -35,6 +40,7 @@ class MissionPage extends StatelessWidget {
                       '${data.content.missions.length.toString().padLeft(2, '0')}',
                 ),
                 const SizedBox(height: 20),
+                PendingCard(data: data),
                 Text(mission.category, style: text.labelSmall),
                 Text(mission.title, style: text.headlineMedium),
                 const SizedBox(height: 4),
@@ -73,7 +79,7 @@ class MissionPage extends StatelessWidget {
             child: AppButton(
               label: 'Mulai kuis',
               icon: 'arrow',
-              onPressed: () => context.push('/kuis/${mission.missionId}'),
+              onPressed: hasPending ? null : () => context.push('/kuis/${mission.missionId}'),
             ),
           ),
         ],
