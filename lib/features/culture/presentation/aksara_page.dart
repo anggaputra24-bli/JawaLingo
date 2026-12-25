@@ -5,15 +5,105 @@ import '../../../core/aksara.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/page_header.dart';
 
-/// Tabel dua puluh aksara dasar. Huruf yang diketuk tampil besar di atas bersama bunyinya.
-class AksaraPage extends StatefulWidget {
+/// Dua puluh aksara dasar.
+class AksaraPage extends StatelessWidget {
   const AksaraPage({super.key});
 
   @override
-  State<AksaraPage> createState() => _AksaraPageState();
+  Widget build(BuildContext context) => const _GlyphTablePage(
+    title: 'Aksara Jawa',
+    eyebrow: 'HANACARAKA',
+    heading: 'Dua puluh aksara dasar',
+    intro: 'Urut dari ha sampai nga. Ketuk satu huruf untuk melihatnya lebih besar.',
+    glyphs: aksaraNglegena,
+    noun: 'Aksara',
+    positionNoun: 'Huruf',
+  );
 }
 
-class _AksaraPageState extends State<AksaraPage> {
+/// Sepuluh angka Jawa dan cara menulisnya di dalam kalimat.
+class AngkaPage extends StatelessWidget {
+  const AngkaPage({super.key});
+
+  // Contoh dari "Materi Aksara Jawa" bagian D.
+  static const _examples = [('Pandhawa 5', 5), ('Wali 9', 9), ('Umuré 28 tahun', 28)];
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return _GlyphTablePage(
+      title: 'Angka Jawa',
+      eyebrow: 'ANGKA',
+      heading: 'Angka 0 sampai 9',
+      intro: 'Ketuk satu angka untuk melihatnya lebih besar.',
+      glyphs: angkaJawa,
+      noun: 'Angka',
+      footer: [
+        const SizedBox(height: 20),
+        Text('Di dalam kalimat', style: text.titleLarge),
+        const SizedBox(height: 8),
+        Text(
+          'Angka Jawa diapit tanda pada pangkat (꧇). Beberapa angka mirip huruf, '
+          'misalnya 1 (꧑) dan ga (ꦒ).',
+          semanticsLabel: 'Angka Jawa diapit tanda pada pangkat. Beberapa angka mirip huruf, misalnya 1 dan ga.',
+          style: text.bodyLarge,
+        ),
+        const SizedBox(height: 16),
+        for (final (sentence, number) in _examples)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    tulisAngkaJawa(number),
+                    semanticsLabel: '$number dalam angka Jawa',
+                    style: text.headlineMedium!.copyWith(color: AppColors.zamrud),
+                  ),
+                  Text(sentence, style: text.titleMedium),
+                ],
+              ),
+            ),
+          ),
+        Text(
+          'Sumber: Materi Aksara Jawa, Setya Amrih Prasaja, S.S.',
+          style: text.bodyMedium!.copyWith(color: AppColors.redup),
+        ),
+      ],
+    );
+  }
+}
+
+/// Tabel aksara lima kolom. Yang diketuk tampil besar di atas bersama bacaannya.
+class _GlyphTablePage extends StatefulWidget {
+  const _GlyphTablePage({
+    required this.title,
+    required this.eyebrow,
+    required this.heading,
+    required this.intro,
+    required this.glyphs,
+    required this.noun,
+    this.positionNoun,
+    this.footer = const [],
+  });
+
+  final String title;
+  final String eyebrow;
+  final String heading;
+  final String intro;
+  final List<(String, String)> glyphs;
+  final String noun;
+
+  /// Kosong jika urutannya tidak perlu disebut.
+  final String? positionNoun;
+  final List<Widget> footer;
+
+  @override
+  State<_GlyphTablePage> createState() => _GlyphTablePageState();
+}
+
+class _GlyphTablePageState extends State<_GlyphTablePage> {
   static const _columns = 5;
   static const _gap = 7.0;
 
@@ -22,25 +112,29 @@ class _AksaraPageState extends State<AksaraPage> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final (glyph, sound) = aksaraNglegena[_selected];
+    final glyphs = widget.glyphs;
+    final (glyph, sound) = glyphs[_selected];
+    final position = widget.positionNoun == null
+        ? null
+        : '${widget.positionNoun} ke-${_selected + 1} dari ${glyphs.length}';
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(screenPadding),
           children: [
-            const PageHeader(title: 'Aksara Jawa'),
+            PageHeader(title: widget.title),
             const SizedBox(height: 28),
-            Text('HANACARAKA', style: text.labelSmall),
-            Text('Dua puluh aksara dasar', style: text.headlineMedium),
+            Text(widget.eyebrow, style: text.labelSmall),
+            Text(widget.heading, style: text.headlineMedium),
             const SizedBox(height: 8),
             Text(
-              'Urut dari ha sampai nga. Ketuk satu huruf untuk melihatnya lebih besar.',
+              widget.intro,
               style: text.bodyLarge!.copyWith(fontSize: 15, color: AppColors.redup),
             ),
             const SizedBox(height: 20),
             Semantics(
               liveRegion: true,
-              label: 'Aksara $sound, huruf ke-${_selected + 1} dari ${aksaraNglegena.length}',
+              label: ['${widget.noun} $sound', ?position].join(', '),
               excludeSemantics: true,
               child: AppCard(
                 color: AppColors.pucat,
@@ -52,16 +146,14 @@ class _AksaraPageState extends State<AksaraPage> {
                       style: text.headlineMedium!.copyWith(fontSize: 88, color: AppColors.zamrud),
                     ),
                     Text(sound, style: text.headlineMedium),
-                    Text(
-                      'Huruf ke-${_selected + 1} dari ${aksaraNglegena.length}',
-                      style: text.bodyMedium!.copyWith(color: AppColors.redup),
-                    ),
+                    if (position != null)
+                      Text(position, style: text.bodyMedium!.copyWith(color: AppColors.redup)),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 20),
-            for (var row = 0; row < aksaraNglegena.length; row += _columns)
+            for (var row = 0; row < glyphs.length; row += _columns)
               Padding(
                 padding: const EdgeInsets.only(bottom: _gap),
                 child: Row(
@@ -70,7 +162,8 @@ class _AksaraPageState extends State<AksaraPage> {
                     for (var i = row; i < row + _columns; i++)
                       Expanded(
                         child: _LetterTile(
-                          letter: aksaraNglegena[i],
+                          letter: glyphs[i],
+                          noun: widget.noun,
                           selected: i == _selected,
                           onTap: () => setState(() => _selected = i),
                         ),
@@ -78,6 +171,7 @@ class _AksaraPageState extends State<AksaraPage> {
                   ],
                 ),
               ),
+            ...widget.footer,
           ],
         ),
       ),
@@ -86,9 +180,15 @@ class _AksaraPageState extends State<AksaraPage> {
 }
 
 class _LetterTile extends StatelessWidget {
-  const _LetterTile({required this.letter, required this.selected, required this.onTap});
+  const _LetterTile({
+    required this.letter,
+    required this.noun,
+    required this.selected,
+    required this.onTap,
+  });
 
   final (String, String) letter;
+  final String noun;
   final bool selected;
   final VoidCallback onTap;
 
@@ -99,7 +199,7 @@ class _LetterTile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: 'Aksara $sound',
+      label: '$noun $sound',
       excludeSemantics: true,
       onTap: onTap,
       child: Material(

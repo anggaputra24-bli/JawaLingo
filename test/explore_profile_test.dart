@@ -125,6 +125,10 @@ void main() {
     await tester.enterText(find.byType(TextField), ' NEDHA ');
     await tester.pumpAndSettle();
     expect(find.text('Hasil pencarian'), findsOneWidget);
+    expect(find.text('ꦩꦔꦤ꧀  ·  ꦤꦼꦝ'), findsOneWidget);
+    await tap(tester, 'Krama');
+    expect(find.text('ꦤꦼꦝ'), findsOneWidget);
+    await tap(tester, 'Semua');
     await tap(tester, 'Makan');
     expect(find.byType(WordPage), findsOneWidget);
     for (final text in ['Mangan', 'Nedha', 'Dhahar', 'Kula sampun nedha.', 'Saya sudah makan.']) {
@@ -151,7 +155,11 @@ void main() {
   testWidgets('kembali dari detail memulihkan penyaring dan posisi gulir', (tester) async {
     await open(tester, tab: 'Kamus');
     await tap(tester, 'Krama');
-    await tester.drag(find.byType(ListView), const Offset(0, -700));
+    await tester.scrollUntilVisible(
+      find.text('Maos'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     final offset = scrollOffset(tester, DictionaryPage);
     expect(offset, greaterThan(300));
@@ -206,6 +214,21 @@ void main() {
     await tap(tester, 'dha');
     expect(find.text('Huruf ke-12 dari 20', skipOffstage: false), findsOneWidget);
     expect(find.text('ꦝ', skipOffstage: false), findsNWidgets(2), reason: 'di kartu dan di tabel');
+  });
+
+  testWidgets('angka Jawa: sepuluh angka, dan contohnya diapit pada pangkat', (tester) async {
+    for (final (glyph, digit) in angkaJawa) {
+      expect(glyph.runes.single, 0xA9D0 + int.parse(digit));
+    }
+    expect(angkaJawa.toSet(), hasLength(10));
+    expect(tulisAngkaJawa(2006), '꧇꧒꧐꧐꧖꧇');
+
+    await open(tester, tab: 'Budaya');
+    await tap(tester, 'Kenali angka Jawa');
+    await tap(tester, '8');
+    expect(find.text('꧘', skipOffstage: false), findsNWidgets(2), reason: 'di kartu dan di tabel');
+    await tester.scrollUntilVisible(find.text('꧇꧒꧘꧇'), 100);
+    expect(find.text('Umuré 28 tahun'), findsOneWidget);
   });
 
   testWidgets('kuis budaya menjelaskan prasyarat jika M08 terkunci', (tester) async {
@@ -365,6 +388,16 @@ void main() {
       await check();
       await tap(tester, 'nga');
       await check();
+      await back(tester);
+      await tap(tester, 'Kenali angka Jawa');
+      await check();
+      await tap(tester, '0');
+      await check();
+      await tester.drag(find.byType(ListView), const Offset(0, -2000));
+      await tester.pumpAndSettle();
+      await check();
+      await tester.drag(find.byType(ListView), const Offset(0, 4000));
+      await tester.pumpAndSettle();
       await back(tester);
       await tap(tester, 'Profil');
       await check();

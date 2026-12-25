@@ -52,18 +52,24 @@ class CulturePage extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 6),
-              LinkCard(
-                icon: Text(
-                  aksaraNglegena.first.$1,
-                  textScaler: TextScaler.noScaling,
-                  semanticsLabel: '',
-                  style: text.titleLarge!.copyWith(color: AppColors.zamrud),
+              for (final (glyph, label, path) in [
+                (aksaraNglegena.first.$1, 'Kenali 20 aksara Jawa', '/aksara'),
+                (angkaJawa.first.$1, 'Kenali angka Jawa', '/angka'),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: LinkCard(
+                    icon: Text(
+                      glyph,
+                      textScaler: TextScaler.noScaling,
+                      semanticsLabel: '',
+                      style: text.titleLarge!.copyWith(color: AppColors.zamrud),
+                    ),
+                    iconColor: AppColors.pucat,
+                    label: label,
+                    onTap: () => context.push(path),
+                  ),
                 ),
-                iconColor: AppColors.pucat,
-                label: 'Kenali 20 aksara Jawa',
-                onTap: () => context.push('/aksara'),
-              ),
-              const SizedBox(height: 16),
               AppCard(
                 // Jika terkunci, halaman misinya menjelaskan prasyarat.
                 onTap: () => context.push('/materi/$cultureMissionId'),

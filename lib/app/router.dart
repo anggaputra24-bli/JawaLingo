@@ -130,6 +130,7 @@ GoRouter _createRouter(Ref ref, Listenable sessionChanged) => GoRouter(
       builder: (_, state) => ArticlePage(articleId: state.pathParameters['id']!),
     ),
     GoRoute(path: '/aksara', builder: (_, _) => const AksaraPage()),
+    GoRoute(path: '/angka', builder: (_, _) => const AngkaPage()),
     GoRoute(path: '/lencana', builder: (_, _) => const BadgesPage()),
     GoRoute(path: '/riwayat', builder: (_, _) => const HistoryPage()),
     GoRoute(path: '/pengaturan', builder: (_, _) => const SettingsPage()),

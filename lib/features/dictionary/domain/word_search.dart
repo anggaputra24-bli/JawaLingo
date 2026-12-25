@@ -24,6 +24,13 @@ enum WordFilter {
     _ when entry.category == 'budaya' => '${entry.istilahJawa ?? 'Istilah'}  ·  Budaya',
     _ => [entry.ngoko, entry.krama].nonNulls.join('  ·  '),
   };
+
+  /// Tulisan aksara dari bentuk Jawa yang tampil di baris ini.
+  String aksaraOf(DictionaryEntry entry) => [
+    if (this != krama) entry.aksara['ngoko'],
+    if (this != ngoko) entry.aksara['krama'],
+    entry.aksara['istilahJawa'],
+  ].nonNulls.join('  ·  ');
 }
 
 /// Mencari di semua padanan tanpa membedakan kapital dan spasi tepi. Urutannya: sama persis,

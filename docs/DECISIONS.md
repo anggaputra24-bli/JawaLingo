@@ -122,9 +122,15 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 
 | Keputusan | Alasan |
 |---|---|
-| Halaman 20 aksara dasar dibuka dari tab Budaya | Diminta pemilik produk. PRD hanya meminta lima aksara di Misi 07; misi itu tidak berubah. |
+| Halaman 20 aksara dasar dibuka dari tab Budaya | Diminta pemilik produk. PRD hanya meminta lima aksara di Misi 07. |
 | Huruf dan bunyinya mengikuti nama huruf di blok Javanese pada standar Unicode | Tidak mengarang; bisa diperiksa siapa pun. |
 | Halaman ini tidak memberi XP | XP hanya dari kuis (R03). |
+| Aksara tampil di daftar kamus dan di detail kata | Diminta pemilik produk; di detail saja mudah terlewat. |
 | Tulisan aksara di kamus disimpan sebagai data, bukan diubah otomatis saat aplikasi berjalan | Ejaan Latin tidak membedakan pepet dan taling, jadi penelaah harus bisa memperbaikinya kata per kata. |
 | Selama belum disetujui, detail kata menulis "masih draf dan menunggu tinjauan" | Tulisannya disusun dari aturan, belum diperiksa penutur. |
+| Lima misi tambahan M09-M13 untuk 15 aksara sisanya | Diminta pemilik produk. PRD menetapkan 8 misi, 24 soal, 240 XP; sekarang 13 misi, 39 soal, dan paling banyak 390 XP (level 8). |
+| Misi aksara baru diletakkan setelah M08 | Urutan dan progres delapan misi pertama tidak berubah. |
+| Lencana Penjelajah Jawa tetap untuk delapan misi | R07 di PRD tidak diubah. Hitungannya berhenti di 8/8. |
+| Tiap opsi soal aksara baru punya alasan | N07 menuntutnya; isinya hanya bentuk dan bunyi huruf menurut Unicode. |
+| Halaman angka Jawa memakai contoh "Materi Aksara Jawa" (Setya Amrih Prasaja, S.S.) dan mencantumkan sumbernya | Materi dari pemilik produk. Contoh "2000 rupiah" tidak dipakai karena aksaranya di PDF menunjukkan 200. |
 | Tes membaca balik tiap tulisan aksara menjadi Latin | Menangkap salah ketik; tidak menangkap pilihan pepet atau taling yang keliru. |

@@ -127,6 +127,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
             _WordRow(
               title: _filter.titleOf(word)!,
               subtitle: _filter.subtitleOf(word),
+              aksara: _filter.aksaraOf(word),
               onTap: () => _open(word),
             ),
         if (searching && words.isNotEmpty) ...[
@@ -171,10 +172,16 @@ class _DictionaryPageState extends State<DictionaryPage> {
 }
 
 class _WordRow extends StatelessWidget {
-  const _WordRow({required this.title, required this.subtitle, required this.onTap});
+  const _WordRow({
+    required this.title,
+    required this.subtitle,
+    required this.aksara,
+    required this.onTap,
+  });
 
   final String title;
   final String subtitle;
+  final String aksara;
   final VoidCallback onTap;
 
   @override
@@ -209,6 +216,15 @@ class _WordRow extends StatelessWidget {
                 children: [
                   Text(title, style: text.titleMedium),
                   Text(subtitle, style: text.bodyMedium!.copyWith(color: AppColors.redup)),
+                  if (aksara.isNotEmpty)
+                    // Pembaca layar sudah menyebut bentuk Latinnya.
+                    ExcludeSemantics(
+                      child: Text(
+                        aksara,
+                        // Pasangan dan sandhangan butuh ruang di atas dan bawah baris.
+                        style: text.bodyLarge!.copyWith(color: AppColors.zamrud, height: 1.9),
+                      ),
+                    ),
                 ],
               ),
             ),
