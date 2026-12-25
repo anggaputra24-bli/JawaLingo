@@ -1,0 +1,482 @@
+[
+  {
+    "wordId": "K01",
+    "artiIndonesia": "Makan",
+    "category": "umum",
+    "ngoko": "Mangan",
+    "krama": "Nedha",
+    "istilahJawa": null,
+    "honorific": "Dhahar",
+    "example": {
+      "jawa": "Kula sampun nedha.",
+      "arti": "Saya sudah makan."
+    },
+    "usage": "Gunakan dhahar saat menghormati orang yang makan.",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K02",
+    "artiIndonesia": "Pulang",
+    "category": "umum",
+    "ngoko": "Mulih",
+    "krama": "Wangsul",
+    "istilahJawa": null,
+    "honorific": "Kondur",
+    "example": {
+      "jawa": "Aku arep mulih.",
+      "arti": "Aku akan pulang."
+    },
+    "usage": "Gunakan kondur untuk menghormati orang [LENGKAPI]",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K03",
+    "artiIndonesia": "Pergi",
+    "category": "umum",
+    "ngoko": "Lunga",
+    "krama": "Kesah",
+    "istilahJawa": null,
+    "honorific": "Tindak",
+    "example": {
+      "jawa": "Kula badhe kesah.",
+      "arti": "Saya akan pergi."
+    },
+    "usage": "Tindak dapat dipakai untuk orang yang [LENGKAPI]",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K04",
+    "artiIndonesia": "Rumah",
+    "category": "umum",
+    "ngoko": "Omah",
+    "krama": "Griya",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Iki omahku.",
+      "arti": "Ini rumahku."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K05",
+    "artiIndonesia": "Saya",
+    "category": "umum",
+    "ngoko": "Aku",
+    "krama": "Kula",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Kula Raka.",
+      "arti": "Saya Raka."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K06",
+    "artiIndonesia": "Sudah",
+    "category": "umum",
+    "ngoko": "Wis",
+    "krama": "Sampun",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Aku wis mulih.",
+      "arti": "Aku sudah pulang."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K07",
+    "artiIndonesia": "Belum",
+    "category": "umum",
+    "ngoko": "Durung",
+    "krama": "Dereng",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Aku durung mangan.",
+      "arti": "Aku belum makan."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K08",
+    "artiIndonesia": "Air",
+    "category": "umum",
+    "ngoko": "Banyu",
+    "krama": "Toya",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Iki banyu.",
+      "arti": "Ini air."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K09",
+    "artiIndonesia": "Nama",
+    "category": "umum",
+    "ngoko": "Jeneng",
+    "krama": "Nama",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Jenengku Raka.",
+      "arti": "Namaku Raka."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K10",
+    "artiIndonesia": "Membeli",
+    "category": "umum",
+    "ngoko": "Tuku",
+    "krama": "Tumbas",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Aku tuku buku.",
+      "arti": "Aku membeli buku."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K11",
+    "artiIndonesia": "Melihat",
+    "category": "umum",
+    "ngoko": "Ndeleng",
+    "krama": "Ningali",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Aku ndeleng wayang.",
+      "arti": "Aku melihat wayang."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K12",
+    "artiIndonesia": "Membaca",
+    "category": "umum",
+    "ngoko": "Maca",
+    "krama": "Maos",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Aku maca buku.",
+      "arti": "Aku membaca buku."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K13",
+    "artiIndonesia": "Membawa",
+    "category": "umum",
+    "ngoko": "Nggawa",
+    "krama": "Mbeta",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Aku nggawa tas.",
+      "arti": "Aku membawa tas."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K14",
+    "artiIndonesia": "Meminta",
+    "category": "umum",
+    "ngoko": "Njaluk",
+    "krama": "Nyuwun",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Kula nyuwun pamit.",
+      "arti": "Saya mohon pamit."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K15",
+    "artiIndonesia": "Tahu",
+    "category": "umum",
+    "ngoko": "Weruh",
+    "krama": "Sumerep",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Aku ora weruh.",
+      "arti": "Aku tidak tahu."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K16",
+    "artiIndonesia": "Besar",
+    "category": "umum",
+    "ngoko": "Gedhe",
+    "krama": "Ageng",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Omahe gedhe.",
+      "arti": "Rumahnya besar."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K17",
+    "artiIndonesia": "Kecil",
+    "category": "umum",
+    "ngoko": "Cilik",
+    "krama": "Alit",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Kucinge cilik.",
+      "arti": "Kucingnya kecil."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K18",
+    "artiIndonesia": "Jalan",
+    "category": "umum",
+    "ngoko": "Dalan",
+    "krama": "Margi",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Dalan iki amba.",
+      "arti": "Jalan ini lebar."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K19",
+    "artiIndonesia": "Hari",
+    "category": "umum",
+    "ngoko": "Dina",
+    "krama": "Dinten",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Dina iki panas.",
+      "arti": "Hari ini panas."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K20",
+    "artiIndonesia": "Dua",
+    "category": "umum",
+    "ngoko": "Loro",
+    "krama": "Kalih",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Bukuku loro.",
+      "arti": "Bukuku dua."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K21",
+    "artiIndonesia": "Merah",
+    "category": "umum",
+    "ngoko": "Abang",
+    "krama": "Abrit",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Tasku abang.",
+      "arti": "Tasku merah."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K22",
+    "artiIndonesia": "Pagi",
+    "category": "umum",
+    "ngoko": "Esuk",
+    "krama": "Enjing",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Sugeng enjing.",
+      "arti": "Selamat pagi."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K23",
+    "artiIndonesia": "Malam hari",
+    "category": "umum",
+    "ngoko": "Wengi",
+    "krama": "Dalu",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Sugeng dalu.",
+      "arti": "Selamat malam."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K24",
+    "artiIndonesia": "Akan",
+    "category": "umum",
+    "ngoko": "Arep",
+    "krama": "Badhe",
+    "istilahJawa": null,
+    "honorific": null,
+    "example": {
+      "jawa": "Kula badhe wangsul.",
+      "arti": "Saya akan pulang."
+    },
+    "usage": null,
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K25",
+    "artiIndonesia": "Canting",
+    "category": "budaya",
+    "ngoko": null,
+    "krama": null,
+    "istilahJawa": "Canting",
+    "honorific": null,
+    "example": {
+      "jawa": "Ibu nganggo canting.",
+      "arti": "Ibu menggunakan canting."
+    },
+    "usage": "Alat untuk menorehkan malam saat memba [LENGKAPI]",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K26",
+    "artiIndonesia": "Lilin batik",
+    "category": "budaya",
+    "ngoko": null,
+    "krama": null,
+    "istilahJawa": "Malam",
+    "honorific": null,
+    "example": {
+      "jawa": "Malam kanggo mbatik.",
+      "arti": "Malam untuk membatik."
+    },
+    "usage": "Bahan perintang warna pada kain.",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K27",
+    "artiIndonesia": "Dalang",
+    "category": "budaya",
+    "ngoko": null,
+    "krama": null,
+    "istilahJawa": "Dhalang",
+    "honorific": null,
+    "example": {
+      "jawa": "Dhalang mainake wayang.",
+      "arti": "Dalang memainkan wayang."
+    },
+    "usage": "Pembawa cerita dalam pertunjukan wayan [LENGKAPI]",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K28",
+    "artiIndonesia": "Wayang",
+    "category": "budaya",
+    "ngoko": null,
+    "krama": null,
+    "istilahJawa": "Wayang",
+    "honorific": null,
+    "example": {
+      "jawa": "Aku nonton wayang.",
+      "arti": "Aku menonton wayang."
+    },
+    "usage": "Tokoh atau seni pertunjukan.",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K29",
+    "artiIndonesia": "Gong",
+    "category": "budaya",
+    "ngoko": null,
+    "krama": null,
+    "istilahJawa": "Gong",
+    "honorific": null,
+    "example": {
+      "jawa": "Gong kuwi gedhe.",
+      "arti": "Gong itu besar."
+    },
+    "usage": "Instrumen pukul dalam gamelan.",
+    "source": null,
+    "reviewStatus": "draft"
+  },
+  {
+    "wordId": "K30",
+    "artiIndonesia": "Kendang",
+    "category": "budaya",
+    "ngoko": null,
+    "krama": null,
+    "istilahJawa": "Kendhang",
+    "honorific": null,
+    "example": {
+      "jawa": "Aku sinau nabuh kendhang.",
+      "arti": "Aku belajar memainkan kendang."
+    },
+    "usage": "Instrumen yang membantu mengatur irama [LENGKAPI]",
+    "source": null,
+    "reviewStatus": "draft"
+  }
+]

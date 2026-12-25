@@ -1,0 +1,608 @@
+[
+  {
+    "questionId": "M01-Q01",
+    "missionId": "M01",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Pagi hari di sekolah. Bagaimana kamu menyapa guru?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Sugeng dalu."
+      },
+      {
+        "optionId": "B",
+        "text": "Sugeng enjing."
+      },
+      {
+        "optionId": "C",
+        "text": "Sugeng sonten."
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "B": "Enjing berarti pagi. Sonten berarti sore dan dalu berarti malam."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M01-Q02",
+    "missionId": "M01",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Temanmu meminjamkan buku. Ucapkan terima kasih.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Matur nuwun."
+      },
+      {
+        "optionId": "B",
+        "text": "Nuwun sewu."
+      },
+      {
+        "optionId": "C",
+        "text": "Sugeng enjing."
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "Matur nuwun digunakan untuk berterima [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M01-Q03",
+    "missionId": "M01",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Kamu ingin permisi lewat di depan sese [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Sugeng dalu."
+      },
+      {
+        "optionId": "B",
+        "text": "Sugeng enjing."
+      },
+      {
+        "optionId": "C",
+        "text": "Nuwun sewu."
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "C": "Nuwun sewu bisa digunakan untuk memint [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M02-Q01",
+    "missionId": "M02",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Apa arti omah?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Air"
+      },
+      {
+        "optionId": "B",
+        "text": "Rumah"
+      },
+      {
+        "optionId": "C",
+        "text": "Jalan"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "B": "Omah berarti rumah."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M02-Q02",
+    "missionId": "M02",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Berapa jumlah buku dalam frasa “buku l [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Dua"
+      },
+      {
+        "optionId": "B",
+        "text": "Satu"
+      },
+      {
+        "optionId": "C",
+        "text": "Tiga"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "Loro berarti dua."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M02-Q03",
+    "missionId": "M02",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Apa warna tas dalam frasa “tas abang”? [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Hijau"
+      },
+      {
+        "optionId": "B",
+        "text": "Hitam"
+      },
+      {
+        "optionId": "C",
+        "text": "Merah"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "C": "Abang adalah sebutan warna merah."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M03-Q01",
+    "missionId": "M03",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Pilih kata ganti diri sendiri dalam ng [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Kula"
+      },
+      {
+        "optionId": "B",
+        "text": "Dheweke"
+      },
+      {
+        "optionId": "C",
+        "text": "Aku"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "C": "Aku adalah kata ganti orang pertama."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M03-Q02",
+    "missionId": "M03",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Katakan “Aku sudah makan” dalam ngoko. [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Aku wis mangan."
+      },
+      {
+        "optionId": "B",
+        "text": "Kula sampun nedha."
+      },
+      {
+        "optionId": "C",
+        "text": "Bapak sampun dhahar."
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "Wis berarti sudah. Mangan berarti maka [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M03-Q03",
+    "missionId": "M03",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Temanmu mengajak pulang. Pilih ajakan [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Ayo sinau."
+      },
+      {
+        "optionId": "B",
+        "text": "Ayo mulih."
+      },
+      {
+        "optionId": "C",
+        "text": "Ayo mangan."
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "B": "Mulih berarti pulang, sinau berarti be [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M04-Q01",
+    "missionId": "M04",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Mana kata ganti “saya” dalam krama?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Aku"
+      },
+      {
+        "optionId": "B",
+        "text": "Kula"
+      },
+      {
+        "optionId": "C",
+        "text": "Kowe"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "B": "Kula digunakan untuk menyebut diri sen [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M04-Q02",
+    "missionId": "M04",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Pilih padanan krama untuk “sudah”.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Sampun"
+      },
+      {
+        "optionId": "B",
+        "text": "Wis"
+      },
+      {
+        "optionId": "C",
+        "text": "Dereng"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "Sampun berarti sudah. Dereng berarti b [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M04-Q03",
+    "missionId": "M04",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Katakan “Saya akan pergi” kepada guru [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Aku arep lunga."
+      },
+      {
+        "optionId": "B",
+        "text": "Kula sampun nedha."
+      },
+      {
+        "optionId": "C",
+        "text": "Kula badhe kesah."
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "C": "Badhe berarti akan dan kesah berarti p [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M05-Q01",
+    "missionId": "M05",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Di kantin, teman akrabmu bertanya apakah kamu sudah makan. Pilih jawaban dalam ragam ngoko yang biasa kalian pakai.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Aku wis mangan."
+      },
+      {
+        "optionId": "B",
+        "text": "Kula sampun nedha."
+      },
+      {
+        "optionId": "C",
+        "text": "Kula sampun dhahar."
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "Kata aku, wis, dan mangan sesuai dengan ragam ngoko yang diminta.",
+      "B": "Pilihan B menggunakan krama.",
+      "C": "Pilihan C juga memakai bentuk penghormatan untuk tindakan diri sendiri."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M05-Q02",
+    "missionId": "M05",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Dosen bertanya apakah kamu sudah makan. Bagaimana kamu menjawab dengan krama saat menceritakan tindakanmu sendiri?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Aku wis mangan."
+      },
+      {
+        "optionId": "B",
+        "text": "Kula sampun nedha."
+      },
+      {
+        "optionId": "C",
+        "text": "Kula sampun dhahar."
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "A": "Kamu sudah menyampaikan artinya, tetapi situasi ini meminta ragam krama. Perhatikan kata ganti dan kata kerjanya.",
+      "B": "Tepat. Kamu menggunakan krama kepada dosen dan menyebut tindakanmu sendiri dengan nedha.",
+      "C": "Yang makan adalah kamu. Dalam situasi ini, gunakan nedha untuk diri sendiri. Dhahar dipakai untuk menghormati orang yang melakukan tindakan."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M05-Q03",
+    "missionId": "M05",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Kamu ingin bertanya dengan hormat apakah Bapak sudah makan. Pilih kalimat yang paling sesuai untuk situasi ini.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Bapak wis mangan?"
+      },
+      {
+        "optionId": "B",
+        "text": "Bapak sampun nedha?"
+      },
+      {
+        "optionId": "C",
+        "text": "Bapak sampun dhahar?"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "A": "Pilihan A memakai ngoko.",
+      "B": "Pilihan B belum memakai bentuk penghormatan yang dilatih pada soal ini.",
+      "C": "Bapak adalah orang yang melakukan tindakan dan dihormati."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M06-Q01",
+    "missionId": "M06",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Kamu di kantin bersama teman akrab. Aj [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Ayo mangan."
+      },
+      {
+        "optionId": "B",
+        "text": "Ayo mulih."
+      },
+      {
+        "optionId": "C",
+        "text": "Ayo sinau."
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "Ayo mangan adalah ajakan makan."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M06-Q02",
+    "missionId": "M06",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Bu Dosen datang. Sekarang pukul delapa [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Sugeng dalu, Bu."
+      },
+      {
+        "optionId": "B",
+        "text": "Sugeng enjing, Bu."
+      },
+      {
+        "optionId": "C",
+        "text": "Sugeng sonten, Bu."
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "B": "Sugeng enjing adalah salam pada pagi h [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M06-Q03",
+    "missionId": "M06",
+    "instruction": "Pilih respons yang tepat",
+    "prompt": "Kamu harus ke kelas. Berpamitanlah kep [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Ayo mangan."
+      },
+      {
+        "optionId": "B",
+        "text": "Sugeng enjing."
+      },
+      {
+        "optionId": "C",
+        "text": "Kula nyuwun pamit."
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "C": "Nyuwun pamit digunakan untuk berpamita [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M07-Q01",
+    "missionId": "M07",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pilih aksara Ha.",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦤ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦕ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦲ"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "C": "ꦲ dibaca Ha."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M07-Q02",
+    "missionId": "M07",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Apa bunyi aksara ꦤ?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Na"
+      },
+      {
+        "optionId": "B",
+        "text": "Ra"
+      },
+      {
+        "optionId": "C",
+        "text": "Ca"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "ꦤ dibaca Na."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M07-Q03",
+    "missionId": "M07",
+    "instruction": "Kenali aksaranya",
+    "prompt": "Pasangan mana yang dibaca Ra dan Ka?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "ꦲ ꦕ"
+      },
+      {
+        "optionId": "B",
+        "text": "ꦫ ꦏ"
+      },
+      {
+        "optionId": "C",
+        "text": "ꦤ ꦏ"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "B": "ꦫ dibaca Ra dan ꦏ dibaca Ka."
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M08-Q01",
+    "missionId": "M08",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Siapa yang memainkan tokoh wayang kuli [LENGKAPI]",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Dalang"
+      },
+      {
+        "optionId": "B",
+        "text": "Penonton"
+      },
+      {
+        "optionId": "C",
+        "text": "Perajin batik"
+      }
+    ],
+    "correctId": "A",
+    "explanations": {
+      "A": "Dalang membawakan cerita dan memainkan [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M08-Q02",
+    "missionId": "M08",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Apa fungsi malam pada batik?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Menjahit kain"
+      },
+      {
+        "optionId": "B",
+        "text": "Merintangi warna"
+      },
+      {
+        "optionId": "C",
+        "text": "Mengeringkan kain"
+      }
+    ],
+    "correctId": "B",
+    "explanations": {
+      "B": "Malam melindungi bagian kain dari pewa [LENGKAPI]"
+    },
+    "reviewStatus": "draft"
+  },
+  {
+    "questionId": "M08-Q03",
+    "missionId": "M08",
+    "instruction": "Pilih jawaban yang tepat",
+    "prompt": "Manakah alat musik dalam gamelan?",
+    "options": [
+      {
+        "optionId": "A",
+        "text": "Canting"
+      },
+      {
+        "optionId": "B",
+        "text": "Wayang"
+      },
+      {
+        "optionId": "C",
+        "text": "Gong"
+      }
+    ],
+    "correctId": "C",
+    "explanations": {
+      "C": "Gong dimainkan dengan cara dipukul."
+    },
+    "reviewStatus": "draft"
+  }
+]

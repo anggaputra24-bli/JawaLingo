@@ -27,6 +27,7 @@ Cari IPv4 Wi-Fi laptop dengan `ipconfig`, lalu buka `http://<IPv4>:8090` di Safa
 ```
 flutter analyze
 flutter test
+dart run tool/content_report.dart   # memperbarui docs/KONTEN_DRAFT.md
 ```
 
 Acuan produk ada di `docs/`, keputusan teknis di `docs/DECISIONS.md`.

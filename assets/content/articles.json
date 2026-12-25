@@ -1,0 +1,44 @@
+[
+  {
+    "articleId": "A01",
+    "name": "Batik tulis",
+    "category": "SENI KRIYA",
+    "title": "Warna di balik lapisan malam",
+    "body": "Perhatikan selembar batik tulis. Bagaimana perajin menjaga garis kecil agar tetap terang saat kain dicelupkan ke dalam pewarna?\n\nPerajin memanaskan malam, lalu mengambilnya dengan canting. Ujung canting membantu mengalirkan malam mengikuti motif yang diinginkan. Saat kain masuk ke dalam larutan pewarna, bagian yang tertutup malam tetap terlindungi.\n\nSetelah satu tahap pewarnaan, perajin dapat menghilangkan malam dan mengulangi proses untuk warna lain. Perpaduan lapisan dan urutan pencelupan membentuk motif yang kamu lihat pada kain.\n\nCoba amati motif pada pakaian di sekitarmu. Temukan dua warna yang berdampingan, lalu bayangkan bagian mana yang perlu dilindungi agar warnanya tetap terpisah.",
+    "wordIds": [
+      "K25",
+      "K26"
+    ],
+    "source": null,
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "articleId": "A02",
+    "name": "Wayang kulit",
+    "category": "SENI PERTUNJUKAN",
+    "title": "Cerita di balik bayang-bayang",
+    "body": "Bayangkan kamu duduk di depan kelir, l [LENGKAPI]",
+    "wordIds": [
+      "K27",
+      "K28"
+    ],
+    "source": null,
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "articleId": "A03",
+    "name": "Gamelan",
+    "category": "SENI MUSIK",
+    "title": "Mendengar peran tiap instrumen",
+    "body": "Saat mendengar gamelan, coba ikuti sat [LENGKAPI]",
+    "wordIds": [
+      "K29",
+      "K30"
+    ],
+    "source": null,
+    "version": 1,
+    "reviewStatus": "draft"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "missionId": "M01",
+    "order": 1,
+    "category": "WIWITAN",
+    "title": "Salam dan sapaan",
+    "objective": "Memilih ungkapan dasar sesuai situasi.",
+    "body": "Sapalah orang sesuai waktu pertemuan. [LENGKAPI]",
+    "examples": [
+      {
+        "jawa": "Sugeng enjing.",
+        "arti": "Selamat pagi."
+      },
+      {
+        "jawa": "Matur nuwun.",
+        "arti": "Terima kasih."
+      },
+      {
+        "jawa": "Nuwun sewu.",
+        "arti": "Permisi."
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M02",
+    "order": 2,
+    "category": "TEMBUNG",
+    "title": "Kata sehari-hari",
+    "objective": "Mengenali kosakata lingkungan sehari-hari.",
+    "body": "Perhatikan kata benda, angka, dan warn [LENGKAPI]",
+    "examples": [
+      {
+        "jawa": "Omah",
+        "arti": "Rumah"
+      },
+      {
+        "jawa": "Loro",
+        "arti": "Dua"
+      },
+      {
+        "jawa": "Abang",
+        "arti": "Merah"
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M03",
+    "order": 3,
+    "category": "NGOKO",
+    "title": "Ngoko karo kanca",
+    "objective": "Bercakap dengan teman akrab dalam suasana santai.",
+    "body": "Pakai ngoko saat bercakap santai denga [LENGKAPI]",
+    "examples": [
+      {
+        "jawa": "Aku wis mangan.",
+        "arti": "Aku sudah makan."
+      },
+      {
+        "jawa": "Ayo mulih.",
+        "arti": "Ayo pulang."
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M04",
+    "order": 4,
+    "category": "KRAMA",
+    "title": "Berbicara sopan",
+    "objective": "Menjawab dengan sopan saat berbicara kepada guru.",
+    "body": "Saat menjawab guru dengan krama, gunak [LENGKAPI]",
+    "examples": [
+      {
+        "jawa": "Kula sampun nedha.",
+        "arti": "Saya sudah makan."
+      },
+      {
+        "jawa": "Kula badhe kesah.",
+        "arti": "Saya akan pergi."
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M05",
+    "order": 5,
+    "category": "TATA KRAMA",
+    "title": "Unggah-ungguh basa",
+    "objective": "Membedakan lawan bicara dan pelaku tindakan.",
+    "body": "Siapa yang makan? Perhatikan lawan bicara dan orang yang melakukan tindakan. Bandingkan tiga situasi ini.",
+    "examples": [
+      {
+        "jawa": "Aku wis mangan.",
+        "arti": "Aku sudah makan. Kepada teman akrab."
+      },
+      {
+        "jawa": "Kula sampun nedha.",
+        "arti": "Saya sudah makan. Menjawab dosen."
+      },
+      {
+        "jawa": "Bapak sampun dhahar?",
+        "arti": "Apakah Bapak sudah makan? Bertanya kepada Bapak dengan hormat."
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M06",
+    "order": 6,
+    "category": "PACELATHON",
+    "title": "Di kantin kampus",
+    "objective": "Mengikuti pergantian peran dalam satu percakapan.",
+    "body": "Dalam satu percakapan, lawan bicara bi [LENGKAPI]",
+    "examples": [
+      {
+        "jawa": "Ayo mangan.",
+        "arti": "Ayo makan."
+      },
+      {
+        "jawa": "Sugeng enjing, Bu.",
+        "arti": "Selamat pagi, Bu."
+      },
+      {
+        "jawa": "Kula nyuwun pamit.",
+        "arti": "Saya mohon pamit."
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M07",
+    "order": 7,
+    "category": "HANACARAKA",
+    "title": "Aksara Jawa",
+    "objective": "Mengenali bentuk dasar ha, na, ca, ra, dan ka.",
+    "body": "Amati lima aksara pertama dalam urutan [LENGKAPI]",
+    "examples": [
+      {
+        "jawa": "ꦲ ꦤ ꦕ",
+        "arti": "Ha, Na, Ca"
+      },
+      {
+        "jawa": "ꦫ ꦏ",
+        "arti": "Ra, Ka"
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  },
+  {
+    "missionId": "M08",
+    "order": 8,
+    "category": "SENI DAN TRADISI",
+    "title": "Jelajah budaya",
+    "objective": "Menghubungkan istilah dengan bacaan budaya.",
+    "body": "Temukan hubungan antara alat, pelaku, [LENGKAPI]",
+    "examples": [
+      {
+        "jawa": "Wayang kulit",
+        "arti": "Dalang menggerakkan tokoh dan menyampa [LENGKAPI]"
+      },
+      {
+        "jawa": "Batik tulis",
+        "arti": "Malam menghalangi warna masuk ke bagia [LENGKAPI]"
+      },
+      {
+        "jawa": "Gamelan",
+        "arti": "Gong adalah salah satu instrumennya."
+      }
+    ],
+    "version": 1,
+    "reviewStatus": "draft"
+  }
+]

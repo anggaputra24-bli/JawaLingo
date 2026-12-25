@@ -15,3 +15,16 @@
 | Versi web ditambahkan untuk pratinjau di iPhone, dijalankan dengan `--profile` | Mode debug memuat ribuan berkas dan tampil kosong saat diuji. Uji penerimaan tetap di Android. |
 
 Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset SVG).
+
+## Fase 2 (25 Desember 2026)
+
+| Keputusan | Alasan |
+|---|---|
+| Validator memisahkan "tidak sah" dan "belum lengkap" | Materi draf boleh belum lengkap dan tercatat di `KONTEN_DRAFT.md`. Begitu berstatus `approved`, kekurangan yang sama menjadi kesalahan. |
+| XP, level, streak, dan lencana dihitung, tidak disimpan | Yang disimpan hanya soal benar, nilai terbaik, dan tanggal belajar, jadi angkanya tidak bisa saling bertentangan. |
+| Tujuan misi disalin dari PRD halaman 6 | Tidak ada di Figma. |
+| Soal dan alasan M05 disalin dari PRD halaman 7 | Alasan yang aslinya satu paragraf dibagi per opsi; kata "Pilihan A/B" ditambahkan seperlunya. |
+| 21 catatan "Coba gunakan kata ini..." dikosongkan | Bukan catatan pemakaian, jadi dihitung belum ada. |
+| Alasan tunggal dari Figma dipasang pada opsi yang benar | Alasan untuk opsi salah menunggu penyusun. |
+| `source` dibiarkan kosong | PRD menyebut rujukan yang harus dipakai, tetapi isinya belum diperiksa terhadap rujukan itu. |
+| Kamus sementara memakai 30 kata dari Figma | Komposisi menurut PRD belum diputuskan. |
