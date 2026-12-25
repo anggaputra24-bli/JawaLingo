@@ -125,3 +125,6 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Halaman 20 aksara dasar dibuka dari tab Budaya | Diminta pemilik produk. PRD hanya meminta lima aksara di Misi 07; misi itu tidak berubah. |
 | Huruf dan bunyinya mengikuti nama huruf di blok Javanese pada standar Unicode | Tidak mengarang; bisa diperiksa siapa pun. |
 | Halaman ini tidak memberi XP | XP hanya dari kuis (R03). |
+| Tulisan aksara di kamus disimpan sebagai data, bukan diubah otomatis saat aplikasi berjalan | Ejaan Latin tidak membedakan pepet dan taling, jadi penelaah harus bisa memperbaikinya kata per kata. |
+| Selama belum disetujui, detail kata menulis "masih draf dan menunggu tinjauan" | Tulisannya disusun dari aturan, belum diperiksa penutur. |
+| Tes membaca balik tiap tulisan aksara menjadi Latin | Menangkap salah ketik; tidak menangkap pilihan pepet atau taling yang keliru. |

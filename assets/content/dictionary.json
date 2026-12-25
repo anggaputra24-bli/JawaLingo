@@ -7,6 +7,11 @@
     "krama": "Nedha",
     "istilahJawa": null,
     "honorific": "Dhahar",
+    "aksara": {
+      "ngoko": "ꦩꦔꦤ꧀",
+      "krama": "ꦤꦼꦝ",
+      "honorific": "ꦝꦲꦂ"
+    },
     "example": {
       "jawa": "Kula sampun nedha.",
       "arti": "Saya sudah makan."
@@ -23,6 +28,11 @@
     "krama": "Wangsul",
     "istilahJawa": null,
     "honorific": "Kondur",
+    "aksara": {
+      "ngoko": "ꦩꦸꦭꦶꦃ",
+      "krama": "ꦮꦁꦱꦸꦭ꧀",
+      "honorific": "ꦏꦺꦴꦤ꧀ꦢꦸꦂ"
+    },
     "example": {
       "jawa": "Aku arep mulih.",
       "arti": "Aku akan pulang."
@@ -39,6 +49,11 @@
     "krama": "Kesah",
     "istilahJawa": null,
     "honorific": "Tindak",
+    "aksara": {
+      "ngoko": "ꦭꦸꦔ",
+      "krama": "ꦏꦺꦱꦃ",
+      "honorific": "ꦠꦶꦤ꧀ꦢꦏ꧀"
+    },
     "example": {
       "jawa": "Kula badhe kesah.",
       "arti": "Saya akan pergi."
@@ -55,6 +70,10 @@
     "krama": "Griya",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦲꦺꦴꦩꦃ",
+      "krama": "ꦒꦿꦶꦪ"
+    },
     "example": {
       "jawa": "Iki omahku.",
       "arti": "Ini rumahku."
@@ -71,6 +90,10 @@
     "krama": "Kula",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦲꦏꦸ",
+      "krama": "ꦏꦸꦭ"
+    },
     "example": {
       "jawa": "Kula Raka.",
       "arti": "Saya Raka."
@@ -87,6 +110,10 @@
     "krama": "Sampun",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦮꦶꦱ꧀",
+      "krama": "ꦱꦩ꧀ꦥꦸꦤ꧀"
+    },
     "example": {
       "jawa": "Aku wis mulih.",
       "arti": "Aku sudah pulang."
@@ -103,6 +130,10 @@
     "krama": "Dereng",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦢꦸꦫꦸꦁ",
+      "krama": "ꦢꦺꦫꦺꦁ"
+    },
     "example": {
       "jawa": "Aku durung mangan.",
       "arti": "Aku belum makan."
@@ -119,6 +150,10 @@
     "krama": "Toya",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦧꦚꦸ",
+      "krama": "ꦠꦺꦴꦪ"
+    },
     "example": {
       "jawa": "Iki banyu.",
       "arti": "Ini air."
@@ -135,6 +170,10 @@
     "krama": "Nama",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦗꦼꦤꦼꦁ",
+      "krama": "ꦤꦩ"
+    },
     "example": {
       "jawa": "Jenengku Raka.",
       "arti": "Namaku Raka."
@@ -151,6 +190,10 @@
     "krama": "Tumbas",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦠꦸꦏꦸ",
+      "krama": "ꦠꦸꦩ꧀ꦧꦱ꧀"
+    },
     "example": {
       "jawa": "Aku tuku buku.",
       "arti": "Aku membeli buku."
@@ -167,6 +210,10 @@
     "krama": "Ningali",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦤ꧀ꦢꦼꦊꦁ",
+      "krama": "ꦤꦶꦔꦭꦶ"
+    },
     "example": {
       "jawa": "Aku ndeleng wayang.",
       "arti": "Aku melihat wayang."
@@ -183,6 +230,10 @@
     "krama": "Maos",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦩꦕ",
+      "krama": "ꦩꦲꦺꦴꦱ꧀"
+    },
     "example": {
       "jawa": "Aku maca buku.",
       "arti": "Aku membaca buku."
@@ -199,6 +250,10 @@
     "krama": "Mbeta",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦔ꧀ꦒꦮ",
+      "krama": "ꦩ꧀ꦧꦼꦠ"
+    },
     "example": {
       "jawa": "Aku nggawa tas.",
       "arti": "Aku membawa tas."
@@ -215,6 +270,10 @@
     "krama": "Nyuwun",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦚ꧀ꦗꦭꦸꦏ꧀",
+      "krama": "ꦚꦸꦮꦸꦤ꧀"
+    },
     "example": {
       "jawa": "Kula nyuwun pamit.",
       "arti": "Saya mohon pamit."
@@ -231,6 +290,10 @@
     "krama": "Sumerep",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦮꦼꦫꦸꦃ",
+      "krama": "ꦱꦸꦩꦼꦉꦥ꧀"
+    },
     "example": {
       "jawa": "Aku ora weruh.",
       "arti": "Aku tidak tahu."
@@ -247,6 +310,10 @@
     "krama": "Ageng",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦒꦼꦝꦺ",
+      "krama": "ꦲꦒꦼꦁ"
+    },
     "example": {
       "jawa": "Omahe gedhe.",
       "arti": "Rumahnya besar."
@@ -263,6 +330,10 @@
     "krama": "Alit",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦕꦶꦭꦶꦏ꧀",
+      "krama": "ꦲꦭꦶꦠ꧀"
+    },
     "example": {
       "jawa": "Kucinge cilik.",
       "arti": "Kucingnya kecil."
@@ -279,6 +350,10 @@
     "krama": "Margi",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦢꦭꦤ꧀",
+      "krama": "ꦩꦂꦒꦶ"
+    },
     "example": {
       "jawa": "Dalan iki amba.",
       "arti": "Jalan ini lebar."
@@ -295,6 +370,10 @@
     "krama": "Dinten",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦢꦶꦤ",
+      "krama": "ꦢꦶꦤ꧀ꦠꦼꦤ꧀"
+    },
     "example": {
       "jawa": "Dina iki panas.",
       "arti": "Hari ini panas."
@@ -311,6 +390,10 @@
     "krama": "Kalih",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦭꦺꦴꦫꦺꦴ",
+      "krama": "ꦏꦭꦶꦃ"
+    },
     "example": {
       "jawa": "Bukuku loro.",
       "arti": "Bukuku dua."
@@ -327,6 +410,10 @@
     "krama": "Abrit",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦲꦧꦁ",
+      "krama": "ꦲꦧꦿꦶꦠ꧀"
+    },
     "example": {
       "jawa": "Tasku abang.",
       "arti": "Tasku merah."
@@ -343,6 +430,10 @@
     "krama": "Enjing",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦲꦺꦱꦸꦏ꧀",
+      "krama": "ꦲꦺꦚ꧀ꦗꦶꦁ"
+    },
     "example": {
       "jawa": "Sugeng enjing.",
       "arti": "Selamat pagi."
@@ -359,6 +450,10 @@
     "krama": "Dalu",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦮꦼꦔꦶ",
+      "krama": "ꦢꦭꦸ"
+    },
     "example": {
       "jawa": "Sugeng dalu.",
       "arti": "Selamat malam."
@@ -375,6 +470,10 @@
     "krama": "Badhe",
     "istilahJawa": null,
     "honorific": null,
+    "aksara": {
+      "ngoko": "ꦲꦉꦥ꧀",
+      "krama": "ꦧꦝꦺ"
+    },
     "example": {
       "jawa": "Kula badhe wangsul.",
       "arti": "Saya akan pulang."
@@ -391,6 +490,9 @@
     "krama": null,
     "istilahJawa": "Canting",
     "honorific": null,
+    "aksara": {
+      "istilahJawa": "ꦕꦤ꧀ꦠꦶꦁ"
+    },
     "example": {
       "jawa": "Ibu nganggo canting.",
       "arti": "Ibu menggunakan canting."
@@ -407,6 +509,9 @@
     "krama": null,
     "istilahJawa": "Malam",
     "honorific": null,
+    "aksara": {
+      "istilahJawa": "ꦩꦭꦩ꧀"
+    },
     "example": {
       "jawa": "Malam kanggo mbatik.",
       "arti": "Malam untuk membatik."
@@ -423,6 +528,9 @@
     "krama": null,
     "istilahJawa": "Dhalang",
     "honorific": null,
+    "aksara": {
+      "istilahJawa": "ꦝꦭꦁ"
+    },
     "example": {
       "jawa": "Dhalang mainake wayang.",
       "arti": "Dalang memainkan wayang."
@@ -439,6 +547,9 @@
     "krama": null,
     "istilahJawa": "Wayang",
     "honorific": null,
+    "aksara": {
+      "istilahJawa": "ꦮꦪꦁ"
+    },
     "example": {
       "jawa": "Aku nonton wayang.",
       "arti": "Aku menonton wayang."
@@ -455,6 +566,9 @@
     "krama": null,
     "istilahJawa": "Gong",
     "honorific": null,
+    "aksara": {
+      "istilahJawa": "ꦒꦺꦴꦁ"
+    },
     "example": {
       "jawa": "Gong kuwi gedhe.",
       "arti": "Gong itu besar."
@@ -471,6 +585,9 @@
     "krama": null,
     "istilahJawa": "Kendhang",
     "honorific": null,
+    "aksara": {
+      "istilahJawa": "ꦏꦼꦤ꧀ꦝꦁ"
+    },
     "example": {
       "jawa": "Aku sinau nabuh kendhang.",
       "arti": "Aku belajar memainkan kendang."

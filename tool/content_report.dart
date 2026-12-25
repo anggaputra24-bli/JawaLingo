@@ -77,6 +77,21 @@ Buka tautan Figma, salin teks lengkapnya, lalu ganti teks bertanda `$truncatedMa
   for (final g in others) {
     report.writeln('| ${g.field} | ${g.problem} |');
   }
+  report.write('''
+
+## Tulisan aksara untuk ditinjau
+
+Ditulis dari ejaan Latin menurut aturan baku dan belum diperiksa penutur. Perhatikan terutama bunyi e
+(pepet atau taling). Perbaiki di `assets/content/dictionary.json`.
+
+| Kata | Latin | Aksara |
+|---|---|---|
+''');
+  for (final w in content.dictionary.where((w) => w.reviewStatus != ReviewStatus.approved)) {
+    w.forms.forEach(
+      (form, latin) => report.writeln('| ${w.wordId} | $latin | ${w.aksara[form]} |'),
+    );
+  }
   await File('docs/KONTEN_DRAFT.md').writeAsString(report.toString());
   stdout.writeln('Sah. ${truncated.length} terpotong, ${others.length} belum lengkap.');
 }

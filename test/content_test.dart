@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jawalingo/core/aksara.dart';
 import 'package:jawalingo/core/content/content.dart';
 import 'package:jawalingo/core/content/content_validator.dart';
 
@@ -15,6 +16,42 @@ Future<ContentReport> validateWith(String file, void Function(List<dynamic> item
     return jsonEncode(items);
   });
   return validateContent(content);
+}
+
+/// Membaca aksara Jawa menjadi Latin tanpa membedakan bunyi e.
+String readAksara(String aksara) {
+  const vowels = {'\u{A9B6}': 'i', '\u{A9B8}': 'u', '\u{A9BA}': 'e', '\u{A9BC}': 'e'};
+  const endings = {'\u{A981}': 'ng', '\u{A982}': 'r', '\u{A983}': 'h'};
+  final letters = {for (final (glyph, sound) in aksaraNglegena) glyph: sound};
+  var latin = '';
+  void changeVowel(String vowel) => latin = latin.substring(0, latin.length - 1) + vowel;
+  for (final char in aksara.split('')) {
+    if (letters[char] case final sound?) {
+      // Ha juga menjadi tempat vokal di awal kata dan di antara dua vokal; h asli hanya di "dhahar".
+      final silent = sound == 'ha' && !latin.endsWith('dha');
+      latin += silent ? 'a' : sound;
+    } else if (vowels[char] case final vowel?) {
+      changeVowel(vowel);
+    } else if (endings[char] case final ending?) {
+      latin += ending;
+    } else {
+      switch (char) {
+        case '\u{A9C0}': // pangkon
+          changeVowel('');
+        case '\u{A9B4}': // tarung: e menjadi o
+          changeVowel('o');
+        case '\u{A9BF}': // cakra
+          changeVowel('ra');
+        case '\u{A989}': // pa cerek
+          latin += 're';
+        case '\u{A98A}': // nga lelet
+          latin += 'le';
+        default:
+          fail('Aksara tidak dikenal: $char');
+      }
+    }
+  }
+  return latin.replaceAll('nyj', 'nj');
 }
 
 void main() {
@@ -32,6 +69,17 @@ void main() {
     expect(content.missions.first.shownBody, 'Sapalah orang sesuai waktu pertemuan.');
     for (final mission in content.missions.skip(1)) {
       expect(mission.shownBody, mission.body);
+    }
+  });
+
+  test('tulisan aksara kamus terbaca kembali sebagai kata Latinnya', () async {
+    final content = await Content.load(rootBundle.loadString);
+    expect(readAksara('ꦥꦤ꧀ꦝꦮ'), 'pandhawa'); // contoh dari Materi Aksara Jawa halaman 6
+    for (final word in content.dictionary) {
+      expect(word.aksara.keys, unorderedEquals(word.forms.keys), reason: word.wordId);
+      word.forms.forEach((form, latin) {
+        expect(readAksara(word.aksara[form]!), latin.toLowerCase(), reason: '${word.wordId} $form');
+      });
     }
   });
 

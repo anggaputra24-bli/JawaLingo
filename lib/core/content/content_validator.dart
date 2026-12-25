@@ -1,4 +1,5 @@
 import '../../features/quiz/domain/progress.dart';
+import '../aksara.dart';
 import 'content.dart';
 import 'review_status.dart';
 
@@ -96,6 +97,12 @@ ContentReport validateContent(Content content) {
     } else {
       text(w.reviewStatus, '$id.ngoko', w.ngoko);
       text(w.reviewStatus, '$id.krama', w.krama);
+    }
+    check(w.forms.keys.toSet().containsAll(w.aksara.keys), '$id: aksara tanpa bentuk Latinnya');
+    for (final form in w.forms.keys) {
+      final aksara = w.aksara[form];
+      text(w.reviewStatus, '$id.aksara.$form', aksara);
+      check(aksara == null || isAksara(aksara), '$id.aksara.$form memuat huruf bukan aksara Jawa');
     }
     text(w.reviewStatus, '$id.usage', w.usage);
     text(w.reviewStatus, '$id.example.jawa', w.example.jawa);

@@ -10,6 +10,7 @@ class DictionaryEntry {
       krama = json['krama'] as String?,
       istilahJawa = json['istilahJawa'] as String?,
       honorific = json['honorific'] as String?,
+      aksara = Map<String, String>.from(json['aksara'] as Map? ?? const {}),
       usage = json['usage'] as String?,
       example = exampleFromJson(json['example'] as Map<String, dynamic>),
       source = json['source'] as String?,
@@ -24,8 +25,20 @@ class DictionaryEntry {
   final String? krama;
   final String? istilahJawa;
   final String? honorific;
+
+  /// Tulisan aksara Jawa untuk tiap bentuk yang ada; kuncinya `ngoko`, `krama`, `istilahJawa`, dan
+  /// `honorific`. Tulisannya draf sampai [reviewStatus] disetujui.
+  final Map<String, String> aksara;
   final String? usage;
   final Example example;
   final String? source;
   final ReviewStatus reviewStatus;
+
+  /// Bentuk Jawa yang tercatat, dengan kunci yang sama seperti [aksara].
+  Map<String, String> get forms => {
+    'ngoko': ?ngoko,
+    'krama': ?krama,
+    'istilahJawa': ?istilahJawa,
+    'honorific': ?honorific,
+  };
 }

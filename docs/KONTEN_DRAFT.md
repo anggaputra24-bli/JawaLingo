@@ -128,3 +128,68 @@ Buka tautan Figma, salin teks lengkapnya, lalu ganti teks bertanda `[LENGKAPI]`.
 | A02.source | belum ada |
 | A03.body | 98 kata, seharusnya 100-150 |
 | A03.source | belum ada |
+
+## Tulisan aksara untuk ditinjau
+
+Ditulis dari ejaan Latin menurut aturan baku dan belum diperiksa penutur. Perhatikan terutama bunyi e
+(pepet atau taling). Perbaiki di `assets/content/dictionary.json`.
+
+| Kata | Latin | Aksara |
+|---|---|---|
+| K01 | Mangan | ꦩꦔꦤ꧀ |
+| K01 | Nedha | ꦤꦼꦝ |
+| K01 | Dhahar | ꦝꦲꦂ |
+| K02 | Mulih | ꦩꦸꦭꦶꦃ |
+| K02 | Wangsul | ꦮꦁꦱꦸꦭ꧀ |
+| K02 | Kondur | ꦏꦺꦴꦤ꧀ꦢꦸꦂ |
+| K03 | Lunga | ꦭꦸꦔ |
+| K03 | Kesah | ꦏꦺꦱꦃ |
+| K03 | Tindak | ꦠꦶꦤ꧀ꦢꦏ꧀ |
+| K04 | Omah | ꦲꦺꦴꦩꦃ |
+| K04 | Griya | ꦒꦿꦶꦪ |
+| K05 | Aku | ꦲꦏꦸ |
+| K05 | Kula | ꦏꦸꦭ |
+| K06 | Wis | ꦮꦶꦱ꧀ |
+| K06 | Sampun | ꦱꦩ꧀ꦥꦸꦤ꧀ |
+| K07 | Durung | ꦢꦸꦫꦸꦁ |
+| K07 | Dereng | ꦢꦺꦫꦺꦁ |
+| K08 | Banyu | ꦧꦚꦸ |
+| K08 | Toya | ꦠꦺꦴꦪ |
+| K09 | Jeneng | ꦗꦼꦤꦼꦁ |
+| K09 | Nama | ꦤꦩ |
+| K10 | Tuku | ꦠꦸꦏꦸ |
+| K10 | Tumbas | ꦠꦸꦩ꧀ꦧꦱ꧀ |
+| K11 | Ndeleng | ꦤ꧀ꦢꦼꦊꦁ |
+| K11 | Ningali | ꦤꦶꦔꦭꦶ |
+| K12 | Maca | ꦩꦕ |
+| K12 | Maos | ꦩꦲꦺꦴꦱ꧀ |
+| K13 | Nggawa | ꦔ꧀ꦒꦮ |
+| K13 | Mbeta | ꦩ꧀ꦧꦼꦠ |
+| K14 | Njaluk | ꦚ꧀ꦗꦭꦸꦏ꧀ |
+| K14 | Nyuwun | ꦚꦸꦮꦸꦤ꧀ |
+| K15 | Weruh | ꦮꦼꦫꦸꦃ |
+| K15 | Sumerep | ꦱꦸꦩꦼꦉꦥ꧀ |
+| K16 | Gedhe | ꦒꦼꦝꦺ |
+| K16 | Ageng | ꦲꦒꦼꦁ |
+| K17 | Cilik | ꦕꦶꦭꦶꦏ꧀ |
+| K17 | Alit | ꦲꦭꦶꦠ꧀ |
+| K18 | Dalan | ꦢꦭꦤ꧀ |
+| K18 | Margi | ꦩꦂꦒꦶ |
+| K19 | Dina | ꦢꦶꦤ |
+| K19 | Dinten | ꦢꦶꦤ꧀ꦠꦼꦤ꧀ |
+| K20 | Loro | ꦭꦺꦴꦫꦺꦴ |
+| K20 | Kalih | ꦏꦭꦶꦃ |
+| K21 | Abang | ꦲꦧꦁ |
+| K21 | Abrit | ꦲꦧꦿꦶꦠ꧀ |
+| K22 | Esuk | ꦲꦺꦱꦸꦏ꧀ |
+| K22 | Enjing | ꦲꦺꦚ꧀ꦗꦶꦁ |
+| K23 | Wengi | ꦮꦼꦔꦶ |
+| K23 | Dalu | ꦢꦭꦸ |
+| K24 | Arep | ꦲꦉꦥ꧀ |
+| K24 | Badhe | ꦧꦝꦺ |
+| K25 | Canting | ꦕꦤ꧀ꦠꦶꦁ |
+| K26 | Malam | ꦩꦭꦩ꧀ |
+| K27 | Dhalang | ꦝꦭꦁ |
+| K28 | Wayang | ꦮꦪꦁ |
+| K29 | Gong | ꦒꦺꦴꦁ |
+| K30 | Kendhang | ꦏꦼꦤ꧀ꦝꦁ |

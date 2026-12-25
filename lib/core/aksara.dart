@@ -19,6 +19,9 @@ const _shapes = {
 
 final _aksara = RegExp('[\u{A980}-\u{A9DF}]');
 
+/// Benar jika seluruh [text] berupa aksara Jawa.
+bool isAksara(String text) => text.isNotEmpty && text.replaceAll(_aksara, '').isEmpty;
+
 bool hasAksara(String text) => _aksara.hasMatch(text);
 
 /// Teks pengganti untuk pembaca layar, atau null jika [text] tidak memuat aksara Jawa.

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/content/content.dart';
+import '../../../core/content/review_status.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/art_card.dart';
@@ -43,6 +44,8 @@ class WordPage extends StatelessWidget {
     final muted = text.bodyMedium!.copyWith(color: AppColors.redup);
     final cultural = word.category == 'budaya';
     final article = content.articles.where((a) => a.wordIds.contains(wordId)).firstOrNull;
+    final ngoko = _Equivalent(label: 'Ngoko', word: word.ngoko, aksara: word.aksara['ngoko']);
+    final krama = _Equivalent(label: 'Krama', word: word.krama, aksara: word.aksara['krama']);
     return Column(
       children: [
         Expanded(
@@ -59,27 +62,41 @@ class WordPage extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               if (cultural)
-                _Equivalent(label: 'Istilah Jawa', word: word.istilahJawa)
+                _Equivalent(
+                  label: 'Istilah Jawa',
+                  word: word.istilahJawa,
+                  aksara: word.aksara['istilahJawa'],
+                )
               else ...[
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: _Equivalent(label: 'Ngoko', word: word.ngoko),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _Equivalent(label: 'Krama', word: word.krama),
-                      ),
-                    ],
+                // Teks besar butuh seluruh lebar layar supaya katanya tidak terpotong.
+                if (MediaQuery.textScalerOf(context).scale(1) > 1.2) ...[
+                  ngoko,
+                  const SizedBox(height: 10),
+                  krama,
+                ] else
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 10,
+                      children: [
+                        Expanded(child: ngoko),
+                        Expanded(child: krama),
+                      ],
+                    ),
                   ),
-                ),
                 const SizedBox(height: 10),
                 if (word.honorific == null)
                   Text('Bentuk khusus untuk menghormati orang lain belum tercatat.', style: muted)
                 else
-                  _Equivalent(label: 'Untuk menghormati orang lain', word: word.honorific),
+                  _Equivalent(
+                    label: 'Untuk menghormati orang lain',
+                    word: word.honorific,
+                    aksara: word.aksara['honorific'],
+                  ),
+              ],
+              if (word.aksara.isNotEmpty && word.reviewStatus != ReviewStatus.approved) ...[
+                const SizedBox(height: 10),
+                Text('Tulisan aksara Jawa masih draf dan menunggu tinjauan.', style: muted),
               ],
               const SizedBox(height: 32),
               Text('Contoh kalimat', style: text.titleLarge),
@@ -122,10 +139,11 @@ class WordPage extends StatelessWidget {
 }
 
 class _Equivalent extends StatelessWidget {
-  const _Equivalent({required this.label, required this.word});
+  const _Equivalent({required this.label, required this.word, this.aksara});
 
   final String label;
   final String? word;
+  final String? aksara;
 
   @override
   Widget build(BuildContext context) {
@@ -142,6 +160,17 @@ class _Equivalent extends StatelessWidget {
               Text('Belum tersedia', style: muted)
             else
               Text(word!, style: text.titleLarge),
+            if (aksara != null) ...[
+              const SizedBox(height: 4),
+              // Pembaca layar sudah menyebut bentuk Latinnya.
+              ExcludeSemantics(
+                child: Text(
+                  aksara!,
+                  // Pasangan dan sandhangan butuh ruang di atas dan bawah baris.
+                  style: text.titleLarge!.copyWith(color: AppColors.zamrud, height: 1.9),
+                ),
+              ),
+            ],
           ],
         ),
       ),

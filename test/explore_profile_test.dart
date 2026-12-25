@@ -131,6 +131,10 @@ void main() {
       expect(find.text(text), findsOneWidget);
     }
     expect(find.textContaining('Gunakan dhahar saat menghormati'), findsOneWidget);
+    for (final aksara in ['ꦩꦔꦤ꧀', 'ꦤꦼꦝ', 'ꦝꦲꦂ']) {
+      expect(find.text(aksara), findsOneWidget);
+    }
+    expect(find.textContaining('menunggu tinjauan'), findsOneWidget);
 
     await back(tester);
     expect(find.text(' NEDHA '), findsOneWidget);
