@@ -6,5 +6,7 @@ if (-not $Jdk -or -not (Test-Path "$Jdk\bin\java.exe")) {
 }
 $env:JAVA_HOME = $Jdk
 $env:PATH = "$Jdk\bin;$env:PATH"
+# Bawaannya 10 detik; laptop yang baru menyala bisa lebih lambat, lalu semua kiriman kuis gagal.
+$env:FUNCTIONS_DISCOVERY_TIMEOUT = '90'
 Set-Location "$PSScriptRoot\.."
 npm run emulators

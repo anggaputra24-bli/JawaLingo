@@ -38,6 +38,7 @@ class AngkaPage extends StatelessWidget {
       intro: 'Ketuk satu angka untuk melihatnya lebih besar.',
       glyphs: angkaJawa,
       noun: 'Angka',
+      longTails: true,
       footer: [
         const SizedBox(height: 20),
         Text('Di dalam kalimat', style: text.titleLarge),
@@ -59,7 +60,10 @@ class AngkaPage extends StatelessWidget {
                   Text(
                     tulisAngkaJawa(number),
                     semanticsLabel: '$number dalam angka Jawa',
-                    style: text.headlineMedium!.copyWith(color: AppColors.zamrud),
+                    style: text.headlineMedium!.copyWith(
+                      color: AppColors.zamrud,
+                      height: _tailHeight,
+                    ),
                   ),
                   Text(sentence, style: text.titleMedium),
                 ],
@@ -75,6 +79,9 @@ class AngkaPage extends StatelessWidget {
   }
 }
 
+/// Tinggi baris supaya ekor angka 2, 3, dan 5 tidak menimpa teks di bawahnya.
+const _tailHeight = 1.9;
+
 /// Tabel aksara lima kolom. Yang diketuk tampil besar di atas bersama bacaannya.
 class _GlyphTablePage extends StatefulWidget {
   const _GlyphTablePage({
@@ -85,6 +92,7 @@ class _GlyphTablePage extends StatefulWidget {
     required this.glyphs,
     required this.noun,
     this.positionNoun,
+    this.longTails = false,
     this.footer = const [],
   });
 
@@ -97,6 +105,7 @@ class _GlyphTablePage extends StatefulWidget {
 
   /// Kosong jika urutannya tidak perlu disebut.
   final String? positionNoun;
+  final bool longTails;
   final List<Widget> footer;
 
   @override
@@ -143,7 +152,11 @@ class _GlyphTablePageState extends State<_GlyphTablePage> {
                     Text(
                       glyph,
                       textScaler: TextScaler.noScaling, // sudah besar
-                      style: text.headlineMedium!.copyWith(fontSize: 88, color: AppColors.zamrud),
+                      style: text.headlineMedium!.copyWith(
+                        fontSize: 88,
+                        color: AppColors.zamrud,
+                        height: widget.longTails ? _tailHeight : null,
+                      ),
                     ),
                     Text(sound, style: text.headlineMedium),
                     if (position != null)
@@ -164,6 +177,7 @@ class _GlyphTablePageState extends State<_GlyphTablePage> {
                         child: _LetterTile(
                           letter: glyphs[i],
                           noun: widget.noun,
+                          longTails: widget.longTails,
                           selected: i == _selected,
                           onTap: () => setState(() => _selected = i),
                         ),
@@ -183,12 +197,14 @@ class _LetterTile extends StatelessWidget {
   const _LetterTile({
     required this.letter,
     required this.noun,
+    required this.longTails,
     required this.selected,
     required this.onTap,
   });
 
   final (String, String) letter;
   final String noun;
+  final bool longTails;
   final bool selected;
   final VoidCallback onTap;
 
@@ -217,13 +233,14 @@ class _LetterTile extends StatelessWidget {
               children: [
                 // Tingginya tetap supaya huruf lebar yang mengecil tidak membuat kotaknya timpang.
                 SizedBox(
-                  height: MediaQuery.textScalerOf(context).scale(36),
+                  height: MediaQuery.textScalerOf(context).scale(longTails ? 56 : 36),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
                       glyph,
                       style: text.headlineMedium!.copyWith(
                         color: selected ? AppColors.putih : AppColors.zamrud,
+                        height: longTails ? _tailHeight : null,
                       ),
                     ),
                   ),
