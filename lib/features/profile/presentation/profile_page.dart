@@ -7,7 +7,7 @@ import '../../../app/theme.dart';
 import '../../../core/clock.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/xp_pill.dart';
 import '../../auth/data/session.dart';
 import '../../learn/presentation/learn_view.dart';
@@ -154,35 +154,6 @@ class ProfilePage extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// Baris menu dengan ikon dan panah.
-class LinkCard extends StatelessWidget {
-  const LinkCard({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.iconColor = AppColors.pudar,
-  });
-
-  final Widget icon;
-  final String label;
-  final VoidCallback? onTap;
-  final Color iconColor;
-
-  @override
-  Widget build(BuildContext context) => AppCard(
-    onTap: onTap,
-    child: Row(
-      children: [
-        IconTile(color: iconColor, child: icon),
-        const SizedBox(width: 13),
-        Expanded(child: Text(label, style: Theme.of(context).textTheme.titleMedium)),
-        const AppIcon('next', size: 20),
-      ],
-    ),
-  );
 }
 
 class _Stat extends StatelessWidget {

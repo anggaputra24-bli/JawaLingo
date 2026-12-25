@@ -1,3 +1,12 @@
+/// Dua puluh aksara dasar (nglegena) menurut urutan hanacaraka, lima per baris. Kodenya mengikuti nama
+/// huruf di blok Javanese pada standar Unicode, misalnya U+A99D "JAVANESE LETTER DDA" untuk dha.
+const aksaraNglegena = [
+  ('ꦲ', 'ha'), ('ꦤ', 'na'), ('ꦕ', 'ca'), ('ꦫ', 'ra'), ('ꦏ', 'ka'), //
+  ('ꦢ', 'da'), ('ꦠ', 'ta'), ('ꦱ', 'sa'), ('ꦮ', 'wa'), ('ꦭ', 'la'), //
+  ('ꦥ', 'pa'), ('ꦝ', 'dha'), ('ꦗ', 'ja'), ('ꦪ', 'ya'), ('ꦚ', 'nya'), //
+  ('ꦩ', 'ma'), ('ꦒ', 'ga'), ('ꦧ', 'ba'), ('ꦛ', 'tha'), ('ꦔ', 'nga'), //
+];
+
 // Ciri visual lima aksara dasar untuk pembaca layar, tanpa menyebut bunyinya supaya kunci soal
 // tidak bocor. Status: draft, perlu ditinjau penelaah bahasa.
 const _shapes = {

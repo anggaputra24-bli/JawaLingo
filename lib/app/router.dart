@@ -10,6 +10,7 @@ import '../features/auth/presentation/forgot_password_page.dart';
 import '../features/auth/presentation/sign_in_page.dart';
 import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/welcome_page.dart';
+import '../features/culture/presentation/aksara_page.dart';
 import '../features/culture/presentation/article_page.dart';
 import '../features/culture/presentation/culture_page.dart';
 import '../features/debug/component_gallery_page.dart';
@@ -128,6 +129,7 @@ GoRouter _createRouter(Ref ref, Listenable sessionChanged) => GoRouter(
       path: '/bacaan/:id',
       builder: (_, state) => ArticlePage(articleId: state.pathParameters['id']!),
     ),
+    GoRoute(path: '/aksara', builder: (_, _) => const AksaraPage()),
     GoRoute(path: '/lencana', builder: (_, _) => const BadgesPage()),
     GoRoute(path: '/riwayat', builder: (_, _) => const HistoryPage()),
     GoRoute(path: '/pengaturan', builder: (_, _) => const SettingsPage()),

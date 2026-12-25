@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
+import 'package:jawalingo/core/aksara.dart';
 import 'package:jawalingo/core/clock.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/auth_repository.dart';
@@ -187,6 +188,22 @@ void main() {
     }
   });
 
+  testWidgets('20 aksara: urut, dan huruf yang diketuk tampil besar', (tester) async {
+    expect(
+      aksaraNglegena.map((letter) => letter.$2).join(' '),
+      'ha na ca ra ka da ta sa wa la pa dha ja ya nya ma ga ba tha nga',
+    );
+    await open(tester, tab: 'Budaya');
+    await tap(tester, 'Kenali 20 aksara Jawa');
+    expect(find.text('Huruf ke-1 dari 20'), findsOneWidget);
+    for (final (glyph, sound) in aksaraNglegena.skip(1)) {
+      expect(find.text(glyph, skipOffstage: false), findsOneWidget, reason: sound);
+    }
+    await tap(tester, 'dha');
+    expect(find.text('Huruf ke-12 dari 20', skipOffstage: false), findsOneWidget);
+    expect(find.text('ꦝ', skipOffstage: false), findsNWidgets(2), reason: 'di kartu dan di tabel');
+  });
+
   testWidgets('kuis budaya menjelaskan prasyarat jika M08 terkunci', (tester) async {
     await open(tester, tab: 'Budaya');
     await tap(tester, 'Batik tulis');
@@ -338,6 +355,11 @@ void main() {
       await tester.pumpAndSettle();
       await check();
       await tap(tester, 'Wayang kulit');
+      await check();
+      await back(tester);
+      await tap(tester, 'Kenali 20 aksara Jawa');
+      await check();
+      await tap(tester, 'nga');
       await check();
       await back(tester);
       await tap(tester, 'Profil');

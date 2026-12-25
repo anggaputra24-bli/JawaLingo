@@ -2,10 +2,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/aksara.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/art_card.dart';
 import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/link_card.dart';
 import '../../learn/presentation/learn_view.dart';
 import '../../quiz/domain/progress.dart';
 import 'article_art.dart';
@@ -50,6 +52,18 @@ class CulturePage extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 6),
+              LinkCard(
+                icon: Text(
+                  aksaraNglegena.first.$1,
+                  textScaler: TextScaler.noScaling,
+                  semanticsLabel: '',
+                  style: text.titleLarge!.copyWith(color: AppColors.zamrud),
+                ),
+                iconColor: AppColors.pucat,
+                label: 'Kenali 20 aksara Jawa',
+                onTap: () => context.push('/aksara'),
+              ),
+              const SizedBox(height: 16),
               AppCard(
                 // Jika terkunci, halaman misinya menjelaskan prasyarat.
                 onTap: () => context.push('/materi/$cultureMissionId'),

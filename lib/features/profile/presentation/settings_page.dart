@@ -9,11 +9,11 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/confirm_page.dart';
 import '../../../core/widgets/page_header.dart';
+import '../../../core/widgets/link_card.dart';
 import '../../auth/data/session.dart';
 import '../../auth/domain/auth_validation.dart';
 import '../../auth/presentation/auth_form.dart';
 import '../../quiz/data/attempt_queue.dart';
-import 'profile_page.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
