@@ -109,7 +109,8 @@ Uji di emulator Android, satu berkas setiap kali; butuh server:
 ```
 flutter test integration_test/auth_test.dart        # U01, U02
 flutter test integration_test/account_test.dart     # U03
-flutter test integration_test/learning_test.dart    # U04-U08, N02
+flutter test integration_test/learning_test.dart    # U04-U08
+flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/search_speed_test.dart    # N02
 flutter test integration_test/progress_test.dart    # U09-U11
 ```
 

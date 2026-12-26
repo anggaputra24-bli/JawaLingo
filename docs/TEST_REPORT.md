@@ -1,6 +1,6 @@
 # Laporan uji Jawalingo 1.0.0
 
-Tanggal uji: 25 Desember 2026. Acuan: PRD halaman 14 (N01-N07) dan 15 (U01-U12).
+Tanggal uji: 25-26 Desember 2026. Acuan: PRD halaman 14 (N01-N07) dan 15 (U01-U12).
 
 ## Ringkasan
 
@@ -28,7 +28,7 @@ Android. Yang masih menghambat:
 | HP fisik | Belum tersedia |
 
 U01-U11 dijalankan sebagai uji otomatis pada build debug, karena uji integrasi Flutter tidak berjalan
-di build rilis. N01, N03, N06, dan ulangan U07 memakai APK rilis.
+di build rilis. N02 memakai mode profile, yang dikompilasi seperti rilis. N01, N03, N06, dan ulangan U07 memakai APK rilis.
 
 ## Skenario penerimaan
 
@@ -55,7 +55,7 @@ tes otomatis tambahan untuk aturan yang sama.
 | ID | Hasil aktual | Status |
 |---|---|---|
 | N01 | Lihat rincian di bawah. | Perlu diuji manual |
-| N02 | Pencarian di build debug: 10 dari 10, lalu 9 dari 10 di bawah 300 ms. Putaran ketiga hanya 6 dari 10 karena laptop sedang menjalankan tes lain; perlu diukur ulang saat laptop tenang. Saat server lambat lebih dari 1 detik, tombol menulis "Menyimpan…" dan ketukan ganda hanya mengirim satu kali. | Lulus |
+| N02 | Mode profile di emulator, tiga putaran: 30 dari 30 pencarian di bawah 300 ms, paling lambat 149 ms (`search_speed_test.dart`). Mode debug lebih lambat, 8 dari 10, tetapi tidak dipakai pengguna. Saat server lambat lebih dari 1 detik, tombol menulis "Menyimpan…" dan ketukan ganda hanya mengirim satu kali. | Lulus |
 | N03 | Lebar 320, 360, dan 430 dp dengan teks 150%: tidak ada tata letak yang meluap di semua layar. | Lulus |
 | N04 | Target sentuh 48 dp, label kontrol, dan kontras 4,5:1 diperiksa otomatis di semua layar. "Jawabanmu tepat!" dan "Belum tepat" selalu berupa teks. TalkBack belum dicoba. | Perlu diuji manual |
 | N05 | 10 simulasi gangguan: tidak ada hasil ganda atau hilang. Diulang di Android lewat U11. | Lulus |
@@ -123,6 +123,10 @@ Pasang `jawalingo-1.0.0-hotspot.apk` sesuai README, lalu catat merek HP, versi A
 | Tombol "Mulai" berkedip sebelum Beranda terbuka | Diganti indikator muat | Dilihat di APK rilis |
 | Layar buka berkedip hitam di mode gelap | Warnanya disamakan dengan latar aplikasi | Dilihat di APK rilis |
 | Ikon aplikasi berupa kotak di dalam lingkaran putih | Ikon menyesuaikan bentuk perangkat | Dilihat di APK rilis |
+| Tab Belajar gagal terbuka saat misi lebih dari 8 | Misi tanpa ikon khusus memakai ikon umum | Tes otomatis; dilihat di APK rilis |
+| Ekor angka Jawa 2, 3, dan 5 menimpa tulisan di bawahnya | Kotak angka ditinggikan | Dilihat di APK rilis |
+| Kuis gagal dinilai setelah server dinyalakan di laptop yang sibuk, karena fungsi tidak selesai dimuat dalam 10 detik | Batas muat fungsi dinaikkan menjadi 90 detik (`tool/emulators.ps1`) | Kuis Misi 13 di APK rilis |
+| APK rilis gagal dibangun karena plugin tes ikut terdaftar. Daftar plugin ditulis ulang di tengah build, kemungkinan oleh ekstensi Flutter di VS Code | Tutup VS Code saat membangun APK, atau bangun dari salinan proyek | APK dari salinan proyek berhasil dibangun |
 | U03 dan U07 gagal pada percobaan pertama | Kesalahan pada skrip uji, bukan aplikasi: kolom diisi ulang sebelum papan ketik siap | Lulus setelah skripnya dibetulkan |
 
 ## Penanggung jawab tindak lanjut

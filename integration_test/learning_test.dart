@@ -1,4 +1,4 @@
-// U04-U08 dan N02 di perangkat dengan submitAttempt sungguhan di Firebase Emulator:
+// U04-U08 di perangkat dengan submitAttempt sungguhan di Firebase Emulator:
 // flutter test integration_test/learning_test.dart -d emulator-5554
 //
 // Memakai satu akun baru dari awal sampai akhir, jadi urutan ujinya berarti.
@@ -181,27 +181,5 @@ void main() {
       }
       await back(tester);
     }
-  });
-
-  testWidgets('N02 sepuluh pencarian, paling sedikit 9 di bawah 300 ms', (tester) async {
-    await openTab(tester, 'Kamus');
-    final times = <String, int>{};
-    for (final word in [
-      'makan', 'nedha', 'dhahar', 'griya', 'toya', //
-      'maos', 'abrit', 'gong', 'a', 'xyzxyz',
-    ]) {
-      final watch = Stopwatch()..start();
-      await tester.enterText(find.byType(TextField), word);
-      await tester.pump();
-      times[word] = watch.elapsedMilliseconds;
-      expect(
-        find.text(word == 'xyzxyz' ? 'Kata belum tersedia' : 'Hasil pencarian'),
-        findsOneWidget,
-      );
-      await tester.pumpAndSettle();
-    }
-    // ignore: avoid_print
-    print('N02 ms: $times');
-    expect(times.values.where((ms) => ms < 300).length, greaterThanOrEqualTo(9));
   });
 }
