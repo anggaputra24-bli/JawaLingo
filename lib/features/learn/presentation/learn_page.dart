@@ -7,6 +7,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/done_badge.dart';
 import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/press_effect.dart';
 import '../../quiz/domain/progress.dart';
 import '../domain/mission.dart';
 import 'learn_view.dart';
@@ -117,48 +118,54 @@ class _MissionCard extends StatelessWidget {
       MissionStatus.passed => ('Lulus · $bestScore/$questionsPerMission', const DoneBadge()),
     };
 
-    return Material(
-      color: open ? AppColors.mentega : AppColors.putih,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: open ? BorderSide.none : const BorderSide(color: AppColors.garis),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push('/materi/${mission.missionId}'),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(11, 8, 16, 8),
-          child: Row(
-            children: [
-              IconTile(
-                size: 42,
-                color: switch (status) {
-                  MissionStatus.passed => AppColors.pucat,
-                  MissionStatus.locked => AppColors.pudar,
-                  _ => AppColors.krem,
-                },
-                child: AppIcon(_missionIcon(mission.order), size: 20),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(missionNumber(mission), style: text.titleMedium),
-                        const SizedBox(width: 10),
-                        Expanded(child: Text(mission.title, style: text.titleMedium)),
-                      ],
-                    ),
-                    Text(label, style: text.bodySmall!.copyWith(fontSize: 12.5, letterSpacing: 0)),
-                  ],
+    return PressEffect(
+      enabled: true,
+      child: Material(
+        color: open ? AppColors.mentega : AppColors.putih,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: open ? BorderSide.none : const BorderSide(color: AppColors.garis),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.push('/materi/${mission.missionId}'),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(11, 8, 16, 8),
+            child: Row(
+              children: [
+                IconTile(
+                  size: 42,
+                  color: switch (status) {
+                    MissionStatus.passed => AppColors.pucat,
+                    MissionStatus.locked => AppColors.pudar,
+                    _ => AppColors.krem,
+                  },
+                  child: AppIcon(_missionIcon(mission.order), size: 20),
                 ),
-              ),
-              const SizedBox(width: 8),
-              trailing,
-            ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(missionNumber(mission), style: text.titleMedium),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text(mission.title, style: text.titleMedium)),
+                        ],
+                      ),
+                      Text(
+                        label,
+                        style: text.bodySmall!.copyWith(fontSize: 12.5, letterSpacing: 0),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                trailing,
+              ],
+            ),
           ),
         ),
       ),

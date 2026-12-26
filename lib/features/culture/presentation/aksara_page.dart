@@ -4,6 +4,7 @@ import '../../../app/theme.dart';
 import '../../../core/aksara.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/page_header.dart';
+import '../../../core/widgets/press_effect.dart';
 
 /// Dua puluh aksara dasar.
 class AksaraPage extends StatelessWidget {
@@ -218,38 +219,41 @@ class _LetterTile extends StatelessWidget {
       label: '$noun $sound',
       excludeSemantics: true,
       onTap: onTap,
-      child: Material(
-        color: selected ? AppColors.zamrud : AppColors.putih,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(cornerRadius),
-          side: BorderSide(color: selected ? AppColors.zamrud : AppColors.garis),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-            child: Column(
-              children: [
-                // Tingginya tetap supaya huruf lebar yang mengecil tidak membuat kotaknya timpang.
-                SizedBox(
-                  height: MediaQuery.textScalerOf(context).scale(longTails ? 56 : 36),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      glyph,
-                      style: text.headlineMedium!.copyWith(
-                        color: selected ? AppColors.putih : AppColors.zamrud,
-                        height: longTails ? _tailHeight : null,
+      child: PressEffect(
+        enabled: true,
+        child: Material(
+          color: selected ? AppColors.zamrud : AppColors.putih,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(cornerRadius),
+            side: BorderSide(color: selected ? AppColors.zamrud : AppColors.garis),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              child: Column(
+                children: [
+                  // Tingginya tetap supaya huruf lebar yang mengecil tidak membuat kotaknya timpang.
+                  SizedBox(
+                    height: MediaQuery.textScalerOf(context).scale(longTails ? 56 : 36),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        glyph,
+                        style: text.headlineMedium!.copyWith(
+                          color: selected ? AppColors.putih : AppColors.zamrud,
+                          height: longTails ? _tailHeight : null,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                Text(
-                  sound,
-                  style: text.bodyMedium!.copyWith(color: selected ? AppColors.putih : null),
-                ),
-              ],
+                  Text(
+                    sound,
+                    style: text.bodyMedium!.copyWith(color: selected ? AppColors.putih : null),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

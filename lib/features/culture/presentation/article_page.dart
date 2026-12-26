@@ -8,6 +8,7 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/art_card.dart';
 import '../../../core/widgets/load_error.dart';
 import '../../../core/widgets/page_header.dart';
+import '../../../core/widgets/press_effect.dart';
 import '../../learn/presentation/content_view.dart';
 import '../domain/article.dart';
 import 'article_art.dart';
@@ -101,25 +102,28 @@ class _Term extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: AppColors.pucat,
-    borderRadius: BorderRadius.circular(14),
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: Theme.of(context).textTheme.bodyMedium!
-                  .copyWith(color: AppColors.zamrud, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(width: 24),
-            const AppIcon('next', size: 18),
-          ],
+  Widget build(BuildContext context) => PressEffect(
+    enabled: true,
+    child: Material(
+      color: AppColors.pucat,
+      borderRadius: BorderRadius.circular(14),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: Theme.of(context).textTheme.bodyMedium!
+                    .copyWith(color: AppColors.zamrud, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(width: 24),
+              const AppIcon('next', size: 18),
+            ],
+          ),
         ),
       ),
     ),

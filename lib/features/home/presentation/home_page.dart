@@ -7,6 +7,7 @@ import '../../../app/theme.dart';
 import '../../../core/clock.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/press_effect.dart';
 import '../../../core/widgets/xp_pill.dart';
 import '../../auth/data/session.dart';
 import '../../learn/domain/mission.dart';
@@ -198,28 +199,32 @@ class _Recommendation extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(mission?.title ?? 'Nilaimu sempurna!', style: text.titleLarge),
                     const SizedBox(height: 16),
-                    FilledButton(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(155, 48),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(cornerRadius),
+                    PressEffect(
+                      enabled: true,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(155, 48),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(cornerRadius),
+                          ),
+                          textStyle: text.bodyMedium!.copyWith(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                        textStyle: text.bodyMedium!.copyWith(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
+                        child: Text(
+                          mission == null
+                              ? 'Pilih latihan'
+                              : progress.isPassed(mission.missionId)
+                              ? 'Latihan lagi'
+                              : progress.bestScores.isEmpty
+                              ? 'Mulai belajar'
+                              : 'Lanjut belajar',
                         ),
+                        onPressed: () => mission == null
+                            ? context.go('/belajar')
+                            : openMission(context, mission),
                       ),
-                      child: Text(
-                        mission == null
-                            ? 'Pilih latihan'
-                            : progress.isPassed(mission.missionId)
-                            ? 'Latihan lagi'
-                            : progress.bestScores.isEmpty
-                            ? 'Mulai belajar'
-                            : 'Lanjut belajar',
-                      ),
-                      onPressed: () =>
-                          mission == null ? context.go('/belajar') : openMission(context, mission),
                     ),
                   ],
                 ),
@@ -252,40 +257,43 @@ class _Pick extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(13, 13, 6, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label, style: text.labelSmall!.copyWith(color: labelColor)),
-              const SizedBox(height: 4),
-              Text(title, style: text.titleMedium),
-              const Spacer(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const AppIcon('arrow'),
-                  // Bagian bawah gambar terpotong tepi kartu seperti di desain.
-                  ClipRect(
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      heightFactor: 0.94,
-                      child: SvgPicture.asset(
-                        'assets/images/$image.svg',
-                        height: 74,
-                        excludeFromSemantics: true,
+    return PressEffect(
+      enabled: true,
+      child: Material(
+        color: color,
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(13, 13, 6, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: text.labelSmall!.copyWith(color: labelColor)),
+                const SizedBox(height: 4),
+                Text(title, style: text.titleMedium),
+                const Spacer(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const AppIcon('arrow'),
+                    // Bagian bawah gambar terpotong tepi kartu seperti di desain.
+                    ClipRect(
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        heightFactor: 0.94,
+                        child: SvgPicture.asset(
+                          'assets/images/$image.svg',
+                          height: 74,
+                          excludeFromSemantics: true,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

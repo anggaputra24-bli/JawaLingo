@@ -4,6 +4,7 @@ import '../../../app/theme.dart';
 import '../../../core/aksara.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/done_badge.dart';
+import '../../../core/widgets/press_effect.dart';
 import '../../learn/domain/question.dart';
 
 /// Tiga pilihan jawaban. Jika [checked], kunci dan pilihan pengguna ditandai.
@@ -80,52 +81,55 @@ class _OptionTile extends StatelessWidget {
       label: '${option.optionId}, ${aksaraLabel(option.text) ?? option.text}$status',
       onTap: onTap,
       excludeSemantics: true,
-      child: Material(
-        color: wrong
-            ? AppColors.koral
-            : highlighted
-            ? AppColors.pucat
-            : AppColors.putih,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: wrong || highlighted ? color : AppColors.garis),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(15, 17, 15, 17),
-            child: Row(
-              children: [
-                Container(
-                  constraints: const BoxConstraints(minWidth: 43, minHeight: 43),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: highlighted ? AppColors.zamrud : AppColors.pudar,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  // Tanpa ini Container meregang selebar baris.
-                  width: MediaQuery.textScalerOf(context).scale(43),
-                  child: Text(
-                    option.optionId,
-                    style: text.bodyLarge!.copyWith(
-                      color: highlighted ? AppColors.putih : AppColors.redup,
-                      fontWeight: FontWeight.w700,
+      child: PressEffect(
+        enabled: onTap != null,
+        child: Material(
+          color: wrong
+              ? AppColors.koral
+              : highlighted
+              ? AppColors.pucat
+              : AppColors.putih,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: wrong || highlighted ? color : AppColors.garis),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(15, 17, 15, 17),
+              child: Row(
+                children: [
+                  Container(
+                    constraints: const BoxConstraints(minWidth: 43, minHeight: 43),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: highlighted ? AppColors.zamrud : AppColors.pudar,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    // Tanpa ini Container meregang selebar baris.
+                    width: MediaQuery.textScalerOf(context).scale(43),
+                    child: Text(
+                      option.optionId,
+                      style: text.bodyLarge!.copyWith(
+                        color: highlighted ? AppColors.putih : AppColors.redup,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Text(
-                    option.text,
-                    style: hasAksara(option.text)
-                        ? text.headlineMedium!.copyWith(color: color)
-                        : text.bodyLarge!.copyWith(color: color, fontWeight: FontWeight.w600),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Text(
+                      option.text,
+                      style: hasAksara(option.text)
+                          ? text.headlineMedium!.copyWith(color: color)
+                          : text.bodyLarge!.copyWith(color: color, fontWeight: FontWeight.w600),
+                    ),
                   ),
-                ),
-                if (checked && correct) const DoneBadge(size: 24),
-                if (wrong) const AppIcon('x', color: AppColors.salah),
-              ],
+                  if (checked && correct) const DoneBadge(size: 24),
+                  if (wrong) const AppIcon('x', color: AppColors.salah),
+                ],
+              ),
             ),
           ),
         ),

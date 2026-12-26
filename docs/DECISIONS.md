@@ -135,3 +135,10 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Tiap opsi soal aksara baru punya alasan | N07 menuntutnya; isinya hanya bentuk dan bunyi huruf menurut Unicode. |
 | Halaman angka Jawa memakai contoh "Materi Aksara Jawa" (Setya Amrih Prasaja, S.S.) dan mencantumkan sumbernya | Materi dari pemilik produk. Contoh "2000 rupiah" tidak dipakai karena aksaranya di PDF menunjukkan 200. |
 | Tes membaca balik tiap tulisan aksara menjadi Latin | Menangkap salah ketik; tidak menangkap pilihan pepet atau taling yang keliru. |
+
+## Fase 9: animasi (tambahan di luar PRD dan Figma)
+
+| Keputusan | Alasan |
+|---|---|
+| Tombol dan kartu mengecil ke 96% selama ditekan (`PressEffect`) | Diminta pemilik produk supaya belajar tidak membosankan. Dikerjakan satu per satu. |
+| Efeknya batal saat jari menggulir, dan mati jika animasi HP dimatikan | Daftar tidak ikut bergerak saat digulir; pengguna yang peka gerakan tidak terganggu. |
