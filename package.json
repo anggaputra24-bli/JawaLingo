@@ -4,6 +4,7 @@
   "description": "Alat Firebase Emulator serta tes server dan aturan Firestore",
   "scripts": {
     "emulators": "node functions/build-key.js && firebase emulators:start --project demo-jawalingo --import=.emulator-data --export-on-exit",
+    "web": "flutter build web --release --no-web-resources-cdn -o build/web-rilis && node tool/web.mjs",
     "demo": "node tool/demo_data.mjs",
     "test:rules": "node --test firebase/rules.test.mjs",
     "test:functions": "node --test firebase/submit.test.mjs firebase/delete.test.mjs"

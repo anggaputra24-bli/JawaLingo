@@ -89,10 +89,11 @@ Versi web hanya untuk melihat tampilan; target aplikasinya tetap Android. Laptop
 Wi-Fi yang sama.
 
 ```
-flutter run --profile -d web-server --web-hostname 0.0.0.0 --web-port 8090 --no-web-resources-cdn
+npm run web
 ```
 
-Buka `http://<IPv4 laptop>:8090` di Safari.
+Setelah selesai dibangun, terminal menulis alamat untuk dibuka di Safari. Biarkan terminalnya
+terbuka. `flutter run` juga bisa, tetapi mengirim sekitar 18 MB tanpa kompresi; ini sekitar 4 MB.
 
 ## Memeriksa
 

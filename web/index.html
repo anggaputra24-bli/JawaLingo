@@ -55,6 +55,17 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <!-- Tampil selama aplikasi diunduh, atau jika gagal dimulai. -->
+  <p id="memuat" role="status" style="margin: 40vh 24px 0; text-align: center; font: 17px system-ui; color: #086444">Memuat Jawalingo…</p>
+  <script>
+    const loading = document.getElementById('memuat');
+    const showError = (reason) => {
+      loading.textContent = 'Jawalingo gagal dibuka: ' + (reason?.message ?? reason);
+    };
+    window.addEventListener('error', (e) => showError(e.error ?? e.message ?? 'berkas tidak terunduh'), true);
+    window.addEventListener('unhandledrejection', (e) => showError(e.reason));
+    window.addEventListener('flutter-first-frame', () => loading.remove());
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
