@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/confirm_page.dart';
-import '../../../core/widgets/page_header.dart';
 import '../../../core/widgets/link_card.dart';
+import '../../../core/widgets/page_header.dart';
 import '../../auth/data/session.dart';
 import '../../auth/domain/auth_validation.dart';
 import '../../auth/presentation/auth_form.dart';
@@ -117,7 +117,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> with FormSubmission
                   color: AppColors.zamrud,
                   borderRadius: BorderRadius.circular(22),
                 ),
-                child: SvgPicture.asset('assets/images/simbol.svg', excludeFromSemantics: true),
+                child: AppSvg('assets/images/simbol.svg', excludeFromSemantics: true),
               ),
             ),
             const SizedBox(height: 40),

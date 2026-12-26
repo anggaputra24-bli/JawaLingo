@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/clock.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/press_effect.dart';
 import '../../../core/widgets/xp_pill.dart';
 import '../../auth/data/session.dart';
@@ -37,11 +37,7 @@ class HomePage extends ConsumerWidget {
                 spacing: 12,
                 runSpacing: 8,
                 children: [
-                  SvgPicture.asset(
-                    'assets/images/logo_utama.svg',
-                    height: 32,
-                    semanticsLabel: 'Jawalingo',
-                  ),
+                  AppSvg('assets/images/logo_utama.svg', height: 32, semanticsLabel: 'Jawalingo'),
                   Wrap(
                     spacing: 8,
                     children: [StreakPill(progress.streakAt(now)), XpPill(progress.xp)],
@@ -156,7 +152,7 @@ class _Recommendation extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: SvgPicture.asset(
+            child: AppSvg(
               'assets/images/lanskap.svg',
               fit: BoxFit.cover,
               excludeFromSemantics: true,
@@ -166,7 +162,7 @@ class _Recommendation extends StatelessWidget {
             Positioned(
               right: 4,
               bottom: -2,
-              child: SvgPicture.asset(
+              child: AppSvg(
                 'assets/images/jati_kedip.svg',
                 height: 186,
                 excludeFromSemantics: true,
@@ -283,7 +279,7 @@ class _Pick extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.topCenter,
                         heightFactor: 0.94,
-                        child: SvgPicture.asset(
+                        child: AppSvg(
                           'assets/images/$image.svg',
                           height: 74,
                           excludeFromSemantics: true,

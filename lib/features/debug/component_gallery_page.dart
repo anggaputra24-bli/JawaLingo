@@ -1,4 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/tab_shell.dart';
@@ -6,6 +5,7 @@ import '../../app/theme.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_svg.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/jati_bubble.dart';
 
@@ -162,7 +162,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
               Container(
                 color: AppColors.hutan,
                 padding: const EdgeInsets.all(16),
-                child: SvgPicture.asset('assets/images/logo_terang.svg', height: 40),
+                child: AppSvg('assets/images/logo_terang.svg', height: 40),
               ),
               const SizedBox(height: 16),
               Wrap(
@@ -170,7 +170,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 runSpacing: 16,
                 children: [
                   for (final name in _images)
-                    SvgPicture.asset('assets/images/$name.svg', width: 80, height: 80),
+                    AppSvg('assets/images/$name.svg', width: 80, height: 80),
                 ],
               ),
             ],

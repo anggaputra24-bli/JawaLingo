@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../../core/widgets/xp_pill.dart';
@@ -33,7 +33,7 @@ class GuidePage extends ConsumerWidget {
       (const AppIcon('target'), 'Coba kuis', 'Pilih jawaban dan baca pembahasannya.', openMissions),
       (const XpStar(), 'Kumpulkan XP', 'Satu soal baru yang benar bernilai 10 XP.', openMissions),
       (
-        SvgPicture.asset('assets/images/streak.svg', width: 26, excludeFromSemantics: true),
+        AppSvg('assets/images/streak.svg', width: 26, excludeFromSemantics: true),
         'Belajar setiap hari',
         'Selesaikan satu kuis setiap hari.',
         signedIn ? () => context.push('/target') : openMissions,
@@ -46,11 +46,7 @@ class GuidePage extends ConsumerWidget {
           children: [
             const PageHeader(title: 'Panduan belajar'),
             const SizedBox(height: 28),
-            SvgPicture.asset(
-              'assets/images/jati_membaca.svg',
-              height: 180,
-              excludeFromSemantics: true,
-            ),
+            AppSvg('assets/images/jati_membaca.svg', height: 180, excludeFromSemantics: true),
             const SizedBox(height: 20),
             Text('Cara belajar', textAlign: TextAlign.center, style: text.headlineMedium),
             const SizedBox(height: 28),

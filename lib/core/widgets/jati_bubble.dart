@@ -1,8 +1,8 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import '../aksara.dart';
+import 'app_svg.dart';
 
 /// Jati dengan balon ucapan. Tinggi balon mengikuti isi, jadi teks tidak terpotong.
 class JatiBubble extends StatelessWidget {
@@ -17,12 +17,7 @@ class JatiBubble extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [
-      SvgPicture.asset(
-        'assets/images/jati_$pose.svg',
-        width: 88,
-        height: 88,
-        excludeFromSemantics: true,
-      ),
+      AppSvg('assets/images/jati_$pose.svg', width: 88, height: 88, excludeFromSemantics: true),
       const SizedBox(width: 8),
       Expanded(
         child: Container(

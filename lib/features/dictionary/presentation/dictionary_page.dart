@@ -1,4 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +6,7 @@ import '../../../core/content/content.dart';
 import '../../../core/widgets/aksara_title.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/art_card.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../learn/presentation/content_view.dart';
@@ -153,7 +153,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
 
   List<Widget> _notFound(TextTheme text) => [
     const SizedBox(height: 16),
-    SvgPicture.asset('assets/images/jati_berpikir.svg', height: 160, excludeFromSemantics: true),
+    AppSvg('assets/images/jati_berpikir.svg', height: 160, excludeFromSemantics: true),
     const SizedBox(height: 16),
     Text('Kata belum tersedia', textAlign: TextAlign.center, style: text.titleLarge),
     const SizedBox(height: 10),

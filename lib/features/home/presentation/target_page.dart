@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +7,7 @@ import '../../../core/clock.dart';
 import '../../../core/wib_date.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/jati_bubble.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../learn/presentation/learn_view.dart';
@@ -37,11 +37,7 @@ class TargetPage extends ConsumerWidget {
               children: [
                 const PageHeader(title: 'Target harian'),
                 const SizedBox(height: 48),
-                SvgPicture.asset(
-                  'assets/images/streak.svg',
-                  height: 108,
-                  excludeFromSemantics: true,
-                ),
+                AppSvg('assets/images/streak.svg', height: 108, excludeFromSemantics: true),
                 const SizedBox(height: 24),
                 Text(
                   '$streak hari beruntun',

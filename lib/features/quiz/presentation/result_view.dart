@@ -1,9 +1,9 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../learn/data/learn_data.dart';
@@ -82,7 +82,7 @@ class ResultView extends StatelessWidget {
                   ),
                   MoveOnce(
                     Motion.jumpIn,
-                    child: SvgPicture.asset(
+                    child: AppSvg(
                       'assets/images/jati_${passed ? 'berhasil' : 'berpikir'}.svg',
                       height: 250,
                       excludeFromSemantics: true,
@@ -192,7 +192,7 @@ class PendingResultView extends StatelessWidget {
       children: [
         Text('HASIL MISI ${missionNumber(mission)}', style: text.labelSmall),
         const SizedBox(height: 12),
-        SvgPicture.asset('assets/images/jati_membaca.svg', height: 170, excludeFromSemantics: true),
+        AppSvg('assets/images/jati_membaca.svg', height: 170, excludeFromSemantics: true),
         const SizedBox(height: 12),
         Text('Kuismu selesai!', textAlign: TextAlign.center, style: text.headlineMedium),
         const SizedBox(height: 4),

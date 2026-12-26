@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/xp_pill.dart';
 import '../../auth/data/session.dart';
@@ -51,7 +51,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> with FormSubmis
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        SvgPicture.asset(
+                        AppSvg(
                           'assets/images/logo_utama.svg',
                           height: 30,
                           semanticsLabel: 'Jawalingo',
@@ -67,14 +67,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> with FormSubmis
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            SvgPicture.asset(
+                            AppSvg(
                               'assets/images/lanskap.svg',
                               fit: BoxFit.cover,
                               excludeFromSemantics: true,
                             ),
                             Padding(
                               padding: const EdgeInsets.only(top: 16),
-                              child: SvgPicture.asset(
+                              child: AppSvg(
                                 'assets/images/jati_sapa.svg',
                                 excludeFromSemantics: true,
                               ),

@@ -1,8 +1,8 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/wib_date.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/done_badge.dart';
 import '../../quiz/domain/progress.dart';
 
@@ -82,7 +82,7 @@ class _Day extends StatelessWidget {
               ),
               child: FittedBox(
                 child: isToday
-                    ? SvgPicture.asset('assets/images/streak.svg')
+                    ? AppSvg('assets/images/streak.svg')
                     : Text('${date.day}', style: small.copyWith(fontWeight: FontWeight.w700)),
               ),
             ),

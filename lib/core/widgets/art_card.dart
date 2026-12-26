@@ -1,8 +1,8 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import 'app_icon.dart';
+import 'app_svg.dart';
 import 'press_effect.dart';
 
 /// Kartu berwarna dengan gambar di kanan.
@@ -89,7 +89,7 @@ class ArtCard extends StatelessWidget {
                 if (!largeText)
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
-                    child: SvgPicture.asset(
+                    child: AppSvg(
                       'assets/images/$image.svg',
                       width: action == null ? 122 : 146,
                       height: action == null ? 122 : 146,

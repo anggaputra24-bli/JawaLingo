@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import 'app_button.dart';
+import 'app_svg.dart';
 
 /// Meminta persetujuan satu layar penuh. Mengembalikan true hanya jika [confirm] dipilih.
 Future<bool> askConfirmation(
@@ -61,7 +61,7 @@ class _ConfirmPage extends StatelessWidget {
                     height: top,
                     padding: const EdgeInsets.only(bottom: 44),
                     alignment: Alignment.bottomCenter,
-                    child: SvgPicture.asset(
+                    child: AppSvg(
                       'assets/images/jati_$pose.svg',
                       height: top * 0.62,
                       excludeFromSemantics: true,

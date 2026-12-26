@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../data/session.dart';
 import '../domain/auth_validation.dart';
@@ -56,7 +56,7 @@ class _SignInPageState extends ConsumerState<SignInPage> with FormSubmission {
             color: AppColors.zamrud,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: SvgPicture.asset('assets/images/simbol.svg', semanticsLabel: 'Jawalingo'),
+          child: AppSvg('assets/images/simbol.svg', semanticsLabel: 'Jawalingo'),
         ),
       ),
       const SizedBox(height: 36),

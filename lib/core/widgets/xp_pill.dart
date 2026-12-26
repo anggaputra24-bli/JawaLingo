@@ -1,7 +1,7 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import 'app_svg.dart';
 
 class XpPill extends StatelessWidget {
   const XpPill(this.xp, {super.key});
@@ -50,7 +50,7 @@ class _Pill extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SvgPicture.asset('assets/images/$image.svg', width: 20, excludeFromSemantics: true),
+        AppSvg('assets/images/$image.svg', width: 20, excludeFromSemantics: true),
         const SizedBox(width: 6),
         Text(
           label,
@@ -69,5 +69,5 @@ class XpStar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      SvgPicture.asset('assets/images/xp.svg', width: 26, excludeFromSemantics: true);
+      AppSvg('assets/images/xp.svg', width: 26, excludeFromSemantics: true);
 }

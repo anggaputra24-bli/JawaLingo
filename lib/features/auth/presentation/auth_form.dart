@@ -1,7 +1,7 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/page_header.dart';
 import '../domain/auth_repository.dart';
 
@@ -51,11 +51,7 @@ class AuthIntro extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Column(
       children: [
-        SvgPicture.asset(
-          'assets/images/jati_$pose.svg',
-          height: height,
-          excludeFromSemantics: true,
-        ),
+        AppSvg('assets/images/jati_$pose.svg', height: height, excludeFromSemantics: true),
         const SizedBox(height: 32),
         Text(title, textAlign: TextAlign.center, style: text.headlineMedium),
         const SizedBox(height: 14),

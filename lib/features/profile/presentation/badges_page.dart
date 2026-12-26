@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../auth/data/session.dart';
 import '../../learn/presentation/learn_view.dart';
@@ -28,11 +28,7 @@ class BadgesPage extends ConsumerWidget {
               children: [
                 const PageHeader(title: 'Lencana'),
                 const SizedBox(height: 28),
-                SvgPicture.asset(
-                  'assets/images/jati_berhasil.svg',
-                  height: 205,
-                  excludeFromSemantics: true,
-                ),
+                AppSvg('assets/images/jati_berhasil.svg', height: 205, excludeFromSemantics: true),
                 const SizedBox(height: 16),
                 Text(
                   '${earned.length} dari ${badgeInfos.length} lencana',
@@ -87,7 +83,7 @@ class _BadgeCard extends StatelessWidget {
           children: [
             Opacity(
               opacity: earned ? 1 : 0.5,
-              child: SvgPicture.asset(
+              child: AppSvg(
                 'assets/images/${info.image}.svg',
                 height: 56,
                 excludeFromSemantics: true,

@@ -1,7 +1,7 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import 'app_svg.dart';
 
 /// Ikon garis dari `assets/images/icons`. Hiasan saja: labelnya ada di kontrol pembungkus.
 class AppIcon extends StatelessWidget {
@@ -12,7 +12,7 @@ class AppIcon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(
+  Widget build(BuildContext context) => AppSvg(
     'assets/images/icons/$name.svg',
     width: size,
     height: size,

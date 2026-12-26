@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/motion.dart';
 import '../data/session.dart';
 import '../domain/profile.dart';
@@ -27,7 +27,7 @@ class WelcomePage extends ConsumerWidget {
             left: 0,
             right: 0,
             bottom: 0,
-            child: SvgPicture.asset(
+            child: AppSvg(
               'assets/images/lanskap.svg',
               fit: BoxFit.fitWidth,
               excludeFromSemantics: true,
@@ -39,11 +39,7 @@ class WelcomePage extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(screenPadding, 24, screenPadding, 190),
                 child: Column(
                   children: [
-                    SvgPicture.asset(
-                      'assets/images/logo_utama.svg',
-                      width: 268,
-                      semanticsLabel: 'Jawalingo',
-                    ),
+                    AppSvg('assets/images/logo_utama.svg', width: 268, semanticsLabel: 'Jawalingo'),
                     const SizedBox(height: 12),
                     Text(
                       'Sinau Basa, Nguri-uri Budaya',
@@ -60,7 +56,7 @@ class WelcomePage extends ConsumerWidget {
                         children: [
                           MoveOnce(
                             Motion.sway,
-                            child: SvgPicture.asset(
+                            child: AppSvg(
                               'assets/images/jati_kedip.svg',
                               height: 325,
                               excludeFromSemantics: true,
@@ -71,7 +67,7 @@ class WelcomePage extends ConsumerWidget {
                               left: left,
                               right: right,
                               top: top,
-                              child: SvgPicture.asset(
+                              child: AppSvg(
                                 'assets/images/kilau.svg',
                                 width: 46,
                                 excludeFromSemantics: true,

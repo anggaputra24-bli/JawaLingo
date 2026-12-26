@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +8,7 @@ import '../../../core/wib_date.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/done_badge.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/load_error.dart';
@@ -69,11 +69,7 @@ class _History extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
             child: Row(
               children: [
-                SvgPicture.asset(
-                  'assets/images/streak.svg',
-                  height: 64,
-                  excludeFromSemantics: true,
-                ),
+                AppSvg('assets/images/streak.svg', height: 64, excludeFromSemantics: true),
                 const SizedBox(width: 22),
                 Expanded(
                   child: Column(

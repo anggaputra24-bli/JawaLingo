@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +7,7 @@ import '../../../core/clock.dart';
 import '../../../core/widgets/aksara_title.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/xp_pill.dart';
@@ -62,7 +62,7 @@ class ProfilePage extends ConsumerWidget {
                       color: AppColors.mentega,
                       shape: BoxShape.circle,
                     ),
-                    child: SvgPicture.asset('assets/images/simbol.svg', excludeFromSemantics: true),
+                    child: AppSvg('assets/images/simbol.svg', excludeFromSemantics: true),
                   ),
                   const SizedBox(width: 18),
                   Expanded(
@@ -92,7 +92,7 @@ class ProfilePage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Stat(
-                      icon: SvgPicture.asset(
+                      icon: AppSvg(
                         'assets/images/streak.svg',
                         width: 26,
                         excludeFromSemantics: true,
@@ -210,7 +210,7 @@ class _Badge extends StatelessWidget {
       children: [
         Opacity(
           opacity: earned ? 1 : 0.35,
-          child: SvgPicture.asset('assets/images/${info.image}.svg', height: 60),
+          child: AppSvg('assets/images/${info.image}.svg', height: 60),
         ),
         const SizedBox(height: 10),
         Text(
