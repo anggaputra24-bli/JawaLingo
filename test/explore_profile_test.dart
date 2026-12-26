@@ -158,7 +158,9 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Maos'),
       200,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .descendant(of: find.byType(DictionaryPage), matching: find.byType(Scrollable))
+          .first,
     );
     await tester.pumpAndSettle();
     final offset = scrollOffset(tester, DictionaryPage);

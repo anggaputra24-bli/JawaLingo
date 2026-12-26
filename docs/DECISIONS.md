@@ -145,3 +145,5 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Pilihan di kuis bereaksi sekali saat diperiksa: benar membesar, salah bergoyang (`MoveOnce`) | Memberi tanggapan langsung. Benar dan salah tetap ditulis sebagai teks; halaman tinjauan tidak bergerak. |
 | XP hasil kuis dihitung naik 0,8 detik, tetapi pembaca layar langsung membaca angka akhirnya | TalkBack tidak menyebut angka yang masih berubah. |
 | Tidak ada animasi yang berputar terus atau menahan tombol | Tidak mengganggu saat membaca dan hemat baterai. |
+| Kelima tab bisa digeser, dan penanda hijau di navbar ikut bergerak serta bisa digeser (`TabShell`) | Diminta pemilik produk. Letak halaman menjadi satu-satunya acuan, jadi keduanya tidak bisa berbeda. |
+| Router diberi tahu setelah geseran berhenti | Pergantian alamat di tengah geseran bisa membuatnya tersendat. |

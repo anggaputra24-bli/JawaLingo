@@ -1,9 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
 
-import '../core/widgets/app_icon.dart';
 import '../features/auth/data/session.dart';
 import '../features/auth/domain/profile.dart';
 import '../features/auth/presentation/forgot_password_page.dart';
@@ -28,15 +26,7 @@ import '../features/profile/presentation/history_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/profile/presentation/settings_page.dart';
 import '../features/quiz/presentation/quiz_page.dart';
-import 'theme.dart';
-
-const _tabs = [
-  (path: '/beranda', label: 'Beranda', icon: 'home'),
-  (path: '/belajar', label: 'Belajar', icon: 'book'),
-  (path: '/kamus', label: 'Kamus', icon: 'dict'),
-  (path: '/budaya', label: 'Budaya', icon: 'temple'),
-  (path: '/profil', label: 'Profil', icon: 'user'),
-];
+import 'tab_shell.dart';
 
 const _signedOutPaths = {'/pembuka', '/masuk', '/daftar', '/lupa-sandi'};
 
@@ -56,7 +46,7 @@ String? redirectFor(AsyncValue<Profile?> session, String path) {
   // Penghapusan yang terhenti harus diselesaikan dulu.
   if (profile.deleting) return unless(path == '/hapus-akun', '/hapus-akun');
   if (!profile.onboardingDone) return unless(path == '/kenalan', '/kenalan');
-  return unless(!_signedOutPaths.contains(path) && path != '/kenalan', _tabs.first.path);
+  return unless(!_signedOutPaths.contains(path) && path != '/kenalan', appTabs.first.path);
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -81,17 +71,13 @@ GoRouter _createRouter(Ref ref, Listenable sessionChanged) => GoRouter(
     GoRoute(path: '/lupa-sandi', builder: (_, _) => const ForgotPasswordPage()),
     GoRoute(path: '/kenalan', builder: (_, _) => const OnboardingPage()),
     // Tiap tab punya tumpukan halaman sendiri, jadi posisinya bertahan saat berpindah tab.
-    StatefulShellRoute.indexedStack(
-      builder: (_, _, shell) => Scaffold(
-        body: shell,
-        bottomNavigationBar: AppBottomNav(
-          currentIndex: shell.currentIndex,
-          onSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        ),
-      ),
+    StatefulShellRoute(
+      builder: (_, _, shell) => shell,
+      navigatorContainerBuilder: (_, shell, children) => TabShell(shell: shell, children: children),
       branches: [
-        for (final tab in _tabs)
+        for (final tab in appTabs)
           StatefulShellBranch(
+            preload: true, // tab yang belum pernah dibuka tidak kosong saat digeser
             routes: [
               GoRoute(
                 path: tab.path,
@@ -138,30 +124,3 @@ GoRouter _createRouter(Ref ref, Listenable sessionChanged) => GoRouter(
     if (!kReleaseMode) GoRoute(path: '/galeri', builder: (_, _) => const ComponentGalleryPage()),
   ],
 );
-
-class AppBottomNav extends StatelessWidget {
-  const AppBottomNav({super.key, required this.currentIndex, required this.onSelected});
-
-  final int currentIndex;
-  final ValueChanged<int> onSelected;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    position: DecorationPosition.foreground,
-    decoration: const BoxDecoration(
-      border: Border(top: BorderSide(color: AppColors.garis)),
-    ),
-    child: NavigationBar(
-      selectedIndex: currentIndex,
-      onDestinationSelected: onSelected,
-      destinations: [
-        for (final tab in _tabs)
-          NavigationDestination(
-            icon: AppIcon(tab.icon),
-            selectedIcon: AppIcon(tab.icon),
-            label: tab.label,
-          ),
-      ],
-    ),
-  );
-}
