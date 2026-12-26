@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/motion.dart';
 import '../data/session.dart';
 import '../domain/profile.dart';
 import 'auth_form.dart';
@@ -57,10 +58,13 @@ class WelcomePage extends ConsumerWidget {
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          SvgPicture.asset(
-                            'assets/images/jati_kedip.svg',
-                            height: 325,
-                            excludeFromSemantics: true,
+                          MoveOnce(
+                            Motion.sway,
+                            child: SvgPicture.asset(
+                              'assets/images/jati_kedip.svg',
+                              height: 325,
+                              excludeFromSemantics: true,
+                            ),
                           ),
                           for (final (left, right, top) in [(0.0, null, 50.0), (null, 0.0, 0.0)])
                             Positioned(

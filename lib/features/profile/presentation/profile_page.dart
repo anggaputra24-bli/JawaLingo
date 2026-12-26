@@ -9,6 +9,7 @@ import '../../../core/widgets/aksara_title.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/link_card.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/xp_pill.dart';
 import '../../auth/data/session.dart';
 import '../../learn/presentation/learn_view.dart';
@@ -79,11 +80,7 @@ class ProfilePage extends ConsumerWidget {
                         ),
                         const SizedBox(height: 10),
                         // Kemajuan menuju level berikutnya.
-                        ExcludeSemantics(
-                          child: LinearProgressIndicator(
-                            value: progress.xp % xpPerLevel / xpPerLevel,
-                          ),
-                        ),
+                        ExcludeSemantics(child: ProgressBar(progress.xp % xpPerLevel / xpPerLevel)),
                       ],
                     ),
                   ),

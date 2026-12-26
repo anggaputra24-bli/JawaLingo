@@ -142,3 +142,6 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 |---|---|
 | Tombol dan kartu mengecil ke 96% selama ditekan (`PressEffect`) | Diminta pemilik produk supaya belajar tidak membosankan. Dikerjakan satu per satu. |
 | Efeknya batal saat jari menggulir, dan mati jika animasi HP dimatikan | Daftar tidak ikut bergerak saat digulir; pengguna yang peka gerakan tidak terganggu. |
+| Pilihan di kuis bereaksi sekali saat diperiksa: benar membesar, salah bergoyang (`MoveOnce`) | Memberi tanggapan langsung. Benar dan salah tetap ditulis sebagai teks; halaman tinjauan tidak bergerak. |
+| XP hasil kuis dihitung naik 0,8 detik, tetapi pembaca layar langsung membaca angka akhirnya | TalkBack tidak menyebut angka yang masih berubah. |
+| Tidak ada animasi yang berputar terus atau menahan tombol | Tidak mengganggu saat membaca dan hemat baterai. |

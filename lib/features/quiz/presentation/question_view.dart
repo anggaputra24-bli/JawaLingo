@@ -4,6 +4,7 @@ import '../../../app/theme.dart';
 import '../../../core/aksara.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/done_badge.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/press_effect.dart';
 import '../../learn/domain/question.dart';
 
@@ -28,16 +29,25 @@ class QuestionOptions extends StatelessWidget {
       for (final option in question.options)
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
-          child: _OptionTile(
-            option: option,
-            selected: option.optionId == selected,
-            checked: checked,
-            correct: option.optionId == question.correctId,
-            onTap: checked || onSelected == null ? null : () => onSelected!(option.optionId),
+          child: _reactIfAnswered(
+            option,
+            _OptionTile(
+              option: option,
+              selected: option.optionId == selected,
+              checked: checked,
+              correct: option.optionId == question.correctId,
+              onTap: checked || onSelected == null ? null : () => onSelected!(option.optionId),
+            ),
           ),
         ),
     ],
   );
+
+  /// Pilihan pengguna bereaksi saat diperiksa. Di tinjauan ([onSelected] kosong) semuanya diam.
+  Widget _reactIfAnswered(QuestionOption option, Widget tile) =>
+      !checked || onSelected == null || option.optionId != selected
+      ? tile
+      : MoveOnce(selected == question.correctId ? Motion.pop : Motion.shake, child: tile);
 }
 
 class _OptionTile extends StatelessWidget {

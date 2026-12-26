@@ -7,6 +7,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/confirm_page.dart';
 import '../../../core/widgets/jati_bubble.dart';
 import '../../../core/widgets/load_error.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../auth/data/session.dart';
 import '../../learn/data/learn_data.dart';
@@ -202,9 +203,7 @@ class _QuizState extends ConsumerState<_Quiz> {
                 onPressed: () => Navigator.maybePop(context),
               ),
               const SizedBox(width: 12),
-              Expanded(
-                child: ExcludeSemantics(child: LinearProgressIndicator(value: position / total)),
-              ),
+              Expanded(child: ExcludeSemantics(child: ProgressBar(position / total))),
               const SizedBox(width: 12),
               Text(
                 '$position/$total',
@@ -240,10 +239,13 @@ class _QuizState extends ConsumerState<_Quiz> {
                   onSelected: (id) => setState(() => _session.select(id)),
                 ),
                 if (_session.checked)
-                  AnswerFeedback(
+                  MoveOnce(
+                    Motion.slideIn,
                     key: _feedbackKey,
-                    question: question,
-                    answer: _session.answers[question.questionId]!,
+                    child: AnswerFeedback(
+                      question: question,
+                      answer: _session.answers[question.questionId]!,
+                    ),
                   ),
                 if (_saveFailed)
                   Padding(
