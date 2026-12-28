@@ -23,7 +23,12 @@ void main() {
   late FakeAuthRepository repository;
   setUp(() => repository = FakeAuthRepository());
 
-  Future<void> open(WidgetTester tester, {double width = 390, double textScale = 1}) async {
+  Future<void> open(
+    WidgetTester tester, {
+    double width = 390,
+    double textScale = 1,
+    bool settle = true,
+  }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = Size(width, 844);
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
@@ -39,7 +44,7 @@ void main() {
         child: const JawalingoApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    if (settle) await tester.pumpAndSettle();
   }
 
   Future<void> tap(WidgetTester tester, String label) async {
@@ -206,6 +211,25 @@ void main() {
     await tap(tester, 'Keluar dari akun');
     await tap(tester, 'Keluar');
     expect(find.byType(WelcomePage), findsOneWidget);
+  });
+
+  testWidgets('server tidak menjawab: setelah 10 detik ada pesan dan bisa dicoba lagi', (
+    tester,
+  ) async {
+    const message = 'Server belum terjangkau. Periksa koneksimu, lalu coba lagi.';
+    repository
+      ..profile = const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true)
+      ..profileHangs = true;
+    await open(tester, settle: false);
+    await tester.pump(const Duration(seconds: 9));
+    expect(find.text(message), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text(message), findsOneWidget);
+
+    repository.profileHangs = false;
+    await tester.tap(find.text('Coba lagi'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBottomNav), findsOneWidget);
   });
 
   testWidgets('profil gagal dimuat: ada pesan dan tombol coba lagi', (tester) async {

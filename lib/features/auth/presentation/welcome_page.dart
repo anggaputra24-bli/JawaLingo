@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,8 +15,6 @@ import 'auth_form.dart';
 /// Layar pembuka sekaligus tempat menunggu pemeriksaan sesi.
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
-
-  static const _checking = CircularProgressIndicator(semanticsLabel: 'Memeriksa akun');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -80,7 +80,7 @@ class WelcomePage extends ConsumerWidget {
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 280),
                       child: switch (session) {
-                        AsyncValue(isLoading: true) => _checking,
+                        AsyncValue(isLoading: true) => const _Checking(),
                         AsyncValue(hasError: true) => Column(
                           children: [
                             const FormErrorBox('Data akunmu belum bisa dimuat.'),
@@ -91,7 +91,7 @@ class WelcomePage extends ConsumerWidget {
                           ],
                         ),
                         // Beranda sedang dibuka: tombol Mulai tidak boleh berkedip.
-                        AsyncValue(value: Profile()) => _checking,
+                        AsyncValue(value: Profile()) => const _Checking(),
                         _ => AppButton(label: 'Mulai', onPressed: () => context.go('/masuk')),
                       },
                     ),
@@ -104,4 +104,48 @@ class WelcomePage extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Menunggu profil. Firestore terus mencoba tanpa memberi error saat server tidak terjangkau, jadi
+/// setelah 10 detik pengguna diberi tahu.
+class _Checking extends ConsumerStatefulWidget {
+  const _Checking();
+
+  @override
+  ConsumerState<_Checking> createState() => _CheckingState();
+}
+
+class _CheckingState extends ConsumerState<_Checking> {
+  late Timer _timer;
+  var _late = false;
+
+  Timer _start() => Timer(const Duration(seconds: 10), () => setState(() => _late = true));
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = _start();
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  void _retry() {
+    ref.invalidate(sessionProvider);
+    setState(() => _late = false);
+    _timer = _start();
+  }
+
+  @override
+  Widget build(BuildContext context) => _late
+      ? Column(
+          children: [
+            const FormErrorBox('Server belum terjangkau. Periksa koneksimu, lalu coba lagi.'),
+            AppButton(label: 'Coba lagi', onPressed: _retry),
+          ],
+        )
+      : const CircularProgressIndicator(semanticsLabel: 'Memeriksa akun');
 }

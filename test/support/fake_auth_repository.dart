@@ -14,6 +14,9 @@ class FakeAuthRepository implements AuthRepository {
   AuthFailure? failure;
   Object? profileError;
 
+  /// Server data tidak terjangkau: profil tidak pernah datang dan tidak ada error.
+  bool profileHangs = false;
+
   /// Jika diisi, permintaan menggantung sampai completer ini selesai.
   Completer<void>? pending;
   final calls = <String>[];
@@ -41,7 +44,7 @@ class FakeAuthRepository implements AuthRepository {
   Stream<Profile> watchProfile(String userId) => _watch(() {
     if (profileError case final error?) throw error;
     return profile;
-  }).where((p) => p != null).cast<Profile>();
+  }).where((p) => p != null && !profileHangs).cast<Profile>();
 
   @override
   Future<void> signUp({required String name, required String email, required String password}) =>
