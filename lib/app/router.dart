@@ -71,13 +71,12 @@ GoRouter _createRouter(Ref ref, Listenable sessionChanged) => GoRouter(
     GoRoute(path: '/lupa-sandi', builder: (_, _) => const ForgotPasswordPage()),
     GoRoute(path: '/kenalan', builder: (_, _) => const OnboardingPage()),
     // Tiap tab punya tumpukan halaman sendiri, jadi posisinya bertahan saat berpindah tab.
-    StatefulShellRoute(
-      builder: (_, _, shell) => shell,
-      navigatorContainerBuilder: (_, shell, children) => TabShell(shell: shell, children: children),
+    StatefulShellRoute.indexedStack(
+      builder: (_, _, shell) => TabShell(shell: shell),
       branches: [
         for (final tab in appTabs)
           StatefulShellBranch(
-            preload: true, // tab yang belum pernah dibuka tidak kosong saat digeser
+            preload: true, // tab yang belum pernah dibuka langsung tampil
             routes: [
               GoRoute(
                 path: tab.path,

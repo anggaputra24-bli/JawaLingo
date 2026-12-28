@@ -1,8 +1,8 @@
-import 'package:flutter/gestures.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/app_icon.dart';
+import '../core/widgets/motion.dart';
 import 'theme.dart';
 
 const appTabs = [
@@ -13,148 +13,90 @@ const appTabs = [
   (path: '/profil', label: 'Profil', icon: 'user'),
 ];
 
-/// Lima tab yang bisa digeser. Letak halaman menjadi satu-satunya acuan untuk penanda di navbar,
-/// jadi keduanya selalu bergerak bersama.
-class TabShell extends StatefulWidget {
-  const TabShell({super.key, required this.shell, required this.children});
+/// Lima tab dengan navigasi bawah. Halaman berganti saat tab diketuk atau penandanya dilepas.
+class TabShell extends StatelessWidget {
+  const TabShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
-  final List<Widget> children;
-
-  @override
-  State<TabShell> createState() => _TabShellState();
-}
-
-class _TabShellState extends State<TabShell> {
-  /// Tab yang sudah diketahui router.
-  late int _committed = widget.shell.currentIndex;
-
-  /// Tab yang paling banyak terlihat saat ini.
-  late int _visible = _committed;
-  late final _pages = PageController(initialPage: _committed);
-
-  @override
-  void didUpdateWidget(TabShell oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Router berpindah sendiri, misalnya lewat tautan ke tab lain.
-    if (widget.shell.currentIndex != _committed) {
-      _committed = widget.shell.currentIndex;
-      _slideTo(_committed);
-    }
-  }
-
-  @override
-  void dispose() {
-    _pages.dispose();
-    super.dispose();
-  }
-
-  void _slideTo(int index) {
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _pages.jumpToPage(index);
-    } else {
-      _pages.animateToPage(
-        index,
-        duration: const Duration(milliseconds: 350),
-        curve: Curves.easeOutCubic,
-      );
-    }
-  }
-
-  void _select(int index) => index == _committed && index == _visible
-      ? widget.shell.goBranch(index, initialLocation: true)
-      : _slideTo(index);
-
-  /// Router baru diberi tahu setelah halaman diam, supaya geserannya tidak tersendat.
-  bool _onScrollEnd(ScrollEndNotification notification) {
-    if (notification.depth != 0) return false;
-    final page = _pages.page!;
-    final index = page.round();
-    if (index != _committed && (page - index).abs() < 0.01) {
-      _committed = index;
-      FocusManager.instance.primaryFocus?.unfocus(); // papan ketik Kamus tidak ikut terbawa
-      widget.shell.goBranch(index);
-    }
-    return false;
-  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: NotificationListener<ScrollEndNotification>(
-      onNotification: _onScrollEnd,
-      child: PageView(
-        controller: _pages,
-        onPageChanged: (index) => setState(() => _visible = index),
-        children: widget.children,
-      ),
+    body: shell,
+    bottomNavigationBar: AppBottomNav(
+      currentIndex: shell.currentIndex,
+      onSelected: (index) {
+        FocusManager.instance.primaryFocus?.unfocus(); // papan ketik Kamus tidak ikut terbawa
+        shell.goBranch(index, initialLocation: index == shell.currentIndex);
+      },
     ),
-    bottomNavigationBar: AppBottomNav(currentIndex: _visible, onSelected: _select, pages: _pages),
   );
 }
 
-/// Navigasi bawah. Jika [pages] diisi, penandanya mengikuti halaman dan bisa digeser.
+/// Navigasi bawah. Penandanya bisa digeser; [onSelected] baru dipanggil saat jari dilepas.
 class AppBottomNav extends StatefulWidget {
-  const AppBottomNav({super.key, required this.currentIndex, required this.onSelected, this.pages});
+  const AppBottomNav({super.key, required this.currentIndex, required this.onSelected});
 
   static const pillKey = Key('penanda tab');
 
   final int currentIndex;
   final ValueChanged<int> onSelected;
-  final PageController? pages;
 
   @override
   State<AppBottomNav> createState() => _AppBottomNavState();
 }
 
-class _AppBottomNavState extends State<AppBottomNav> {
+class _AppBottomNavState extends State<AppBottomNav> with SingleTickerProviderStateMixin {
   final _bar = GlobalKey();
   final _icons = [for (final _ in appTabs) GlobalKey()];
-  Drag? _drag;
 
-  double get _position {
-    final pages = widget.pages;
-    return pages != null && pages.hasClients && pages.position.hasContentDimensions
-        ? pages.page!
-        : widget.currentIndex.toDouble();
+  /// Letak penanda dalam satuan tab: 0 di Beranda, 4 di Profil.
+  late final _marker = AnimationController.unbounded(
+    vsync: this,
+    value: widget.currentIndex.toDouble(),
+  );
+
+  /// Jarak penanda dari jari, supaya penanda tidak melompat saat mulai dipegang.
+  double _grab = 0;
+
+  @override
+  void didUpdateWidget(AppBottomNav oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.currentIndex != oldWidget.currentIndex) _slideTo(widget.currentIndex);
   }
 
-  /// Satu lebar tab di navbar sama dengan satu lebar halaman, dengan arah berlawanan.
-  double _toPageDistance(double distance) =>
-      -distance * widget.pages!.position.viewportDimension / (context.size!.width / appTabs.length);
-
-  void _dragUpdate(DragUpdateDetails details) {
-    final distance = _toPageDistance(details.primaryDelta!);
-    _drag?.update(
-      DragUpdateDetails(
-        sourceTimeStamp: details.sourceTimeStamp,
-        globalPosition: details.globalPosition,
-        delta: Offset(distance, 0),
-        primaryDelta: distance,
-      ),
-    );
+  @override
+  void dispose() {
+    _marker.dispose();
+    super.dispose();
   }
+
+  void _slideTo(int index) => _marker.animateTo(
+    index.toDouble(),
+    duration: motionTime(context, 350),
+    curve: Curves.easeOutCubic,
+  );
+
+  double _fingerAt(Offset position) => position.dx * appTabs.length / context.size!.width - 0.5;
+
+  void _dragStart(DragStartDetails details) {
+    final distance = _marker.value - _fingerAt(details.localPosition);
+    _grab = distance.abs() <= 0.5 ? distance : 0;
+  }
+
+  void _dragUpdate(DragUpdateDetails details) => _marker.value =
+      (_fingerAt(details.localPosition) + _grab).clamp(0, appTabs.length - 1).toDouble();
 
   void _dragEnd(DragEndDetails details) {
-    final speed = _toPageDistance(details.primaryVelocity!);
-    _drag?.end(
-      DragEndDetails(
-        velocity: Velocity(pixelsPerSecond: Offset(speed, 0)),
-        primaryVelocity: speed,
-      ),
-    );
+    final index = _marker.value.round();
+    _slideTo(index);
+    if (index != widget.currentIndex) widget.onSelected(index);
   }
 
   @override
   Widget build(BuildContext context) {
     final bar = CustomPaint(
       key: AppBottomNav.pillKey,
-      painter: _PillPainter(
-        bar: _bar,
-        icons: _icons,
-        position: () => _position,
-        index: widget.currentIndex,
-        repaint: widget.pages,
-      ),
+      painter: _PillPainter(bar: _bar, icons: _icons, position: _marker),
       child: NavigationBar(
         key: _bar,
         // Latar dan penandanya digambar _PillPainter supaya bisa meluncur antartab.
@@ -171,32 +113,23 @@ class _AppBottomNavState extends State<AppBottomNav> {
         ],
       ),
     );
-    if (widget.pages == null) return bar;
     return GestureDetector(
       excludeFromSemantics: true, // pembaca layar memakai tombol tabnya
-      onHorizontalDragStart: (details) =>
-          _drag = widget.pages!.position.drag(details, () => _drag = null),
+      onHorizontalDragStart: _dragStart,
       onHorizontalDragUpdate: _dragUpdate,
       onHorizontalDragEnd: _dragEnd,
-      onHorizontalDragCancel: () => _drag?.cancel(),
       child: bar,
     );
   }
 }
 
 class _PillPainter extends CustomPainter {
-  _PillPainter({
-    required this.bar,
-    required this.icons,
-    required this.position,
-    required this.index,
-    super.repaint,
-  });
+  _PillPainter({required this.bar, required this.icons, required this.position})
+    : super(repaint: position);
 
   final GlobalKey bar;
   final List<GlobalKey> icons;
-  final ValueGetter<double> position;
-  final int index;
+  final Animation<double> position;
 
   /// Letak ikon dibaca dari tata letak sebenarnya, jadi tetap pas saat teks diperbesar.
   Offset _iconCenter(int i) {
@@ -209,7 +142,7 @@ class _PillPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final page = position().clamp(0, icons.length - 1).toDouble();
+    final page = position.value.clamp(0, icons.length - 1).toDouble();
     final center = Offset.lerp(
       _iconCenter(page.floor()),
       _iconCenter(page.ceil()),
@@ -228,5 +161,5 @@ class _PillPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PillPainter oldDelegate) => oldDelegate.index != index;
+  bool shouldRepaint(_PillPainter oldDelegate) => false;
 }

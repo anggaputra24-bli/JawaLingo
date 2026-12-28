@@ -5,6 +5,7 @@ import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
+import 'package:jawalingo/features/home/presentation/home_page.dart';
 import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,37 +56,59 @@ void main() {
     return x;
   }
 
-  testWidgets('menggeser halaman membuka tab sebelahnya dan penandanya ikut jari', (tester) async {
+  testWidgets('menggeser tengah layar tidak memindahkan tab', (tester) async {
     await open(tester);
     final home = pill(tester);
-    expect(home, closeTo(tester.getCenter(tab('Beranda')).dx, 1));
-
-    final finger = await tester.startGesture(const Offset(350, 400));
-    await finger.moveBy(const Offset(-30, 0));
-    await finger.moveBy(const Offset(-120, 0));
-    await tester.pump();
-    expect(pill(tester), inExclusiveRange(home + 10, tester.getCenter(tab('Belajar')).dx));
-    expect(find.text('Sinau basa'), findsOneWidget, reason: 'tab baru tidak boleh kosong');
-    expect(path(tester), '/beranda', reason: 'belum dilepas');
-
-    await finger.moveBy(const Offset(-120, 0));
-    await finger.up();
+    await tester.dragFrom(const Offset(350, 400), const Offset(-300, 0));
     await tester.pumpAndSettle();
-    expect(path(tester), '/belajar');
-    expect(selected(tester), 1);
-    expect(pill(tester), closeTo(tester.getCenter(tab('Belajar')).dx, 1));
+    expect(path(tester), '/beranda');
+    expect(pill(tester), home);
   });
 
-  testWidgets('penanda bisa digeser di navbar melewati beberapa tab', (tester) async {
+  testWidgets('halaman diam selama penanda digeser, lalu terbuka saat dilepas', (tester) async {
     await open(tester);
-    await tester.timedDragFrom(
-      tester.getCenter(tab('Beranda')),
-      tester.getCenter(tab('Budaya')) - tester.getCenter(tab('Beranda')),
-      const Duration(milliseconds: 600),
-    );
+    final step = tester.getCenter(tab('Belajar')).dx - tester.getCenter(tab('Beranda')).dx;
+    final page = tester.getTopLeft(find.byType(HomePage));
+    final finger = await tester.startGesture(tester.getCenter(tab('Beranda')));
+    for (var i = 0; i < 6; i++) {
+      await finger.moveBy(Offset(step / 2, 0));
+      await tester.pump();
+    }
+    expect(pill(tester), greaterThan(tester.getCenter(tab('Kamus')).dx));
+    expect(tester.getTopLeft(find.byType(HomePage)), page);
+    expect(path(tester), '/beranda', reason: 'belum dilepas');
+    expect(selected(tester), 0);
+
+    await finger.up();
     await tester.pumpAndSettle();
     expect(path(tester), '/budaya');
     expect(find.text('Jelajah budaya'), findsOneWidget);
+    expect(pill(tester), closeTo(tester.getCenter(tab('Budaya')).dx, 1));
+  });
+
+  testWidgets('penanda kembali jika dilepas di tab semula', (tester) async {
+    await open(tester);
+    final home = pill(tester);
+    final finger = await tester.startGesture(tester.getCenter(tab('Beranda')));
+    await finger.moveBy(const Offset(25, 0));
+    await finger.moveBy(const Offset(5, 0));
+    await tester.pump();
+    expect(pill(tester), greaterThan(home));
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(path(tester), '/beranda');
+    expect(pill(tester), closeTo(home, 1));
+  });
+
+  testWidgets('geseran yang mulai dari tab lain membuka tab tempat jari dilepas', (tester) async {
+    await open(tester);
+    await tester.timedDragFrom(
+      tester.getCenter(tab('Kamus')),
+      tester.getCenter(tab('Profil')) - tester.getCenter(tab('Kamus')),
+      const Duration(milliseconds: 400),
+    );
+    await tester.pumpAndSettle();
+    expect(path(tester), '/profil');
   });
 
   testWidgets('mengetuk tab jauh meluncur, dan isi tab sebelumnya bertahan', (tester) async {

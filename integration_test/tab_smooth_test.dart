@@ -1,4 +1,4 @@
-// Kelancaran geser tab dalam mode profile, angkanya dicetak sebagai "UKUR":
+// Kelancaran navbar dalam mode profile, angkanya dicetak sebagai "UKUR":
 // flutter drive --profile --driver=test_driver/integration_test.dart \
 //   --target=integration_test/tab_smooth_test.dart -d emulator-5554
 import 'package:firebase_auth/firebase_auth.dart';
@@ -16,7 +16,7 @@ void main() {
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   setUpAll(initFirebase);
 
-  testWidgets('geser tab', (tester) async {
+  testWidgets('navbar', (tester) async {
     tester.testTextInput.register();
     await FirebaseAuth.instance.signOut();
     await openSignIn(tester);
@@ -25,16 +25,6 @@ void main() {
 
     Finder tab(String label) =>
         find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
-    final screen = tester.getSize(find.byType(Scaffold).first);
-    Future<void> swipe(int direction) async {
-      await tester.timedDragFrom(
-        Offset(screen.width * (direction > 0 ? 0.85 : 0.15), screen.height / 2),
-        Offset(-direction * screen.width * 0.6, 0),
-        const Duration(milliseconds: 250),
-      );
-      await tester.pump(const Duration(milliseconds: 600));
-    }
-
     Future<void> measure(Future<void> Function() action, String name) async {
       final frames = <FrameTiming>[];
       void add(List<FrameTiming> timings) => frames.addAll(timings);
@@ -58,18 +48,6 @@ void main() {
     int selected() => tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
 
     await measure(() async {
-      for (var i = 0; i < 4; i++) {
-        await swipe(1);
-      }
-    }, 'geser_pertama');
-    expect(selected(), 4);
-    await measure(() async {
-      for (final d in [-1, -1, -1, -1, 1, 1, 1, 1]) {
-        await swipe(d);
-      }
-    }, 'geser_berikutnya');
-    expect(selected(), 4);
-    await measure(() async {
       for (final label in ['Beranda', 'Profil', 'Kamus', 'Belajar', 'Beranda']) {
         await tester.tap(tab(label));
         await tester.pump(const Duration(milliseconds: 600));
@@ -82,18 +60,5 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
     }, 'tarik_penanda');
     expect(selected(), 4);
-
-    // Pembanding: halaman kosong berwarna, untuk mengetahui batas emulatornya.
-    await tester.pumpWidget(
-      MaterialApp(
-        home: PageView(children: [for (final c in Colors.primaries.take(5)) ColoredBox(color: c)]),
-      ),
-    );
-    await tester.pump(const Duration(seconds: 1));
-    await measure(() async {
-      for (final d in [1, 1, 1, 1, -1, -1, -1, -1]) {
-        await swipe(d);
-      }
-    }, 'pembanding_kosong');
   });
 }
