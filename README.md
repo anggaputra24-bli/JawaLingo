@@ -6,6 +6,8 @@ kamus, dan 3 bacaan budaya. Dibuat dengan Flutter dan Firebase.
 Versi 1.0.0 masih memakai Firebase Emulator di laptop, jadi laptopnya harus menyala saat aplikasi
 dipakai. Isi materinya masih draf; lihat `docs/KONTEN_DRAFT.md`.
 
+Panduan singkat sehari-hari ada di `CARA_MENJALANKAN.md`.
+
 ## Yang dibutuhkan
 
 - Flutter 3.50 dan Android SDK
