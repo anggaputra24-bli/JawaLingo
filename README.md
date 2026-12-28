@@ -6,7 +6,8 @@ kamus, dan 3 bacaan budaya. Dibuat dengan Flutter dan Firebase.
 Versi 1.0.0 masih memakai Firebase Emulator di laptop, jadi laptopnya harus menyala saat aplikasi
 dipakai. Isi materinya masih draf; lihat `docs/KONTEN_DRAFT.md`.
 
-Panduan singkat sehari-hari ada di `CARA_MENJALANKAN.md`.
+Panduan singkat sehari-hari ada di [CARA_MENJALANKAN.md](CARA_MENJALANKAN.md). Anggota tim baru mulai dari
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Yang dibutuhkan
 
