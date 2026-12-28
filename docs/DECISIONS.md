@@ -9,7 +9,7 @@
 | Aset diambil dari `Jawalingo_Identitas/`, bukan diekspor dari Figma | SVG-nya sudah lengkap. Folder itu tetap menjadi sumber; salinan aplikasi ada di `assets/images/`. |
 | Ukuran dan jarak mengikuti ekspor Figma di `docs/figma/Jawalingo/` | Lebih baru daripada `Jawalingo_Desain.pdf`. |
 | Kartu, chip, progres, tombol kembali, dan navigasi memakai widget Material yang diberi tema | Label pembaca layar dan area sentuh 48 dp sudah bawaan. |
-| Label navigasi bawah berhenti membesar di 130%, dan mengecil jika tidak muat | Tiap tab tetap selebar 48 dp di layar 320 dp. |
+| Label navigasi bawah berhenti membesar di 130%, atau 110% di layar di bawah 360 dp | Kelima nama tetap berjarak dan tiap tab tetap minimal 48 dp. |
 | Riverpod belum dipasang | Belum ada state bersama; dipasang saat pertama dibutuhkan. |
 | ID aplikasi `com.jawalingo.jawalingo` | Masih bisa diganti sebelum didaftarkan ke Firebase. |
 | Versi web ditambahkan untuk pratinjau di iPhone, dijalankan dengan `--profile` | Mode debug memuat ribuan berkas dan tampil kosong saat diuji. Uji penerimaan tetap di Android. |
@@ -145,6 +145,6 @@ Paket tambahan: `go_router` (navigasi 5 tab) dan `flutter_svg` (menampilkan aset
 | Pilihan di kuis bereaksi sekali saat diperiksa: benar membesar, salah bergoyang (`MoveOnce`) | Memberi tanggapan langsung. Benar dan salah tetap ditulis sebagai teks; halaman tinjauan tidak bergerak. |
 | XP hasil kuis dihitung naik 0,8 detik, tetapi pembaca layar langsung membaca angka akhirnya | TalkBack tidak menyebut angka yang masih berubah. |
 | Tidak ada animasi yang berputar terus atau menahan tombol | Tidak mengganggu saat membaca dan hemat baterai. |
-| Penanda hijau di navbar bisa digeser, halamannya baru terbuka saat jari dilepas (`AppBottomNav`) | Diminta pemilik produk (28 Des), menggantikan halaman yang ikut bergeser. Menggeser tengah layar tidak lagi memindahkan tab. |
-| Navbar berbentuk kapsul: tab aktif menampilkan ikon dan nama, tab lain ikon saja | Gambar rujukan pemilik produk (28 Des), menggantikan navbar Figma. Nama tab tetap dibacakan TalkBack dan muncul saat ikonnya ditahan. |
+| Penanda tab di navbar bisa digeser, halamannya baru terbuka saat jari dilepas (`AppBottomNav`) | Diminta pemilik produk (28 Des), menggantikan halaman yang ikut bergeser. Menggeser tengah layar tidak lagi memindahkan tab. |
+| Navbar dengan cekungan dan titik di atas tab aktif; titiknya melompat saat berpindah | Gambar rujukan kedua pemilik produk (28 Des), menggantikan navbar Figma dan bentuk kapsul. Titiknya hijau karena titik putih tidak terlihat di latar aplikasi. |
 | Gambar SVG disimpan sebagai hasil jadi (`AppSvg`) | Sebelumnya semua gambar digambar ulang tiap frame. Waktu gambar saat menggeser tab turun dari 26,6 ke 14,2 ms di emulator, sama dengan halaman kosong (`tab_smooth_test.dart`). |

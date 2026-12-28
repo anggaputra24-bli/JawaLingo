@@ -386,7 +386,8 @@ void main() {
       await back(tester);
       await tester.drag(find.byType(ListView).last, const Offset(0, 5000));
       await tester.pumpAndSettle();
-      await tap(tester, 'Budaya'); // penyaring, lalu tab
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Budaya'));
+      await tester.pumpAndSettle();
       expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Budaya')).selected, isTrue);
       await tester.tap(find.byKey(AppBottomNav.tabKey('Budaya')));
       await tester.pumpAndSettle();

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/app/tab_shell.dart';
+import 'package:jawalingo/app/theme.dart';
 import 'package:jawalingo/core/widgets/app_icon.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
@@ -43,7 +44,7 @@ void main() {
       GoRouter.of(tester.element(find.byType(AppBottomNav))).state.uri.path;
 
   /// Titik tengah penanda hijau yang benar-benar digambar.
-  double pill(WidgetTester tester) => tester.getCenter(find.byKey(AppBottomNav.pillKey)).dx;
+  double pill(WidgetTester tester) => tester.getCenter(find.byKey(AppBottomNav.dotKey)).dx;
 
   testWidgets('menggeser tengah layar tidak memindahkan tab', (tester) async {
     await open(tester);
@@ -59,6 +60,7 @@ void main() {
     final step = tester.getCenter(tab('Belajar')).dx - tester.getCenter(tab('Beranda')).dx;
     final page = tester.getTopLeft(find.byType(HomePage));
     final finger = await tester.startGesture(tester.getCenter(tab('Beranda')));
+    await finger.moveBy(const Offset(20, 0)); // sampai dikenali sebagai geseran
     for (var i = 0; i < 6; i++) {
       await finger.moveBy(Offset(step / 2, 0));
       await tester.pump();
@@ -141,27 +143,21 @@ void main() {
     expect(path(tester), '/profil');
   });
 
-  testWidgets('hanya tab aktif yang menampilkan nama, dan semua ikon tetap ada', (tester) async {
+  testWidgets('semua ikon dan nama tampil, dan hanya tab aktif yang berwarna utama', (
+    tester,
+  ) async {
     await open(tester);
-    Finder inNav(Finder matching) =>
-        find.descendant(of: find.byType(AppBottomNav), matching: matching);
-    for (final active in ['Beranda', 'Kamus', 'Profil']) {
-      await tester.tap(tab(active));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(inNav(find.text('Belajar')), findsNothing, reason: 'hanya dilewati');
-      expect(inNav(find.text('Budaya')), findsNothing, reason: 'hanya dilewati');
+    for (final active in appTabs) {
+      await tester.tap(tab(active.label));
       await tester.pumpAndSettle();
-      expect(inNav(find.byType(Text)), findsOneWidget);
-      expect(inNav(find.text(active)), findsOneWidget);
-      for (final (label: label, path: _, icon: icon) in appTabs) {
-        expect(
-          find.descendant(
-            of: tab(label),
-            matching: find.byWidgetPredicate((w) => w is AppIcon && w.name == icon),
-          ),
-          findsWidgets,
-        );
+      expect(pill(tester), closeTo(tester.getCenter(tab(active.label)).dx, 1));
+      for (final t in appTabs) {
+        Finder inTab(Finder matching) => find.descendant(of: tab(t.label), matching: matching);
+        final icon = tester.widget<AppIcon>(inTab(find.byType(AppIcon)));
+        final color = t == active ? AppColors.zamrud : AppColors.redup;
+        expect(icon.name, t.icon);
+        expect(icon.color, color);
+        expect(tester.widget<Text>(inTab(find.text(t.label))).style!.color, color);
       }
     }
   });
