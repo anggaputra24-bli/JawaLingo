@@ -4,14 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jawalingo/app/app.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/auth_repository.dart';
 import 'package:jawalingo/features/auth/domain/auth_validation.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
-import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:jawalingo/features/auth/presentation/sign_in_page.dart';
 import 'package:jawalingo/features/auth/presentation/sign_up_page.dart';
 import 'package:jawalingo/features/auth/presentation/welcome_page.dart';
+import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:jawalingo/features/onboarding/presentation/onboarding_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -94,7 +95,7 @@ void main() {
     expect(find.byType(OnboardingPage), findsOneWidget);
 
     await tap(tester, 'Lewati');
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(AppBottomNav), findsOneWidget);
     expect(repository.calls.last, 'onboarding baru');
   });
 
@@ -102,7 +103,7 @@ void main() {
     repository.profile = const Profile(userId: 'a', displayName: 'Raka', onboardingDone: false);
     await open(tester);
     await tap(tester, 'Ayo belajar');
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(AppBottomNav), findsOneWidget);
     expect(repository.calls, ['onboarding a']);
   });
 
@@ -120,7 +121,7 @@ void main() {
 
     repository.failure = null;
     await tap(tester, 'Masuk');
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(AppBottomNav), findsOneWidget);
   });
 
   testWidgets('sandi bisa ditampilkan lalu disembunyikan lagi', (tester) async {
@@ -168,7 +169,7 @@ void main() {
   testWidgets('Pilih misi di panduan membuka Belajar jika sudah masuk', (tester) async {
     repository.profile = const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true);
     await open(tester);
-    GoRouter.of(tester.element(find.byType(NavigationBar))).push('/panduan');
+    GoRouter.of(tester.element(find.byType(AppBottomNav))).push('/panduan');
     await tester.pumpAndSettle();
     await tap(tester, 'Pilih misi');
     expect(find.text('Sinau basa'), findsOneWidget);
@@ -199,8 +200,8 @@ void main() {
   testWidgets('sesi lama langsung ke Beranda; keluar kembali ke pembuka', (tester) async {
     repository.profile = const Profile(userId: 'a', displayName: 'Raka', onboardingDone: true);
     await open(tester);
-    expect(find.byType(NavigationBar), findsOneWidget);
-    GoRouter.of(tester.element(find.byType(NavigationBar))).push('/pengaturan');
+    expect(find.byType(AppBottomNav), findsOneWidget);
+    GoRouter.of(tester.element(find.byType(AppBottomNav))).push('/pengaturan');
     await tester.pumpAndSettle();
     await tap(tester, 'Keluar dari akun');
     await tap(tester, 'Keluar');
@@ -215,7 +216,7 @@ void main() {
     expect(find.text('Data akunmu belum bisa dimuat.'), findsOneWidget);
     repository.profileError = null;
     await tap(tester, 'Coba lagi');
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(AppBottomNav), findsOneWidget);
   });
 
   for (final width in [320.0, 360.0, 430.0]) {

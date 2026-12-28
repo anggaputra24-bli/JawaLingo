@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/core/aksara.dart';
 import 'package:jawalingo/core/clock.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
@@ -72,7 +73,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     if (tab != null) {
-      await tester.tap(find.text(tab).last);
+      await tester.tap(find.byKey(AppBottomNav.tabKey(tab)));
       await tester.pumpAndSettle();
     }
   }
@@ -265,7 +266,8 @@ void main() {
     await signIn(tester, sari.email);
     expect(find.text('Halo, Sari!'), findsOneWidget);
     expect(find.text('0 XP'), findsOneWidget);
-    await tap(tester, 'Profil');
+    await tester.tap(find.byKey(AppBottomNav.tabKey('Profil')));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Raka'), findsNothing);
     await tap(tester, 'Riwayat belajar');
     expect(find.text('Belum ada riwayat'), findsOneWidget);
@@ -382,8 +384,11 @@ void main() {
       await tap(tester, 'Akan');
       await check();
       await back(tester);
+      await tester.drag(find.byType(ListView).last, const Offset(0, 5000));
+      await tester.pumpAndSettle();
       await tap(tester, 'Budaya'); // penyaring, lalu tab
-      await tester.tap(find.text('Budaya').last);
+      expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Budaya')).selected, isTrue);
+      await tester.tap(find.byKey(AppBottomNav.tabKey('Budaya')));
       await tester.pumpAndSettle();
       await check();
       await tap(tester, 'Wayang kulit');
@@ -404,7 +409,8 @@ void main() {
       await tester.drag(find.byType(ListView), const Offset(0, 4000));
       await tester.pumpAndSettle();
       await back(tester);
-      await tap(tester, 'Profil');
+      await tester.tap(find.byKey(AppBottomNav.tabKey('Profil')));
+      await tester.pumpAndSettle();
       await check();
       for (final page in ['Lihat semua', 'Riwayat belajar', 'Pengaturan akun']) {
         await tap(tester, page);

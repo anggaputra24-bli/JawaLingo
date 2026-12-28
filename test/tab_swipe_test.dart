@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jawalingo/app/app.dart';
 import 'package:jawalingo/app/tab_shell.dart';
+import 'package:jawalingo/core/widgets/app_icon.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
 import 'package:jawalingo/features/home/presentation/home_page.dart';
@@ -35,26 +36,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder tab(String label) =>
-      find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+  Finder tab(String label) => find.byKey(AppBottomNav.tabKey(label));
   int selected(WidgetTester tester) =>
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+      tester.widget<AppBottomNav>(find.byType(AppBottomNav)).currentIndex;
   String path(WidgetTester tester) =>
-      GoRouter.of(tester.element(find.byType(NavigationBar))).state.uri.path;
+      GoRouter.of(tester.element(find.byType(AppBottomNav))).state.uri.path;
 
   /// Titik tengah penanda hijau yang benar-benar digambar.
-  double pill(WidgetTester tester) {
-    late double x;
-    expect(
-      find.byKey(AppBottomNav.pillKey),
-      paints..something((method, arguments) {
-        if (method != #drawRRect) return false;
-        x = (arguments.first as RRect).center.dx;
-        return true;
-      }),
-    );
-    return x;
-  }
+  double pill(WidgetTester tester) => tester.getCenter(find.byKey(AppBottomNav.pillKey)).dx;
 
   testWidgets('menggeser tengah layar tidak memindahkan tab', (tester) async {
     await open(tester);
@@ -133,7 +122,7 @@ void main() {
 
   testWidgets('tautan ke tab lain ikut memindahkan halaman dan penanda', (tester) async {
     await open(tester);
-    GoRouter.of(tester.element(find.byType(NavigationBar))).go('/profil');
+    GoRouter.of(tester.element(find.byType(AppBottomNav))).go('/profil');
     await tester.pumpAndSettle();
     expect(find.text('Profilku'), findsOneWidget);
     expect(selected(tester), 4);
@@ -150,5 +139,46 @@ void main() {
     expect(pill(tester), closeTo(tester.getCenter(tab('Profil')).dx, 1));
     await tester.pumpAndSettle();
     expect(path(tester), '/profil');
+  });
+
+  testWidgets('hanya tab aktif yang menampilkan nama, dan semua ikon tetap ada', (tester) async {
+    await open(tester);
+    Finder inNav(Finder matching) =>
+        find.descendant(of: find.byType(AppBottomNav), matching: matching);
+    for (final active in ['Beranda', 'Kamus', 'Profil']) {
+      await tester.tap(tab(active));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(inNav(find.text('Belajar')), findsNothing, reason: 'hanya dilewati');
+      expect(inNav(find.text('Budaya')), findsNothing, reason: 'hanya dilewati');
+      await tester.pumpAndSettle();
+      expect(inNav(find.byType(Text)), findsOneWidget);
+      expect(inNav(find.text(active)), findsOneWidget);
+      for (final (label: label, path: _, icon: icon) in appTabs) {
+        expect(
+          find.descendant(
+            of: tab(label),
+            matching: find.byWidgetPredicate((w) => w is AppIcon && w.name == icon),
+          ),
+          findsWidgets,
+        );
+      }
+    }
+  });
+
+  testWidgets('tiap tab minimal 48 dp dan bernama untuk pembaca layar di 320 dp', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await open(tester);
+    tester.view.physicalSize = const Size(320, 700);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    for (final active in appTabs) {
+      await tester.tap(tab(active.label));
+      await tester.pumpAndSettle();
+      for (final t in appTabs) {
+        expect(tester.getSize(tab(t.label)).width, greaterThanOrEqualTo(48));
+        expect(find.bySemanticsLabel(RegExp('^${t.label}\n')), findsOneWidget);
+      }
+    }
+    semantics.dispose();
   });
 }

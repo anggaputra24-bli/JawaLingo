@@ -10,9 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 import 'package:jawalingo/app/bootstrap.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/features/auth/presentation/sign_in_page.dart';
 import 'package:jawalingo/features/onboarding/presentation/onboarding_page.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
 
@@ -57,12 +57,12 @@ void main() {
     await fill(tester, [email, 'rahasia1']);
     await tap(tester, 'Masuk');
     // Langsung ke Beranda: panduan tidak berulang.
-    await waitFor(tester, find.byType(NavigationBar));
+    await waitFor(tester, find.byType(AppBottomNav));
     expect(find.byType(OnboardingPage), findsNothing);
 
     // Aplikasi dibuka ulang: sesi bertahan.
     await launch(tester);
-    await waitFor(tester, find.byType(NavigationBar));
+    await waitFor(tester, find.byType(AppBottomNav));
   });
 
   testWidgets('U02 sandi keliru, pemulihan, lalu masuk dengan sandi baru', (tester) async {
@@ -107,6 +107,6 @@ void main() {
     await waitFor(tester, find.text(failed));
     await fill(tester, [email, 'sandibaru1']);
     await tap(tester, 'Masuk');
-    await waitFor(tester, find.byType(NavigationBar));
+    await waitFor(tester, find.byType(AppBottomNav));
   });
 }

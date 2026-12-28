@@ -5,10 +5,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:jawalingo/app/bootstrap.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/features/auth/presentation/sign_in_page.dart';
 import 'package:jawalingo/features/profile/presentation/delete_account_page.dart';
 import 'package:jawalingo/features/profile/presentation/settings_page.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
 
@@ -18,7 +18,7 @@ void main() {
   setUp(() => FirebaseAuth.instance.signOut());
 
   Future<void> openSettings(WidgetTester tester) async {
-    await tap(tester, 'Profil');
+    await tester.tap(find.byKey(AppBottomNav.tabKey('Profil')));
     await waitFor(tester, find.text('Pengaturan akun'));
     await tap(tester, 'Pengaturan akun');
     await waitFor(tester, find.byType(SettingsPage));
@@ -48,7 +48,7 @@ void main() {
     await waitFor(tester, find.byType(SignInPage));
     await register(tester, b);
     final userB = FirebaseAuth.instance.currentUser!.uid;
-    await tap(tester, 'Profil');
+    await tester.tap(find.byKey(AppBottomNav.tabKey('Profil')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Raka Putra'), findsNothing);
 
@@ -78,6 +78,6 @@ void main() {
     await fill(tester, [a, 'rahasia1']);
     await tap(tester, 'Masuk');
     await waitFor(tester, find.text('Halo, Raka Putra!'));
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(AppBottomNav), findsOneWidget);
   });
 }

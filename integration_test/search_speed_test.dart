@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:jawalingo/app/bootstrap.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -19,7 +20,7 @@ void main() {
     await FirebaseAuth.instance.signOut();
     await openSignIn(tester);
     await register(tester, 'n02-${DateTime.now().millisecondsSinceEpoch}@example.com');
-    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Kamus')));
+    await tester.tap(find.byKey(AppBottomNav.tabKey('Kamus')));
     await tester.pumpAndSettle();
 
     for (var round = 1; round <= 3; round++) {

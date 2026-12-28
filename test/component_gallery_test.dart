@@ -5,11 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/app/theme.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
 import 'package:jawalingo/features/auth/domain/profile.dart';
-import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:jawalingo/features/debug/component_gallery_page.dart';
+import 'package:jawalingo/features/learn/data/learn_data.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_auth_repository.dart';
@@ -99,7 +100,7 @@ void main() {
       ('Profil', 'Profilku'),
       ('Beranda', 'Halo, Raka!'),
     ]) {
-      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(tab)));
+      await tester.tap(find.byKey(AppBottomNav.tabKey(tab)));
       await tester.pumpAndSettle();
       expect(find.text(content), findsOneWidget);
     }

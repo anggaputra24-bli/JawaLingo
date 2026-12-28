@@ -144,18 +144,5 @@ ThemeData buildTheme() {
         ),
       ),
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      height: 72,
-      backgroundColor: AppColors.putih,
-      surfaceTintColor: Colors.transparent,
-      indicatorColor: AppColors.pucat,
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => body(
-          11,
-          color: selectedOr(states, AppColors.zamrud, AppColors.redup),
-          weight: FontWeight.w700,
-        ),
-      ),
-    ),
   );
 }

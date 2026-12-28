@@ -2,11 +2,11 @@
 // flutter drive --profile --driver=test_driver/integration_test.dart \
 //   --target=integration_test/tab_smooth_test.dart -d emulator-5554
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:jawalingo/app/bootstrap.dart';
-import 'package:flutter/scheduler.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 
 import 'support.dart';
 
@@ -23,8 +23,7 @@ void main() {
     await register(tester, 'geser-${DateTime.now().millisecondsSinceEpoch}@example.com');
     await tester.pump(const Duration(seconds: 2));
 
-    Finder tab(String label) =>
-        find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+    Finder tab(String label) => find.byKey(AppBottomNav.tabKey(label));
     Future<void> measure(Future<void> Function() action, String name) async {
       final frames = <FrameTiming>[];
       void add(List<FrameTiming> timings) => frames.addAll(timings);
@@ -45,7 +44,7 @@ void main() {
       );
     }
 
-    int selected() => tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+    int selected() => tester.widget<AppBottomNav>(find.byType(AppBottomNav)).currentIndex;
 
     await measure(() async {
       for (final label in ['Beranda', 'Profil', 'Kamus', 'Belajar', 'Beranda']) {

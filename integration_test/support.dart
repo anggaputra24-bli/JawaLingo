@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/features/auth/presentation/sign_in_page.dart';
 import 'package:jawalingo/features/auth/presentation/welcome_page.dart';
 import 'package:jawalingo/features/learn/data/learn_data.dart';
@@ -73,11 +74,11 @@ Future<void> register(WidgetTester tester, String email) async {
   await tap(tester, 'Daftar');
   await waitFor(tester, find.byType(OnboardingPage));
   await tap(tester, 'Lewati');
-  await waitFor(tester, find.byType(NavigationBar));
+  await waitFor(tester, find.byType(AppBottomNav));
 }
 
 Future<void> signOut(WidgetTester tester) async {
-  await tap(tester, 'Profil');
+  await tester.tap(find.byKey(AppBottomNav.tabKey('Profil')));
   await tester.pumpAndSettle();
   await waitFor(tester, find.text('Pengaturan akun'));
   await tap(tester, 'Pengaturan akun');

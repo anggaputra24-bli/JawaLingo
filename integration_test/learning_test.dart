@@ -7,6 +7,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:jawalingo/app/bootstrap.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/features/culture/presentation/article_page.dart';
 import 'package:jawalingo/features/dictionary/presentation/word_page.dart';
 import 'package:jawalingo/features/learn/data/learn_data.dart';
@@ -50,8 +51,8 @@ void main() {
 
   Future<void> openTab(WidgetTester tester, String label) async {
     await launch(tester);
-    await waitFor(tester, find.byType(NavigationBar));
-    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
+    await waitFor(tester, find.byType(AppBottomNav));
+    await tester.tap(find.byKey(AppBottomNav.tabKey(label)));
     await tester.pumpAndSettle();
   }
 
@@ -71,7 +72,8 @@ void main() {
     await FirebaseAuth.instance.signOut();
     await openSignIn(tester);
     await register(tester, 'u04-${DateTime.now().millisecondsSinceEpoch}@example.com');
-    await open(tester, 'Belajar');
+    await tester.tap(find.byKey(AppBottomNav.tabKey('Belajar')));
+    await tester.pumpAndSettle();
     await open(tester, 'Kata sehari-hari');
     await waitFor(tester, find.textContaining('Luluskan Misi 01 dulu dengan minimal 2'));
     expect(find.text('Mulai kuis'), findsNothing);

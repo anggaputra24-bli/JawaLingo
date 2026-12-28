@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jawalingo/app/app.dart';
+import 'package:jawalingo/app/tab_shell.dart';
 import 'package:jawalingo/core/aksara.dart';
 import 'package:jawalingo/core/clock.dart';
 import 'package:jawalingo/features/auth/data/session.dart';
@@ -110,7 +111,7 @@ void main() {
       await submit(missionId, letters);
     }
     await launch(tester);
-    await tester.tap(find.text(tab).last);
+    await tester.tap(find.byKey(AppBottomNav.tabKey(tab)));
     await tester.pumpAndSettle();
   }
 
@@ -227,7 +228,7 @@ void main() {
   ) async {
     await open(tester);
     await openQuiz(tester, 'Salam dan sapaan');
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(AppBottomNav), findsNothing);
     await tap(tester, 'B');
     await tap(tester, 'Periksa jawaban');
     await tap(tester, 'Soal berikutnya');
@@ -491,7 +492,8 @@ void main() {
       await check();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      await tap(tester, 'Belajar');
+      await tester.tap(find.byKey(AppBottomNav.tabKey('Belajar')));
+      await tester.pumpAndSettle();
       await check();
       await openQuiz(tester, 'Unggah-ungguh basa');
       await check();
