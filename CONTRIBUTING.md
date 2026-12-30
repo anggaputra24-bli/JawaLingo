@@ -345,6 +345,9 @@ sengaja, dan alasannya tertulis di sana.
 
 Materi ada di `assets/content/` dalam format JSON. Ini bisa dikerjakan tanpa menulis kode Dart.
 
+Penjelasan lengkap tentang kuis, daftar soal, dan cara menambah misi ada di
+[docs/KUIS_DAN_MATERI.md](docs/KUIS_DAN_MATERI.md).
+
 **Menambah alasan jawaban** di `questions.json`. Alasan ditulis per pilihan:
 
 ```json
